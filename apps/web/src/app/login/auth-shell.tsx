@@ -1,7 +1,7 @@
-import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { UpkeepMark } from "@/components/brand";
 import {
   Card,
   CardContent,
@@ -15,7 +15,7 @@ import {
 export function BrandMark() {
   return (
     <Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-      <ShieldCheck className="text-primary size-6" aria-hidden />
+      <UpkeepMark className="size-6" />
       upkeep.sh
     </Link>
   );
