@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowLeft, Loader2, Minus, Network, Server } from "lucide-react";
+import { ArrowLeftIcon, MinusIcon, NetworkIcon, ServerIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import { useId, useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -86,7 +87,7 @@ function AddHostFlow({ serverUrl, agents }: { serverUrl: string; agents: Collect
               title="Back"
               onClick={() => setStep({ kind: "choose" })}
             >
-              <ArrowLeft />
+              <ArrowLeftIcon />
             </Button>
           )}
           <DialogTitle>{title}</DialogTitle>
@@ -97,13 +98,13 @@ function AddHostFlow({ serverUrl, agents }: { serverUrl: string; agents: Collect
       {step.kind === "choose" && (
         <div className="grid gap-3 sm:grid-cols-2">
           <ChoiceCard
-            icon={<Server className="size-5" />}
+            icon={<ServerIcon className="size-5" />}
             title="Install the agent on it"
             body="Run the agent on the machine. It reports everything, including live ports, processes and (optionally) Docker."
             onClick={() => setStep({ kind: "local" })}
           />
           <ChoiceCard
-            icon={<Network className="size-5" />}
+            icon={<NetworkIcon className="size-5" />}
             title="Reach it from an existing agent"
             body="For machines you'd rather not install on. An agent on the same network reads it over SSH."
             onClick={() => setStep({ kind: "remote" })}
@@ -190,7 +191,7 @@ function RemoteLimits() {
       <span className="flex flex-col gap-0.5">
         {REMOTE_NOT_COLLECTED.map((item) => (
           <span key={item} className="flex items-start gap-1.5">
-            <Minus className="mt-0.5 size-3 shrink-0" />
+            <MinusIcon className="mt-0.5 size-3 shrink-0" />
             {item}
           </span>
         ))}
@@ -319,7 +320,7 @@ function RemoteHostForm({
 
       <div className="flex justify-end">
         <Button type="submit" disabled={pending || !agentId || !address.trim()}>
-          {pending && <Loader2 className="animate-spin" />}
+          {pending && <Spinner />}
           Add host
         </Button>
       </div>

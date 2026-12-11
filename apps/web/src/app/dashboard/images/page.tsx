@@ -1,4 +1,5 @@
-import { Container, Plus } from "lucide-react";
+import { PlusIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Container } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -119,7 +120,7 @@ export default async function FleetImagesPage({
             action={
               <Button asChild>
                 <Link href="/dashboard/hosts">
-                  <Plus aria-hidden />
+                  <PlusIcon aria-hidden />
                   Add a host
                 </Link>
               </Button>

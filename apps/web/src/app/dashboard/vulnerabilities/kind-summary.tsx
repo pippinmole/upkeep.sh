@@ -1,4 +1,5 @@
-import { Container, Package } from "lucide-react";
+import { PackageIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Container } from "lucide-react";
 import Link from "next/link";
 
 import { plural } from "@/components/overview/cards";
@@ -29,7 +30,7 @@ export function KindSummary({ counts, basePath }: { counts: FleetVulnCounts; bas
     <div className="grid gap-3 sm:grid-cols-2">
       {items.map((it) => {
         const c = counts[it.kind];
-        const Icon = it.kind === "image" ? Container : Package;
+        const Icon = it.kind === "image" ? Container : PackageIcon;
         return (
           <div key={it.kind} className="bg-card flex flex-col gap-1 rounded-lg border px-4 py-3">
             <div className="flex flex-wrap items-center gap-2 text-sm">

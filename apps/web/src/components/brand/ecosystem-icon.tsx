@@ -1,4 +1,4 @@
-import { Package } from "lucide-react";
+import { PackageIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { MarkOrIcon } from "./brand-mark";
 import type { BrandMarkName } from "./marks";
@@ -28,7 +28,7 @@ export function EcosystemIcon({
   return (
     <MarkOrIcon
       mark={ECOSYSTEM_MARKS[ecosystem]}
-      fallback={Package}
+      fallback={PackageIcon}
       size={size}
       className={className}
       title={ECOSYSTEM_NAMES[ecosystem] ?? `${ecosystem || "Unknown"} package`}

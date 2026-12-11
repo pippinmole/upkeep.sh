@@ -1,4 +1,4 @@
-import { Network } from "lucide-react";
+import { NetworkIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 
 import { hostTitle, requireHost } from "@/lib/host-page";
@@ -52,7 +52,7 @@ export default async function HostListenersPage({ params }: { params: Params }) 
       ) : (
         latest && (
           <FactEmptyState
-            icon={Network}
+            icon={NetworkIcon}
             title="No listening ports"
             description="The agent found no TCP sockets in LISTEN state and no bound UDP sockets on this host."
             collectors={["tcp_listeners", "udp_listeners"]}

@@ -1,4 +1,4 @@
-import { Info } from "lucide-react";
+import { InfoIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -83,7 +83,7 @@ export default async function ConnectPage() {
       </section>
 
       <div className="border-info/40 bg-info/10 flex gap-3 rounded-lg border px-4 py-3 text-sm">
-        <Info className="text-info-fg mt-0.5 size-4 shrink-0" aria-hidden />
+        <InfoIcon className="text-info-fg mt-0.5 size-4 shrink-0" aria-hidden />
         <p>
           Signing in needs outbound HTTPS to <code>claude.ai</code>: this install fetches Claude
           Code&apos;s client metadata from there (and again about once an hour). An install that

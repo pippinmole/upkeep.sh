@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRightIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -33,7 +33,7 @@ export function OverviewCard({
               className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
             >
               {linkLabel}
-              <ArrowRight className="size-3.5" aria-hidden />
+              <ArrowRightIcon className="size-3.5" aria-hidden />
             </Link>
           </CardAction>
         )}

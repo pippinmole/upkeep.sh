@@ -1,4 +1,5 @@
-import { Bug, Flame, SearchX, TriangleAlert } from "lucide-react";
+import { BugIcon, SearchXIcon, TriangleAlertIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Flame } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -105,7 +106,7 @@ export default async function DashboardPage() {
             title="Open vulnerabilities"
             value={v.open}
             tone="neutral"
-            icon={<Bug />}
+            icon={<BugIcon />}
             href={`${VULNS}?kind=package`}
           >
             {plural(stats.distinctOpenVulns, "distinct vulnerability", "distinct vulnerabilities")}{" "}
@@ -126,7 +127,7 @@ export default async function DashboardPage() {
             title="Critical + High"
             value={critHigh}
             tone="critical"
-            icon={<TriangleAlert />}
+            icon={<TriangleAlertIcon />}
             href={
               v.bySeverity.critical > 0
                 ? `${VULNS}?kind=package&severity=critical`
@@ -142,7 +143,7 @@ export default async function DashboardPage() {
             title="No fix yet"
             value={v.unfixed}
             tone="neutral"
-            icon={<SearchX />}
+            icon={<SearchXIcon />}
             href={v.unfixed > 0 ? `${VULNS}?kind=package&fix=none` : undefined}
           >
             No fixed version published yet

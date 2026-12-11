@@ -1,6 +1,13 @@
 "use client";
 
-import { CheckCircle2, ChevronDown, Loader2, MoreHorizontal, Plus, XCircle } from "lucide-react";
+import {
+  CircleCheckIcon,
+  ChevronDownIcon,
+  EllipsisIcon,
+  PlusIcon,
+  CircleXIcon,
+} from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import { useState, useTransition } from "react";
 
 import { ChannelIcon } from "@/components/brand/channel-icon";
@@ -70,7 +77,7 @@ function TestResultDialog({
         </DialogHeader>
         {pending ? (
           <p className="flex items-center gap-2 text-sm">
-            <Loader2 className="size-4 animate-spin" /> Sending…
+            <Spinner className="size-4" /> Sending…
           </p>
         ) : error ? (
           <p className="text-destructive text-sm">{error}</p>
@@ -78,9 +85,9 @@ function TestResultDialog({
           <div className="flex flex-col gap-2 text-sm">
             <p className="flex items-center gap-2 font-medium">
               {ok ? (
-                <CheckCircle2 className="text-success size-4" />
+                <CircleCheckIcon className="text-success size-4" />
               ) : (
-                <XCircle className="text-destructive size-4" />
+                <CircleXIcon className="text-destructive size-4" />
               )}
               {ok
                 ? "Delivered"
@@ -127,7 +134,7 @@ function ChannelActionsControl({ channel }: { channel: ChannelRow }) {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon" className="size-8" aria-label="Channel actions">
-            <MoreHorizontal className="size-4" />
+            <EllipsisIcon className="size-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -246,9 +253,9 @@ function AddChannelButtonControl() {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button>
-            <Plus />
+            <PlusIcon />
             Add channel
-            <ChevronDown />
+            <ChevronDownIcon />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">

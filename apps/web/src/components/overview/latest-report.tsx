@@ -1,4 +1,4 @@
-import { FileText } from "lucide-react";
+import { FileTextIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 
 import { EmptyState } from "@/components/empty-state";
@@ -65,7 +65,7 @@ export function LatestReportCard({
         ) : (
           <EmptyState
             size="inline"
-            icon={FileText}
+            icon={FileTextIcon}
             title="No reports yet"
             description="Schedule a weekly or monthly summary of what to patch first."
             action={

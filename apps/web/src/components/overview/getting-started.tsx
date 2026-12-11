@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckCircle2, Circle, Loader2 } from "lucide-react";
+import { CircleCheckIcon, CircleIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 
@@ -150,14 +151,14 @@ export function GettingStarted({ state }: { state: OnboardingState }) {
             return (
               <li key={s.key} className="flex items-start gap-3">
                 {isDone ? (
-                  <CheckCircle2 className="text-success mt-0.5 size-5 shrink-0" aria-hidden />
+                  <CircleCheckIcon className="text-success mt-0.5 size-5 shrink-0" aria-hidden />
                 ) : inProgress ? (
-                  <Loader2
-                    className="text-muted-foreground mt-0.5 size-5 shrink-0 animate-spin motion-reduce:animate-none"
+                  <Spinner className="text-muted-foreground mt-0.5 size-5 shrink-0" />
+                ) : (
+                  <CircleIcon
+                    className="text-muted-foreground mt-0.5 size-5 shrink-0"
                     aria-hidden
                   />
-                ) : (
-                  <Circle className="text-muted-foreground mt-0.5 size-5 shrink-0" aria-hidden />
                 )}
                 <div className="flex min-w-0 flex-col gap-1">
                   <p className={cn("text-sm font-medium", isDone && "text-muted-foreground")}>

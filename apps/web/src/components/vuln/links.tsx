@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLinkIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 
 import { advisoryUrl } from "@/lib/severity";
@@ -24,7 +24,7 @@ export function AdvisoryLinks({ ids, className }: { ids: string[]; className?: s
             className="text-muted-foreground hover:text-foreground inline-flex items-center gap-0.5 underline-offset-4 hover:underline"
           >
             {id}
-            <ExternalLink className="size-3" />
+            <ExternalLinkIcon className="size-3" />
           </a>
         ) : (
           <span key={id} className="text-muted-foreground">

@@ -1,4 +1,4 @@
-import { Plus, ShieldCheck } from "lucide-react";
+import { PlusIcon, ShieldCheckIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -62,13 +62,13 @@ export default async function FleetVulnerabilitiesPage({
         {counts.hosts === 0 ? (
           <EmptyState
             size="page"
-            icon={ShieldCheck}
+            icon={ShieldCheckIcon}
             title="No hosts yet"
             description="Vulnerabilities are matched against the packages your hosts report. Add a host to start."
             action={
               <Button asChild>
                 <Link href="/dashboard/hosts">
-                  <Plus aria-hidden />
+                  <PlusIcon aria-hidden />
                   Add a host
                 </Link>
               </Button>
@@ -77,7 +77,7 @@ export default async function FleetVulnerabilitiesPage({
         ) : (
           <EmptyState
             size="page"
-            icon={ShieldCheck}
+            icon={ShieldCheckIcon}
             title="No open vulnerabilities"
             description={`No package on your ${counts.hosts === 1 ? "host" : `${counts.hosts} hosts`}, or in the images their containers run, matches a known vulnerability. New advisories are matched as they're published.`}
             action={

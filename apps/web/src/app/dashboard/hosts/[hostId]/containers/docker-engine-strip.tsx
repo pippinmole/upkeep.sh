@@ -1,4 +1,4 @@
-import { Lock } from "lucide-react";
+import { LockIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { Badge } from "@/components/ui/badge";
 import type { HostDockerEngine } from "@/lib/queries-docker";
@@ -40,7 +40,7 @@ export function DockerEngineStrip({ engine }: { engine: HostDockerEngine }) {
         variant="warning"
         title="Autolock is on and this manager hasn't been unlocked: the engine reports no role or cluster until it is (last known values shown if any)."
       >
-        <Lock className="size-3" />
+        <LockIcon className="size-3" />
         Locked{engine.swarmRole ? ` ${engine.swarmRole}` : ""}
       </Badge>
     );

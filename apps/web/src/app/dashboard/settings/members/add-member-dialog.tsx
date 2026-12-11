@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertTriangle, Loader2, Plus } from "lucide-react";
+import { TriangleAlertIcon, PlusIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import { useState, useTransition } from "react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -96,7 +97,7 @@ export function AddMemberButton() {
   return (
     <>
       <Button onClick={() => change(true)}>
-        <Plus />
+        <PlusIcon />
         Add member
       </Button>
       <Dialog open={open} onOpenChange={change}>
@@ -131,7 +132,7 @@ export function AddMemberButton() {
               <AddMemberFields form={form} errors={errors} onChange={set} autoFocus={again} />
               {error && (
                 <Alert variant="destructive">
-                  <AlertTriangle className="h-4 w-4" />
+                  <TriangleAlertIcon className="h-4 w-4" />
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
               )}
@@ -145,7 +146,7 @@ export function AddMemberButton() {
                   Cancel
                 </Button>
                 <Button type="submit" disabled={pending}>
-                  {pending && <Loader2 className="animate-spin" />}
+                  {pending && <Spinner />}
                   {pending ? "Adding…" : "Add member"}
                 </Button>
               </DialogFooter>

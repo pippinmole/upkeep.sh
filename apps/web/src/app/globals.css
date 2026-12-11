@@ -199,6 +199,11 @@
     @apply bg-background text-foreground font-sans;
   }
 
+  /* The few icons chatcn lacks still come from lucide; match chatcn's 1.5 stroke. */
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;

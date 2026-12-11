@@ -1,4 +1,5 @@
-import { Bell, type LucideIcon, Mail, Webhook } from "lucide-react";
+import { BellIcon, type LucideIcon, MailIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Webhook } from "lucide-react";
 
 import { MarkOrIcon } from "./brand-mark";
 import type { BrandMarkName } from "./marks";
@@ -13,7 +14,7 @@ const CHANNEL_MARKS: Record<string, BrandMarkName> = {
 };
 
 const CHANNEL_ICONS: Record<string, LucideIcon> = {
-  email: Mail,
+  email: MailIcon,
   webhook: Webhook,
 };
 
@@ -33,7 +34,7 @@ export function ChannelIcon({
   return (
     <MarkOrIcon
       mark={CHANNEL_MARKS[type]}
-      fallback={CHANNEL_ICONS[type] ?? Bell}
+      fallback={CHANNEL_ICONS[type] ?? BellIcon}
       size={size}
       className={className}
       title={title}

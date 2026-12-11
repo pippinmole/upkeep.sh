@@ -1,4 +1,4 @@
-import { Cpu, Info } from "lucide-react";
+import { CpuIcon, InfoIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -31,7 +31,7 @@ export function KernelPanel({
 
   return (
     <Alert>
-      {unknown ? <Info className="size-4" /> : <Cpu className="size-4" />}
+      {unknown ? <InfoIcon className="size-4" /> : <CpuIcon className="size-4" />}
       <AlertTitle>
         {unknown ? (
           "Running kernel unknown"

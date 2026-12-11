@@ -1,4 +1,4 @@
-import { Users } from "lucide-react";
+import { UsersIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 
 import { hostTitle, requireHost } from "@/lib/host-page";
@@ -40,7 +40,7 @@ export default async function HostUsersPage({ params }: { params: Params }) {
       ) : (
         freshness && (
           <FactEmptyState
-            icon={Users}
+            icon={UsersIcon}
             title="No local users"
             description="The agent found no accounts in /etc/passwd on this host."
             collectors={["local_users"]}

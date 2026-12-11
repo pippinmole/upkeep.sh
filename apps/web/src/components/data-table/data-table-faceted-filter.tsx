@@ -2,7 +2,7 @@
 "use no memo";
 
 import type { Column } from "@tanstack/react-table";
-import { PlusCircle } from "lucide-react";
+import { CirclePlusIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -46,7 +46,7 @@ export function DataTableFacetedFilter<TData extends object>({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size="sm" className="h-9 border-dashed">
-          <PlusCircle className="size-4" />
+          <CirclePlusIcon className="size-4" />
           {title}
           {selected.size > 0 && (
             <Badge variant="secondary" className="ml-1 rounded-sm px-1 font-normal">

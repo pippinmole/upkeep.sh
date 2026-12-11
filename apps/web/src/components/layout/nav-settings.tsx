@@ -1,6 +1,6 @@
 "use client";
 
-import { Settings } from "lucide-react";
+import { SettingsIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -25,7 +25,7 @@ export function NavSettings() {
       <SidebarMenuItem>
         <SidebarMenuButton asChild isActive={active} tooltip="Settings">
           <Link href={settingsSections[0].url} onClick={() => setOpenMobile(false)}>
-            <Settings />
+            <SettingsIcon />
             <span>Settings</span>
           </Link>
         </SidebarMenuButton>

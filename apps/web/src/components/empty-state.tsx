@@ -1,4 +1,5 @@
-import { CheckCircle2, Loader2, type LucideIcon } from "lucide-react";
+import { CircleCheckIcon, type LucideIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -66,11 +67,7 @@ export function EmptyState({
             s.icon,
           )}
         >
-          {loading ? (
-            <Loader2 className="animate-spin" aria-hidden />
-          ) : (
-            Icon && <Icon aria-hidden />
-          )}
+          {loading ? <Spinner /> : Icon && <Icon aria-hidden />}
         </div>
       )}
       <div className="flex max-w-md flex-col gap-1">
@@ -82,7 +79,7 @@ export function EmptyState({
           {steps.map((step, i) => (
             <li key={i} className="flex items-center gap-2">
               {step.done ? (
-                <CheckCircle2 className="text-success size-4 shrink-0" aria-hidden />
+                <CircleCheckIcon className="text-success size-4 shrink-0" aria-hidden />
               ) : (
                 <span
                   aria-hidden

@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertTriangle, Loader2, Plus } from "lucide-react";
+import { TriangleAlertIcon, PlusIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import { useState, useTransition } from "react";
 
 import { CopyButton } from "@/components/copy-button";
@@ -106,7 +107,7 @@ export function CreateTokenButton({ mcpUrl }: { mcpUrl: string }) {
   return (
     <>
       <Button onClick={() => change(true)}>
-        <Plus />
+        <PlusIcon />
         Create token
       </Button>
       <Dialog open={open} onOpenChange={change}>
@@ -123,7 +124,7 @@ export function CreateTokenButton({ mcpUrl }: { mcpUrl: string }) {
                 </DialogDescription>
               </DialogHeader>
               <Alert className="border-warning/40 bg-warning/10 text-warning-fg [&>svg]:text-warning-fg">
-                <AlertTriangle className="h-4 w-4" />
+                <TriangleAlertIcon className="h-4 w-4" />
                 <AlertTitle>Copy the token now</AlertTitle>
                 <AlertDescription>
                   It isn&rsquo;t shown again. If it&rsquo;s lost, revoke it and create a new one.
@@ -188,7 +189,7 @@ export function CreateTokenButton({ mcpUrl }: { mcpUrl: string }) {
               </div>
               {error && (
                 <Alert variant="destructive">
-                  <AlertTriangle className="h-4 w-4" />
+                  <TriangleAlertIcon className="h-4 w-4" />
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
               )}
@@ -202,7 +203,7 @@ export function CreateTokenButton({ mcpUrl }: { mcpUrl: string }) {
                   Cancel
                 </Button>
                 <Button type="submit" disabled={pending}>
-                  {pending && <Loader2 className="animate-spin" />}
+                  {pending && <Spinner />}
                   {pending ? "Creating…" : "Create token"}
                 </Button>
               </DialogFooter>

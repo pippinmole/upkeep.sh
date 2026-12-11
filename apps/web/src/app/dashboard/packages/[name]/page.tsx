@@ -1,4 +1,4 @@
-import { SearchX } from "lucide-react";
+import { SearchXIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -225,7 +225,7 @@ export default async function FleetPackagePage({ params }: { params: Params }) {
 
       {hosts.length === 0 && formerHosts.length === 0 && (
         <EmptyState
-          icon={SearchX}
+          icon={SearchXIcon}
           title="Not found on your hosts"
           description={
             <>

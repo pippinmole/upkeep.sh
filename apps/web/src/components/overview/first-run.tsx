@@ -1,4 +1,5 @@
-import { Container, Radar, ShieldCheck } from "lucide-react";
+import { ShieldCheckIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Container, Radar } from "lucide-react";
 import Link from "next/link";
 
 import { AddHostDialog } from "@/app/dashboard/hosts/add-host-dialog";
@@ -25,7 +26,7 @@ const STEPS = [
     body: "The agent sends its first snapshot within a minute of starting.",
   },
   {
-    icon: ShieldCheck,
+    icon: ShieldCheckIcon,
     title: "See what needs fixing",
     body: "Vulnerabilities, open ports and pending reboots show up here, most urgent first.",
   },

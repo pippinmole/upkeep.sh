@@ -1,4 +1,4 @@
-import { ScrollText } from "lucide-react";
+import { ScrollTextIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -48,7 +48,7 @@ export default async function DeliveryLogPage({
       )}
       {deliveries.length === 0 ? (
         <EmptyState
-          icon={ScrollText}
+          icon={ScrollTextIcon}
           title="Nothing sent yet"
           description={
             notificationId ? (

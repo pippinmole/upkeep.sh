@@ -1,4 +1,5 @@
-import { AlertTriangle, Boxes, Network, PlugZap, type LucideIcon } from "lucide-react";
+import { TriangleAlertIcon, NetworkIcon, type LucideIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Boxes, PlugZap } from "lucide-react";
 
 import { RegisterAgentDialog } from "@/app/dashboard/agents/register-agent-dialog";
 import {
@@ -120,7 +121,7 @@ function describe(
       const by = agentNames(agents, true) ?? "another agent";
       const mode = agents.find((a) => a.mode !== "local")?.mode ?? "ssh";
       return {
-        icon: Network,
+        icon: NetworkIcon,
         title: "Docker data needs an agent on this host",
         body: (
           <>
@@ -164,7 +165,7 @@ function describe(
     }
     case "engine_unavailable":
       return {
-        icon: AlertTriangle,
+        icon: TriangleAlertIcon,
         warn: true,
         title: "The Docker engine isn't reachable",
         body: (
@@ -188,7 +189,7 @@ function describe(
       };
     case "error":
       return {
-        icon: AlertTriangle,
+        icon: TriangleAlertIcon,
         warn: true,
         title: `Couldn't collect ${what} in the latest snapshot`,
         body: (

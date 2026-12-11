@@ -1,4 +1,5 @@
-import { FileChartColumn, FileText } from "lucide-react";
+import { FileTextIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { FileChartColumn } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -89,7 +90,7 @@ export default async function ReportsPage() {
             </SectionHeading>
             {recent.length === 0 ? (
               <EmptyState
-                icon={FileText}
+                icon={FileTextIcon}
                 size="inline"
                 title="No reports yet"
                 description="The first one is generated at the next scheduled time, or use “Send now” to get one straight away."

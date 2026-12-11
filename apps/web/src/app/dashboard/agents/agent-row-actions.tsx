@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, KeyRound, MoreHorizontal } from "lucide-react";
+import { BanIcon, KeyRoundIcon, EllipsisIcon } from "@upkeep/ui/lib/chatcn-icons";
 import { useState } from "react";
 
 import { requestAgentRotation, revokeAgent } from "@/app/dashboard/manage-actions";
@@ -35,7 +35,7 @@ function AgentRowActionsControl({ agent }: { agent: AgentWithHosts }) {
             className="size-7"
             aria-label={`Actions for ${agent.name}`}
           >
-            <MoreHorizontal className="size-4" />
+            <EllipsisIcon className="size-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-52">
@@ -45,7 +45,7 @@ function AgentRowActionsControl({ agent }: { agent: AgentWithHosts }) {
             disabled={revoked || !!agent.rotateRequestedAt}
             onSelect={() => setDialog("rotate")}
           >
-            <KeyRound />
+            <KeyRoundIcon />
             {agent.rotateRequestedAt ? "Rotation pending" : "Rotate credentials"}
           </DropdownMenuItem>
           <DropdownMenuItem
@@ -53,7 +53,7 @@ function AgentRowActionsControl({ agent }: { agent: AgentWithHosts }) {
             onSelect={() => setDialog("revoke")}
             className="text-destructive focus:text-destructive"
           >
-            <Ban />
+            <BanIcon />
             Revoke agent
           </DropdownMenuItem>
         </DropdownMenuContent>

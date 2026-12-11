@@ -1,4 +1,5 @@
-import { Container, Package } from "lucide-react";
+import { PackageIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Container } from "lucide-react";
 import Link from "next/link";
 
 import { EcosystemIcon } from "@/components/brand";
@@ -14,7 +15,7 @@ import { NoFixBadge } from "./badges";
 // image). Server-safe: used from Server and Client Components.
 
 export function KindBadge({ kind }: { kind: VulnKind }) {
-  const Icon = kind === "image" ? Container : Package;
+  const Icon = kind === "image" ? Container : PackageIcon;
   return (
     <Badge variant="outline" className="text-muted-foreground gap-1 font-normal whitespace-nowrap">
       <Icon aria-hidden />

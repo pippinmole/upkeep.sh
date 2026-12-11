@@ -1,6 +1,6 @@
 "use client";
 
-import { KeyRound, RotateCw } from "lucide-react";
+import { KeyRoundIcon, RotateCwIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { ComponentType } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -69,7 +69,7 @@ export function SchemaFields({
             <div key={f.key} className="flex flex-col gap-1.5">
               <Label>{f.label}</Label>
               <div className="bg-muted/50 flex items-center gap-2 rounded-md border px-3 py-2 text-sm">
-                <KeyRound className="text-muted-foreground size-4 shrink-0" />
+                <KeyRoundIcon className="text-muted-foreground size-4 shrink-0" />
                 <span className="flex-1">
                   {mode === "create"
                     ? "Generated when you save, and shown once."
@@ -85,7 +85,7 @@ export function SchemaFields({
                     disabled={rotating}
                     onClick={() => onRotate(f.key)}
                   >
-                    <RotateCw className={rotating ? "animate-spin" : undefined} />
+                    <RotateCwIcon className={rotating ? "animate-spin" : undefined} />
                     Rotate
                   </Button>
                 )}

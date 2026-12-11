@@ -1,4 +1,4 @@
-import { BellRing, RotateCw, ShieldCheck } from "lucide-react";
+import { BellRingIcon, RotateCwIcon, ShieldCheckIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 
@@ -107,7 +107,7 @@ export default async function HostLayout({
             {firing > 0 && (
               <Link href={hostAlertsHref(host.id)} title="Alerts firing on this host">
                 <Badge variant="warning">
-                  <BellRing aria-hidden />
+                  <BellRingIcon aria-hidden />
                   {firing} {firing === 1 ? "alert" : "alerts"} firing
                 </Badge>
               </Link>
@@ -121,7 +121,7 @@ export default async function HostLayout({
                     : undefined
                 }
               >
-                <RotateCw aria-hidden />
+                <RotateCwIcon aria-hidden />
                 Reboot required
               </Badge>
             )}
@@ -139,7 +139,7 @@ export default async function HostLayout({
               host.inventory.length > 0 &&
               imageVulns.open === 0 && (
                 <Badge variant="success">
-                  <ShieldCheck aria-hidden />
+                  <ShieldCheckIcon aria-hidden />
                   No open vulnerabilities
                 </Badge>
               )

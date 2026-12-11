@@ -1,4 +1,4 @@
-import { type LucideIcon, Monitor, Server } from "lucide-react";
+import { type LucideIcon, MonitorIcon, ServerIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { osLabel, osName } from "@/lib/os";
 import { cn } from "@/lib/utils";
@@ -25,7 +25,7 @@ const OS_MARKS: Record<string, BrandMarkName> = {
 };
 
 const OS_FALLBACKS: Record<string, LucideIcon> = {
-  windows: Monitor,
+  windows: MonitorIcon,
 };
 
 // An OS icon, optionally followed by "Name version". The icon carries the
@@ -50,7 +50,7 @@ export function OsLogo({
   const icon = (
     <MarkOrIcon
       mark={OS_MARKS[id]}
-      fallback={OS_FALLBACKS[id] ?? Server}
+      fallback={OS_FALLBACKS[id] ?? ServerIcon}
       size={size}
       colored={colored}
       title={withLabel ? "" : name}

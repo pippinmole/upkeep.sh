@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
+import { ChevronRightIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { DataTableColumnHeader } from "@/components/data-table/data-table-column-header";
 import { dataTableColumnHelper } from "@/components/data-table/features";
@@ -54,7 +54,7 @@ export const agentColumns = col.columns([
         aria-expanded={row.getIsExpanded()}
         aria-label={row.getIsExpanded() ? "Hide hosts" : "Show hosts"}
       >
-        <ChevronRight
+        <ChevronRightIcon
           className={cn("size-4 transition-transform", row.getIsExpanded() && "rotate-90")}
         />
       </Button>

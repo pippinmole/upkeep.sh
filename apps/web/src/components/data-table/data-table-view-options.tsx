@@ -2,7 +2,7 @@
 "use no memo";
 
 import type { ReactTable } from "@tanstack/react-table";
-import { Settings2 } from "lucide-react";
+import { Settings2Icon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -31,7 +31,7 @@ export function DataTableViewOptions<TData extends object>({
       <DropdownMenuTrigger asChild>
         {/* Icon-only below lg; the aria-label matches the visible text. */}
         <Button variant="outline" size="sm" className="ml-auto h-9" aria-label="Columns">
-          <Settings2 className="size-4" />
+          <Settings2Icon className="size-4" />
           <span className="hidden lg:inline">Columns</span>
         </Button>
       </DropdownMenuTrigger>

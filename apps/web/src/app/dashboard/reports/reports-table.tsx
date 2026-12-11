@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckCircle2, Loader2, MoreHorizontal, Plus, Send } from "lucide-react";
+import { CircleCheckIcon, EllipsisIcon, PlusIcon, SendIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 
@@ -63,14 +64,14 @@ function SendNowDialog({
         </DialogHeader>
         {state.pending ? (
           <p className="flex items-center gap-2 text-sm">
-            <Loader2 className="size-4 animate-spin" /> Queuing…
+            <Spinner className="size-4" /> Queuing…
           </p>
         ) : state.error ? (
           <p className="text-destructive text-sm">{state.error}</p>
         ) : (
           <div className="flex flex-col gap-2 text-sm">
             <p className="flex items-center gap-2 font-medium">
-              <CheckCircle2 className="text-success size-4" />
+              <CircleCheckIcon className="text-success size-4" />
               Report queued; it&apos;ll appear under{" "}
               <Link
                 href={scheduleReportsHref(schedule.id)}
@@ -125,7 +126,7 @@ function SendNowButtonControl({ schedule }: { schedule: Pick<ScheduleRow, "id" |
   return (
     <>
       <Button variant="outline" onClick={send}>
-        <Send />
+        <SendIcon />
         Send now
       </Button>
       {dialog}
@@ -145,7 +146,7 @@ function ScheduleActionsControl({ schedule, ctx }: { schedule: ScheduleRow; ctx:
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon" className="size-8" aria-label="Schedule actions">
-            <MoreHorizontal className="size-4" />
+            <EllipsisIcon className="size-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -276,7 +277,7 @@ function AddScheduleButtonControl(ctx: Ctx) {
     <>
       <span title={noChannels ? "Add a channel first" : undefined} className="inline-flex">
         <Button onClick={() => setOpen(true)} disabled={noChannels}>
-          <Plus />
+          <PlusIcon />
           New schedule
         </Button>
       </span>

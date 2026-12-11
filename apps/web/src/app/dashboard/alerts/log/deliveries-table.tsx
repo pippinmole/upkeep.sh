@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, RefreshCw } from "lucide-react";
+import { ChevronRightIcon, RefreshCwIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
@@ -73,7 +73,7 @@ const columns = col.columns([
         aria-expanded={row.getIsExpanded()}
         aria-label={row.getIsExpanded() ? "Hide attempts" : "Show attempts"}
       >
-        <ChevronRight
+        <ChevronRightIcon
           className={cn("size-4 transition-transform", row.getIsExpanded() && "rotate-90")}
         />
       </Button>
@@ -169,7 +169,7 @@ export function DeliveriesTable({ deliveries }: { deliveries: DeliveryRow[] }) {
     <div className="flex flex-col gap-3">
       <div className="flex justify-end">
         <Button variant="outline" size="sm" onClick={() => startRefresh(() => router.refresh())}>
-          <RefreshCw className={refreshing ? "animate-spin" : undefined} />
+          <RefreshCwIcon className={refreshing ? "animate-spin" : undefined} />
           Refresh
         </Button>
       </div>

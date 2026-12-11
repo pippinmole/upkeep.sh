@@ -1,6 +1,7 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
+
 import { useActionState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -51,7 +52,7 @@ export function ChangePasswordForm({
         </p>
       )}
       <Button type="submit" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />}
+        {pending && <Spinner />}
         Change password
       </Button>
     </form>

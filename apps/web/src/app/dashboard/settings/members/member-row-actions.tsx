@@ -1,6 +1,6 @@
 "use client";
 
-import { MoreHorizontal } from "lucide-react";
+import { EllipsisIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -25,7 +25,7 @@ function MenuTrigger({ label }: { label: string }) {
   return (
     <DropdownMenuTrigger asChild>
       <Button variant="ghost" size="icon" className="size-8" aria-label={label}>
-        <MoreHorizontal className="size-4" />
+        <EllipsisIcon className="size-4" />
       </Button>
     </DropdownMenuTrigger>
   );

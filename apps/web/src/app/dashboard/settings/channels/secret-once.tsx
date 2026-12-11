@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle } from "lucide-react";
+import { TriangleAlertIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { CopyButton } from "@/components/copy-button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -15,7 +15,7 @@ export function SecretOnce({ type, secrets }: { type: string; secrets: Record<st
   return (
     <div className="flex flex-col gap-4">
       <Alert className="border-warning/40 bg-warning/10 text-warning-fg [&>svg]:text-warning-fg">
-        <AlertTriangle className="h-4 w-4" />
+        <TriangleAlertIcon className="h-4 w-4" />
         <AlertTitle>Copy this now</AlertTitle>
         <AlertDescription>
           This secret is shown only once and can&apos;t be retrieved again. If you lose it, rotate

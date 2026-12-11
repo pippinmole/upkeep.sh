@@ -1,14 +1,12 @@
 "use client";
 
 import {
-  Boxes,
-  Container,
   type LucideIcon,
-  Package,
-  RadioTower,
-  Server,
-  ShieldAlert,
-} from "lucide-react";
+  PackageIcon,
+  ServerIcon,
+  ShieldAlertIcon,
+} from "@upkeep/ui/lib/chatcn-icons";
+import { Boxes, Container, RadioTower } from "lucide-react";
 
 import { CommandGroup, CommandItem } from "@/components/ui/command";
 import type { SearchResponse, SearchResult } from "@/lib/search/map";
@@ -17,9 +15,9 @@ import { cn } from "@/lib/utils";
 
 // Display order and headings of the server's result groups.
 const GROUPS: { key: SearchGroup; heading: string; icon: LucideIcon }[] = [
-  { key: "vulnerabilities", heading: "Vulnerabilities", icon: ShieldAlert },
-  { key: "hosts", heading: "Hosts", icon: Server },
-  { key: "packages", heading: "Packages", icon: Package },
+  { key: "vulnerabilities", heading: "Vulnerabilities", icon: ShieldAlertIcon },
+  { key: "hosts", heading: "Hosts", icon: ServerIcon },
+  { key: "packages", heading: "Packages", icon: PackageIcon },
   { key: "images", heading: "Images", icon: Boxes },
   { key: "containers", heading: "Containers", icon: Container },
   { key: "agents", heading: "Agents", icon: RadioTower },

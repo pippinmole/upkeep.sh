@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronsUpDown, KeyRound, LogOut } from "lucide-react";
+import { ChevronsUpDownIcon, KeyRoundIcon, LogOutIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -48,7 +48,7 @@ export function NavUser({ user }: { user: User }) {
                 <span className="truncate font-semibold">{user.name}</span>
                 <span className="truncate text-xs">{user.email}</span>
               </div>
-              <ChevronsUpDown className="ml-auto size-4" />
+              <ChevronsUpDownIcon className="ml-auto size-4" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -74,14 +74,14 @@ export function NavUser({ user }: { user: User }) {
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
               <Link href="/change-password">
-                <KeyRound />
+                <KeyRoundIcon />
                 Change password
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <form action={logOut} className="w-full">
                 <button type="submit" className="flex w-full items-center gap-2">
-                  <LogOut />
+                  <LogOutIcon />
                   Log out
                 </button>
               </form>

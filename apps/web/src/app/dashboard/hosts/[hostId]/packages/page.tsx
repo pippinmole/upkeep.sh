@@ -1,4 +1,4 @@
-import { History, Info, Package } from "lucide-react";
+import { HistoryIcon, InfoIcon, PackageIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -219,7 +219,7 @@ export default async function HostPackagesPage({
   if (host.inventory.length === 0) {
     return (
       <EmptyState
-        icon={Package}
+        icon={PackageIcon}
         title="No package inventory yet"
         description="Installed packages appear here once the agent reports its first inventory. If it has reported, check the collector notes above for a failed package source."
       />
@@ -266,7 +266,7 @@ export default async function HostPackagesPage({
       )}
       {at && (
         <Alert>
-          <History className="size-4" />
+          <HistoryIcon className="size-4" />
           <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
             <span>
               Inventory as of <strong>{formatDateTime(at)}</strong>: packages installed at that
@@ -439,7 +439,7 @@ function PackageSheet({
       <div className="flex flex-col gap-3 text-sm">
         {kernelNote && (
           <Alert>
-            <Info className="size-4" />
+            <InfoIcon className="size-4" />
             <AlertDescription>{kernelNote}</AlertDescription>
           </Alert>
         )}

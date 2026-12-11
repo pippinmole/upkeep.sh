@@ -1,4 +1,4 @@
-import { Cog } from "lucide-react";
+import { SettingsIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 
 import { hostTitle, requireHost } from "@/lib/host-page";
@@ -40,7 +40,7 @@ export default async function HostServicesPage({ params }: { params: Params }) {
       ) : (
         freshness && (
           <FactEmptyState
-            icon={Cog}
+            icon={SettingsIcon}
             title="No services"
             description="The agent found no systemd services on this host."
             collectors={["systemd_services"]}

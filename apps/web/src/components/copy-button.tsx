@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { CheckIcon, CopyIcon } from "@upkeep/ui/lib/chatcn-icons";
 import { useState } from "react";
 
 import { Button, type ButtonProps } from "@/components/ui/button";
@@ -38,9 +38,9 @@ export function CopyButton({ text, className, ...rest }: Props) {
             {...rest}
           >
             {isCopied ? (
-              <Check strokeWidth={1.5} className="text-success m-auto" />
+              <CheckIcon strokeWidth={1.5} className="text-success m-auto" />
             ) : (
-              <Copy strokeWidth={1.5} className="m-auto" />
+              <CopyIcon strokeWidth={1.5} className="m-auto" />
             )}
           </Button>
         </TooltipTrigger>

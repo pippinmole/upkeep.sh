@@ -1,4 +1,4 @@
-import { BellRing } from "lucide-react";
+import { BellRingIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -34,7 +34,7 @@ export default async function AlertsPage({
   if (!any) {
     return (
       <EmptyState
-        icon={BellRing}
+        icon={BellRingIcon}
         title="No alerts yet"
         description="Alerts appear here when a host matches one of your alert rules, for example the default rule that watches for SSH (port 22) listening on a non-loopback address."
         action={

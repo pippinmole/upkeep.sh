@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 
 import { MIN_QUERY_LENGTH } from "@/lib/search/query";
 
@@ -23,7 +23,7 @@ export function SearchStatus({
   if (loading) {
     text = (
       <>
-        <Loader2 className="size-3.5 animate-spin" /> Searching…
+        <Spinner className="size-3.5" /> Searching…
       </>
     );
   } else if (error) {

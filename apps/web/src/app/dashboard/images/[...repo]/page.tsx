@@ -1,4 +1,5 @@
-import { Container, X } from "lucide-react";
+import { XIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Container } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -270,7 +271,7 @@ export default async function FleetImagePage({
               <Link href={repoHref(repoKey)}>
                 <Badge variant="secondary" className="gap-1 font-normal">
                   {filterLabel}
-                  <X className="size-3" aria-label="Clear filter" />
+                  <XIcon className="size-3" aria-label="Clear filter" />
                 </Badge>
               </Link>
             )}

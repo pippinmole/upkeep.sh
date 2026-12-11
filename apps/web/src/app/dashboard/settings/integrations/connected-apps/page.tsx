@@ -1,4 +1,4 @@
-import { Plug } from "lucide-react";
+import { PlugIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -29,7 +29,7 @@ export default async function ConnectedAppsPage() {
       </SectionDescription>
       {apps.length === 0 ? (
         <EmptyState
-          icon={Plug}
+          icon={PlugIcon}
           size="section"
           title="No connected apps"
           description={

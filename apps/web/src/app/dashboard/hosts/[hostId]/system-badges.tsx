@@ -1,4 +1,4 @@
-import { RefreshCcw } from "lucide-react";
+import { RefreshCcwIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
@@ -15,7 +15,7 @@ export function RestartBadge({ sys, hostId }: { sys: HostSystem | null; hostId: 
   return (
     <Link href={`/dashboard/hosts/${hostId}`}>
       <Badge variant="warning" title="Processes still running deleted (upgraded) shared libraries">
-        <RefreshCcw aria-hidden />
+        <RefreshCcwIcon aria-hidden />
         {restart} {restart === 1 ? "process needs" : "processes need"} restart
       </Badge>
     </Link>

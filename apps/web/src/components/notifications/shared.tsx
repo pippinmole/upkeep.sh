@@ -1,6 +1,7 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
+
 import { type ComponentType, type ReactNode, useTransition } from "react";
 
 import { ChannelIcon } from "@/components/brand/channel-icon";
@@ -74,7 +75,7 @@ export function ConfirmDialog({
               })
             }
           >
-            {pending && <Loader2 className="animate-spin" />}
+            {pending && <Spinner />}
             {confirmLabel}
           </Button>
         </DialogFooter>

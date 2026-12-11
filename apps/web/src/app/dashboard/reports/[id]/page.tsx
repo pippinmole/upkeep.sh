@@ -1,4 +1,4 @@
-import { AlertTriangle } from "lucide-react";
+import { TriangleAlertIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -129,7 +129,7 @@ export default async function ReportPage({ params }: { params: Params }) {
 
       {!model ? (
         <Alert>
-          <AlertTriangle className="h-4 w-4" />
+          <TriangleAlertIcon className="h-4 w-4" />
           <AlertTitle>This report can&apos;t be shown</AlertTitle>
           <AlertDescription>
             It was stored in report format version {String(s?.schema_version ?? "unknown")}, and

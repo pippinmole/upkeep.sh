@@ -1,4 +1,4 @@
-import { AlertTriangle } from "lucide-react";
+import { TriangleAlertIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { collectorLabel } from "@/lib/host-page";
@@ -16,7 +16,7 @@ export function CollectorFailures({ errors }: { errors: [string, CollectorStatus
 
   return (
     <Alert variant={packagesFailed ? "destructive" : "default"}>
-      <AlertTriangle className={packagesFailed ? "size-4" : "text-warning-fg! size-4"} />
+      <TriangleAlertIcon className={packagesFailed ? "size-4" : "text-warning-fg! size-4"} />
       <AlertTitle>
         {errors.length === 1
           ? "A collector failed in the latest snapshot"

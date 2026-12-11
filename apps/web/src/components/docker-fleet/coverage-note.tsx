@@ -1,4 +1,4 @@
-import { Info } from "lucide-react";
+import { InfoIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import type { DockerCoverage } from "@/lib/queries-docker-fleet";
 
@@ -35,7 +35,7 @@ export function DockerCoverageNote({ coverage }: { coverage: DockerCoverage }) {
   if (coverage.hosts === 0 || coverage.missing.length === 0) return null;
   return (
     <div className="bg-muted/40 text-muted-foreground flex gap-2 rounded-lg border px-4 py-3 text-sm">
-      <Info className="mt-0.5 size-4 shrink-0" />
+      <InfoIcon className="mt-0.5 size-4 shrink-0" />
       <div className="flex flex-col gap-1">
         <p className="text-foreground">
           Docker data from {coverage.reporting} of {hostsWord(coverage.hosts)}.

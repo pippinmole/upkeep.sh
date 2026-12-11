@@ -1,4 +1,4 @@
-import { Package, Plus } from "lucide-react";
+import { PackageIcon, PlusIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -66,13 +66,13 @@ export default async function FleetPackagesPage({
         {header}
         <EmptyState
           size="page"
-          icon={Package}
+          icon={PackageIcon}
           title="No package inventory yet"
           description="Each host's agent reports its installed packages with every snapshot. Add a host to see them here."
           action={
             <Button asChild>
               <Link href="/dashboard/hosts">
-                <Plus aria-hidden />
+                <PlusIcon aria-hidden />
                 Add a host
               </Link>
             </Button>

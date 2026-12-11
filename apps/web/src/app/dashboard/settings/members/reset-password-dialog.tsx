@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertTriangle, Loader2 } from "lucide-react";
+import { TriangleAlertIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import { useState, useTransition } from "react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -111,7 +112,7 @@ export function ResetPasswordDialog({
             />
             {error && (
               <Alert variant="destructive">
-                <AlertTriangle className="h-4 w-4" />
+                <TriangleAlertIcon className="h-4 w-4" />
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
@@ -125,7 +126,7 @@ export function ResetPasswordDialog({
                 Cancel
               </Button>
               <Button type="submit" disabled={pending || password.length < MIN_PASSWORD}>
-                {pending && <Loader2 className="animate-spin" />}
+                {pending && <Spinner />}
                 Reset password
               </Button>
             </DialogFooter>

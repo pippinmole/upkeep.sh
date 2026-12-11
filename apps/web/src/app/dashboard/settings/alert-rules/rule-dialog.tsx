@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertTriangle, Loader2 } from "lucide-react";
+import { TriangleAlertIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import { useState, useTransition } from "react";
 
 import { NotificationSettingsLink } from "@/components/notifications/links";
@@ -115,7 +116,7 @@ export function RuleDialog({
         <form onSubmit={submit} className="flex flex-col gap-4">
           {error && (
             <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4" />
+              <TriangleAlertIcon className="h-4 w-4" />
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
@@ -218,7 +219,7 @@ export function RuleDialog({
               Cancel
             </Button>
             <Button type="submit" disabled={pending}>
-              {pending && <Loader2 className="animate-spin" />}
+              {pending && <Spinner />}
               {rule ? "Save" : "Create rule"}
             </Button>
           </DialogFooter>

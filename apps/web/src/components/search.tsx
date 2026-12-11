@@ -1,6 +1,6 @@
 "use client";
 
-import { Search as SearchIcon } from "lucide-react";
+import { SearchIcon } from "@upkeep/ui/lib/chatcn-icons";
 import { useSyncExternalStore } from "react";
 
 import { cn } from "@/lib/utils";

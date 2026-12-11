@@ -1,4 +1,4 @@
-import { History } from "lucide-react";
+import { HistoryIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -168,7 +168,7 @@ export default async function HostHistoryPage({
   if (ats.length === 0) {
     return (
       <EmptyState
-        icon={History}
+        icon={HistoryIcon}
         title={before ? "No older changes" : "No changes yet"}
         description={
           before

@@ -3,7 +3,12 @@
 
 import type { ReactTable } from "@tanstack/react-table";
 import type { ReactNode } from "react";
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronsLeftIcon,
+  ChevronsRightIcon,
+} from "@upkeep/ui/lib/chatcn-icons";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -66,28 +71,28 @@ export function DataTablePagination<TData extends object>({
             onClick={() => table.firstPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            <ChevronsLeft className="size-4" />
+            <ChevronsLeftIcon className="size-4" />
           </PageButton>
           <PageButton
             label="Previous page"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            <ChevronLeft className="size-4" />
+            <ChevronLeftIcon className="size-4" />
           </PageButton>
           <PageButton
             label="Next page"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            <ChevronRight className="size-4" />
+            <ChevronRightIcon className="size-4" />
           </PageButton>
           <PageButton
             label="Last page"
             onClick={() => table.lastPage()}
             disabled={!table.getCanLastPage()}
           >
-            <ChevronsRight className="size-4" />
+            <ChevronsRightIcon className="size-4" />
           </PageButton>
         </div>
       </div>

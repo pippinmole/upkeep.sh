@@ -1,6 +1,6 @@
 "use client";
 
-import { MoreHorizontal, Plus } from "lucide-react";
+import { EllipsisIcon, PlusIcon } from "@upkeep/ui/lib/chatcn-icons";
 import { useState, useTransition } from "react";
 
 import { ConfirmDialog } from "@/components/notifications/shared";
@@ -36,7 +36,7 @@ function RuleActionsControl({ rule, ctx }: { rule: AlertRuleRow; ctx: RuleCtx })
             className="size-8"
             aria-label={`Actions for ${rule.name}`}
           >
-            <MoreHorizontal className="size-4" />
+            <EllipsisIcon className="size-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -85,7 +85,7 @@ function AddRuleButtonControl(ctx: RuleCtx) {
   return (
     <>
       <Button onClick={() => setOpen(true)}>
-        <Plus />
+        <PlusIcon />
         New rule
       </Button>
       {open && <RuleDialog open={open} onOpenChange={setOpen} {...ctx} />}

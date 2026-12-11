@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, KeyRound, Loader2 } from "lucide-react";
+import { TriangleAlertIcon, CircleCheckIcon, KeyRoundIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
 
@@ -97,7 +98,7 @@ export function RemoteTargetPanel({
   if (!loaded) {
     return (
       <div className="text-muted-foreground flex items-center gap-2 text-sm">
-        <Loader2 className="size-4 animate-spin" /> Loading…
+        <Spinner className="size-4" /> Loading…
       </div>
     );
   }
@@ -142,7 +143,7 @@ export function RemoteTargetPanel({
 
       {connected && (
         <Alert>
-          <CheckCircle2 className="h-4 w-4" />
+          <CircleCheckIcon className="h-4 w-4" />
           <AlertTitle>Connected</AlertTitle>
           <AlertDescription>
             Last snapshot {relativeTime(t.lastCollectedAt)}.{" "}
@@ -180,12 +181,12 @@ export function RemoteTargetPanel({
       {needsKey && t.pendingKey && (
         <section className="flex flex-col gap-2">
           <h3 className="flex items-center gap-1.5 font-medium">
-            <KeyRound className="size-4" />
+            <KeyRoundIcon className="size-4" />
             {mismatch ? "The host key changed" : "2. Confirm the host key"}
           </h3>
           {mismatch && (
             <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4" />
+              <TriangleAlertIcon className="h-4 w-4" />
               <AlertTitle>Collection is paused</AlertTitle>
               <AlertDescription>
                 The host presented a different key than the one you confirmed
@@ -213,7 +214,7 @@ export function RemoteTargetPanel({
           {confirmError && <p className="text-destructive">{confirmError}</p>}
           <div>
             <Button onClick={() => handleConfirm(t.pendingKey!)} disabled={pending}>
-              {pending && <Loader2 className="animate-spin" />}
+              {pending && <Spinner />}
               {mismatch ? "Accept the new key" : "The fingerprint matches"}
             </Button>
           </div>
@@ -229,7 +230,7 @@ function StatusLine({ target: t }: { target: RemoteTarget }) {
   if (t.errorCode && ERROR_TITLE[t.errorCode]) {
     return (
       <Alert variant="destructive">
-        <AlertTriangle className="h-4 w-4" />
+        <TriangleAlertIcon className="h-4 w-4" />
         <AlertTitle>{ERROR_TITLE[t.errorCode]}</AlertTitle>
         <AlertDescription>
           {t.error && <span className="font-mono text-xs break-all">{t.error}</span>}
@@ -243,7 +244,7 @@ function StatusLine({ target: t }: { target: RemoteTarget }) {
   }
   return (
     <div className="text-muted-foreground flex items-center gap-2">
-      <Loader2 className="size-4 animate-spin" />
+      <Spinner className="size-4" />
       {t.hostKey
         ? "Host key confirmed. Waiting for the agent to connect and send the first snapshot…"
         : "Waiting for the agent to pick up the new host (it checks about once a minute)…"}

@@ -1,4 +1,5 @@
-import { ArrowRight, RadioTower, Server } from "lucide-react";
+import { ArrowRightIcon, ServerIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { RadioTower } from "lucide-react";
 import type { Metadata } from "next";
 
 import { EmptyState } from "@/components/empty-state";
@@ -77,9 +78,9 @@ function AgentToHost() {
         <RadioTower className="size-3.5" aria-hidden />
         Agent
       </span>
-      <ArrowRight className="size-3.5" aria-label="reports" />
+      <ArrowRightIcon className="size-3.5" aria-label="reports" />
       <span className="inline-flex items-center gap-1">
-        <Server className="size-3.5" aria-hidden />
+        <ServerIcon className="size-3.5" aria-hidden />
         Host(s)
       </span>
     </p>

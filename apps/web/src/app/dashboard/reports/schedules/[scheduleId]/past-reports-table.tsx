@@ -1,6 +1,6 @@
 "use client";
 
-import { RefreshCw } from "lucide-react";
+import { RefreshCwIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
@@ -85,7 +85,7 @@ export function RefreshButton() {
   const [refreshing, startRefresh] = useTransition();
   return (
     <Button variant="outline" onClick={() => startRefresh(() => router.refresh())}>
-      <RefreshCw className={refreshing ? "animate-spin" : undefined} />
+      <RefreshCwIcon className={refreshing ? "animate-spin" : undefined} />
       Refresh
     </Button>
   );

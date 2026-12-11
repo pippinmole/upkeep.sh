@@ -1,6 +1,6 @@
 "use client";
 
-import { RefreshCw } from "lucide-react";
+import { RefreshCwIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { CopyButton } from "@/components/copy-button";
 import { FieldError } from "@/components/notifications/shared";
@@ -50,7 +50,7 @@ export function TemporaryPasswordField({
             title="Generate a new password"
             onClick={() => onChange(generateTemporaryPassword())}
           >
-            <RefreshCw />
+            <RefreshCwIcon />
           </Button>
           <CopyButton variant="ghost" text={value} disabled={!value} />
         </div>

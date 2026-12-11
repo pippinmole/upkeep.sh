@@ -1,6 +1,6 @@
 "use client";
 
-import { Search as SearchIcon } from "lucide-react";
+import { SearchIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { CommandGroup, CommandItem } from "@/components/ui/command";
 import { listHref } from "@/lib/search/links";

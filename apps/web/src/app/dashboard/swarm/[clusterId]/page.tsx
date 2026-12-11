@@ -1,4 +1,4 @@
-import { Info, Lock } from "lucide-react";
+import { InfoIcon, LockIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -120,7 +120,7 @@ export default async function SwarmClusterPage({ params }: { params: Params }) {
 
       {lockedManagers.length > 0 && (
         <div className="border-warning/40 bg-warning/10 text-warning-fg flex gap-2 rounded-lg border px-4 py-3 text-sm">
-          <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <LockIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
           <p>
             {lockedManagers.map(hostName).join(", ")}{" "}
             {lockedManagers.length === 1 ? "is a locked manager" : "are locked managers"}{" "}
@@ -131,7 +131,7 @@ export default async function SwarmClusterPage({ params }: { params: Params }) {
       )}
 
       <div className="bg-muted/40 text-muted-foreground flex gap-2 rounded-lg border px-4 py-3 text-sm">
-        <Info className="mt-0.5 size-4 shrink-0" />
+        <InfoIcon className="mt-0.5 size-4 shrink-0" />
         <p>
           Only nodes running an agent are listed. Tasks on worker nodes without an agent count
           towards running / desired but their containers aren&apos;t shown.

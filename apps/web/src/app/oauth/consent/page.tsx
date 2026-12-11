@@ -1,5 +1,5 @@
 import { verifyOAuthQueryParams } from "@better-auth/oauth-provider";
-import { Check } from "lucide-react";
+import { CheckIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
@@ -93,7 +93,7 @@ export default async function ConsentPage({
           <ul className="flex flex-col gap-1.5">
             {scopes.map((s) => (
               <li key={s} className="flex items-start gap-2 text-sm">
-                <Check className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
+                <CheckIcon className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
                 {describeScope(s)}
               </li>
             ))}

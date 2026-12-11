@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, Loader2 } from "lucide-react";
+import { TriangleAlertIcon, CircleCheckIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
 
@@ -96,7 +97,7 @@ export function EnrollAgentPanel({
       <div className="flex flex-col gap-4">
         {error && (
           <Alert variant="destructive">
-            <AlertTriangle className="h-4 w-4" />
+            <TriangleAlertIcon className="h-4 w-4" />
             <AlertTitle>Error</AlertTitle>
             <AlertDescription>{error}</AlertDescription>
           </Alert>
@@ -117,7 +118,7 @@ export function EnrollAgentPanel({
         </div>
         <div className="flex justify-end">
           <Button onClick={handleGenerate} disabled={pending}>
-            {pending && <Loader2 className="animate-spin" />}
+            {pending && <Spinner />}
             Generate install command
           </Button>
         </div>
@@ -146,7 +147,7 @@ export function EnrollAgentPanel({
       </div>
 
       <div className="border-warning/40 bg-warning/10 flex gap-3 rounded-lg border px-4 py-3 text-sm">
-        <AlertTriangle className="text-warning-fg mt-0.5 size-4 shrink-0" aria-hidden />
+        <TriangleAlertIcon className="text-warning-fg mt-0.5 size-4 shrink-0" aria-hidden />
         <div className="flex flex-col gap-1">
           <p className="text-warning-fg font-medium">Copy this now</p>
           <p className="text-muted-foreground">
@@ -209,7 +210,7 @@ function EnrollmentProgress({ token, issuedAt }: { token: string; issuedAt: stri
         className="border-success/40 bg-success/10 flex flex-col gap-3 rounded-lg border px-4 py-3 text-sm"
       >
         <p className="flex items-center gap-2 font-medium">
-          <CheckCircle2 className="text-success-fg size-4 shrink-0" aria-hidden />
+          <CircleCheckIcon className="text-success-fg size-4 shrink-0" aria-hidden />
           Connected: {status.hostname} is reporting
         </p>
         <div className="flex flex-wrap gap-2">
@@ -235,7 +236,7 @@ function EnrollmentProgress({ token, issuedAt }: { token: string; issuedAt: stri
       role="status"
       className="text-muted-foreground flex items-center gap-2 rounded-lg border px-4 py-3 text-sm"
     >
-      <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden />
+      <Spinner className="size-4 shrink-0" />
       {status.state === "enrolled" ? (
         <span>
           Agent <span className="text-foreground font-medium">{status.agentName}</span> enrolled,

@@ -1,6 +1,6 @@
 "use client";
 
-import { BellRing, RotateCw } from "lucide-react";
+import { BellRingIcon, RotateCwIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 
 import { OsLogo } from "@/components/brand";
@@ -50,7 +50,7 @@ export const hostColumns = col.columns([
           {h.label && <span className="text-muted-foreground">{h.hostname}</span>}
           {h.rebootRequired && !h.archivedAt && (
             <Badge variant="warning" title="The latest snapshot reports a pending reboot">
-              <RotateCw aria-hidden />
+              <RotateCwIcon aria-hidden />
               Reboot required
             </Badge>
           )}
@@ -164,7 +164,7 @@ export const hostColumns = col.columns([
           title={`${h.firingAlerts} firing alert${h.firingAlerts === 1 ? "" : "s"}`}
         >
           <Badge variant="warning" className="tabular-nums">
-            <BellRing aria-hidden />
+            <BellRingIcon aria-hidden />
             {h.firingAlerts} firing
           </Badge>
         </Link>

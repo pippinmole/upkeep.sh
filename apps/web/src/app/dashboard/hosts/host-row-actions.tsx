@@ -1,16 +1,15 @@
 "use client";
 
 import {
-  AlertTriangle,
-  Archive,
-  ArchiveRestore,
-  Combine,
-  Loader2,
-  MoreHorizontal,
-  Pencil,
-  SplitSquareHorizontal,
-  Trash2,
-} from "lucide-react";
+  TriangleAlertIcon,
+  ArchiveIcon,
+  EllipsisIcon,
+  PencilIcon,
+  Columns2Icon,
+  Trash2Icon,
+} from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
+import { ArchiveRestore, Combine } from "lucide-react";
 import { useState, useTransition } from "react";
 
 import {
@@ -68,14 +67,14 @@ function HostRowActionsControl({ host }: { host: HostListRow }) {
             className="size-7"
             aria-label={`Actions for ${host.hostname}`}
           >
-            <MoreHorizontal className="size-4" />
+            <EllipsisIcon className="size-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">
           <DropdownMenuLabel className="truncate">{display(host)}</DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => setDialog("rename")}>
-            <Pencil />
+            <PencilIcon />
             Rename
           </DropdownMenuItem>
           {host.duplicateOf && !archived && (
@@ -85,7 +84,7 @@ function HostRowActionsControl({ host }: { host: HostListRow }) {
                 Merge into {host.duplicateOf.hostname}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setDialog("dismiss")}>
-                <SplitSquareHorizontal />
+                <Columns2Icon />
                 Not a duplicate
               </DropdownMenuItem>
             </>
@@ -99,7 +98,7 @@ function HostRowActionsControl({ host }: { host: HostListRow }) {
             )
           ) : (
             <DropdownMenuItem onSelect={() => setDialog("archive")}>
-              <Archive />
+              <ArchiveIcon />
               Archive
             </DropdownMenuItem>
           )}
@@ -108,7 +107,7 @@ function HostRowActionsControl({ host }: { host: HostListRow }) {
             onSelect={() => setDialog("delete")}
             className="text-destructive focus:text-destructive"
           >
-            <Trash2 />
+            <Trash2Icon />
             Delete
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -270,7 +269,7 @@ function RenameDialog({
           </div>
           {error && (
             <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4" />
+              <TriangleAlertIcon className="h-4 w-4" />
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
@@ -284,7 +283,7 @@ function RenameDialog({
               Cancel
             </Button>
             <Button type="submit" disabled={pending}>
-              {pending && <Loader2 className="animate-spin" />}
+              {pending && <Spinner />}
               Save
             </Button>
           </DialogFooter>
