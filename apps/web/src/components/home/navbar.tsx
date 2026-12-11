@@ -2,7 +2,7 @@
 
 import { Button, buttonVariants } from "@upkeep/ui/components/chatcn/button";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@upkeep/ui/components/chatcn/menu";
-import { MenuIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { GithubIcon, MenuIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 
 import { FrameNodes } from "./frame";
@@ -40,6 +40,13 @@ export function Navbar({ bootstrapping }: { bootstrapping: boolean }) {
         </ul>
 
         <div className="col-start-3 flex items-center gap-1.5 justify-self-end">
+          <a
+            href="https://github.com/pippinmole/upkeep.sh"
+            aria-label="upkeep.sh on GitHub"
+            className={buttonVariants({ variant: "ghost", size: "icon-md" })}
+          >
+            <GithubIcon aria-hidden="true" />
+          </a>
           <Link
             href="/login"
             className={buttonVariants({
