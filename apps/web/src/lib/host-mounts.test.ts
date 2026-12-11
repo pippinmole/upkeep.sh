@@ -11,7 +11,7 @@ import { join } from "node:path";
 
 import { HOST_MOUNTS } from "@/lib/host-mounts";
 
-const composePath = join(import.meta.dir, "../../../agent/docker-compose.example.yml");
+const composePath = join(import.meta.dir, "../../../../agent/docker-compose.example.yml");
 const compose = readFileSync(composePath, "utf8");
 
 // Parse the long-form bind volumes (source/target/read_only, recursive)

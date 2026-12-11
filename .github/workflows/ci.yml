@@ -117,14 +117,11 @@ jobs:
     name: 🧪 Web (Next.js)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: web
     env:
-      # Same build-time stubs as web/Dockerfile: nothing connects during
+      # Same build-time stubs as apps/web/Dockerfile: nothing connects during
       # the build, but some libraries validate env at import time.
       DATABASE_URL: postgres://build:build@localhost:5432/build
-      AUTH_SECRET: build-time-placeholder-not-used-at-runtime
+      BETTER_AUTH_SECRET: build-time-placeholder-not-used-at-runtime
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - name: 🚚 Check out the repository
@@ -134,12 +131,12 @@ jobs:
       - name: 🏗️ Set up Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: 1.4.2 # keep in step with web/Dockerfile's oven/bun tag
+          bun-version: 1.4.2 # keep in step with apps/web/Dockerfile's oven/bun tag
       - name: 💾 Bun install cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('web/bun.lock') }}
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
       - name: 🏗️ bun install
         run: bun install --frozen-lockfile
@@ -150,7 +147,7 @@ jobs:
       - name: 🧹 Typecheck
         run: bun run typecheck
       - name: 🧪 bun test
-        run: bun test
+        run: bun run test
       - name: 🏗️ Build
         run: bun run build
 
@@ -172,7 +169,9 @@ jobs:
       - name: 🚀 Build Docker image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          context: ${{ matrix.image }}
+          # web builds from the repo root (Turborepo workspace, apps/web/Dockerfile).
+          context: ${{ matrix.image == 'web' && '.' || matrix.image }}
+          file: ${{ matrix.image == 'web' && 'apps/web/Dockerfile' || format('{0}/Dockerfile', matrix.image) }}
           push: false
           build-args: ${{ matrix.image == 'agent' && format('VERSION=ci-{0}', github.sha) || '' }}
           cache-from: type=gha,scope=${{ matrix.image }}

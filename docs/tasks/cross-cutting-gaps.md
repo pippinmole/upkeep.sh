@@ -25,7 +25,7 @@
 - [x] Agent image namespace and pin: the compose example and the
       dashboard's `docker run` line used `ghcr.io/icondesk/upkeep-agent:latest`,
       which never existed. Both now pin `ghcr.io/pippinmole/upkeep-agent:0.1.0`
-      from one place (`web/src/lib/agent-image.ts`, `SW_AGENT_IMAGE`
+      from one place (`apps/web/src/lib/agent-image.ts`, `SW_AGENT_IMAGE`
       overrides it at runtime); `scripts/check-version-pins.sh` keeps the
       two in step.
 - [x] Release supply chain, pipeline side (the realistic way the agent

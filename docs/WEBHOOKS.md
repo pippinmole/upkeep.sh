@@ -270,7 +270,7 @@ and signature as an alert, with `kind: "report"` and the stored report in
 
 (Abbreviated: lists are cut to one or two entries and `changes.metrics`
 to two keys; a real snapshot lists everything. The complete example is
-[`web/src/lib/report-snapshot.example.json`](../web/src/lib/report-snapshot.example.json).)
+[`apps/web/src/lib/report-snapshot.example.json`](../apps/web/src/lib/report-snapshot.example.json).)
 
 The snapshot's shape is versioned by `schema_version` (breaking changes
 bump it; new fields don't). Conventions:

@@ -99,7 +99,7 @@ storage/UI, then firewall + exposure on top.
       `run/`, symlinks resolved against the host root) runs at startup
       (`WARN:` before enrollment), as the `host_mount` collector status,
       and as `agent check-mounts`. The Register agent dialog builds its
-      mount lines from `web/src/lib/host-mounts.ts`, which
+      mount lines from `apps/web/src/lib/host-mounts.ts`, which
       `host-mounts.test.ts` checks against the compose example. CI:
       `.github/workflows/host-mount.yml` ("Agent host mount (no host
       sockets)") runs `agent/test/host-mount/run.sh` on the compose
@@ -120,7 +120,7 @@ storage/UI, then firewall + exposure on top.
       empty directory over them, or a documented "don't run the agent
       container on LXD hosts"). Verify on a host with LXD. Dashboard: a
       label for `host_mount` in `COLLECTOR_LABELS`
-      (`web/src/lib/host-page.ts`) and a banner on the host page when it
+      (`apps/web/src/lib/host-page.ts`) and a banner on the host page when it
       is `error`, since it means the agent can reach Docker with Docker
       collection off.
 - [x] Migration + ingest on the validity-range pattern (like

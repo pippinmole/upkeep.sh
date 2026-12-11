@@ -40,7 +40,7 @@ func (ReportDueArgs) InsertOpts() river.InsertOpts {
 }
 
 // ReportSendNowArgs runs one schedule's report now ("Send now"). The
-// dashboard inserts this job with plain SQL (web/src/lib/river.ts), so keep
+// dashboard inserts this job with plain SQL (apps/web/src/lib/river.ts), so keep
 // the kind, args shape, queue and max attempts stable.
 type ReportSendNowArgs struct {
 	ScheduleID string `json:"schedule_id"`

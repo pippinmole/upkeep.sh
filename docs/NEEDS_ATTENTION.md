@@ -1,8 +1,8 @@
 # Needs attention
 
 Status: shipped on the Overview, no migration. Code:
-`web/src/lib/attention/` (providers, ranking, ownership) and
-`web/src/components/attention/` + `components/overview/needs-attention.tsx`
+`apps/web/src/lib/attention/` (providers, ranking, ownership) and
+`apps/web/src/components/attention/` + `components/overview/needs-attention.tsx`
 (UI). Full list at `/dashboard/attention`.
 
 ## What it is

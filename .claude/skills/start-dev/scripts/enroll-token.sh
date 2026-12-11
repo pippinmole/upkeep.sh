@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Mints a one-time enrollment token in the dev DB and prints it. Same INSERT
-# the dashboard's "Register agent" button runs (web/src/app/dashboard/
+# the dashboard's "Register agent" button runs (apps/web/src/app/dashboard/
 # actions.ts issueEnrollmentToken()), not a bypass.
 #
 # Hosts belong to the install's workspace (migrations/0023_members: the
-# oldest row, as web/src/lib/viewer.ts getWorkspaceId() picks it); the
+# oldest row, as apps/web/src/lib/viewer.ts getWorkspaceId() picks it); the
 # user is only recorded as the token's issuer (created_by, then the
 # agent's enrolled_by). That user is SW_TEST_USER_EMAIL if set; otherwise
 # the only user, if there is exactly one. With several users and no email

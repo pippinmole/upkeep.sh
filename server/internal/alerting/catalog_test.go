@@ -14,10 +14,10 @@ var update = flag.Bool("update", false, "rewrite the dashboard's alert property 
 
 // catalogFile is the dashboard's copy of the catalog: the rule dialog is
 // rendered and validated from it.
-const catalogFile = "../../../web/src/lib/alert-properties.json"
+const catalogFile = "../../../apps/web/src/lib/alert-properties.json"
 
 // vectorsFile holds validation cases both validators must agree on.
-const vectorsFile = "../../../web/src/lib/alert-conditions.vectors.json"
+const vectorsFile = "../../../apps/web/src/lib/alert-conditions.vectors.json"
 
 // CatalogJSON is the content of catalogFile.
 func CatalogJSON() []byte {

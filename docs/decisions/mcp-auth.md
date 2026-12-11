@@ -69,7 +69,7 @@ our own table. It has everything the plan asked for: a custom prefix, SHA-256 ha
 returned once, at creation), optional expiry with bounds, the first characters kept for display, and
 `lastRequest` updated on every verification.
 
-How it's configured (`web/src/lib/auth.ts`):
+How it's configured (`apps/web/src/lib/auth.ts`):
 
 - **Table:** the `apikey` model maps onto `api_tokens` (migration 0027), snake_case with a uuid id like the
   OAuth tables. The owner field `referenceId` is `user_id`, a uuid foreign key to `users` with

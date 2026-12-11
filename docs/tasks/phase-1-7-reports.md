@@ -17,8 +17,8 @@ delivery, then the email template, then the dashboard.
       owns what". (Done 2026-09-28, PR #11: migration 0017, also
       `notifications.report_id` and the `report` kind; snapshot contract in
       `internal/reports/snapshot.go`, mirrored in
-      `web/src/lib/report-snapshot.ts`, shared fixture
-      `web/src/lib/report-snapshot.example.json`.)
+      `apps/web/src/lib/report-snapshot.ts`, shared fixture
+      `apps/web/src/lib/report-snapshot.example.json`.)
 - [x] Snapshot builder (Go, `internal/reports`), one read transaction
       per report. It includes:
       - **Estate**: host, container and image counts.
@@ -72,10 +72,10 @@ delivery, then the email template, then the dashboard.
       (Done 2026-09-28: webhook and ntfy in PR #15, email in PR #18.
       Email verified end to end in Mailpit; webhook and ntfy by unit
       tests only, not yet against live receivers.)
-- [x] React Email: add `react-email` to `web/` at an **exact** version
+- [x] React Email: add `react-email` to `apps/web/` at an **exact** version
       (no `^`), the latest on npm at install time (6.11.0 on
       2026-09-28; `@react-email/components` is deprecated). Report
-      template in `web/src/emails/`. Internal route (e.g.
+      template in `apps/web/src/emails/`. Internal route (e.g.
       `POST /api/internal/render/report`), authenticated with a shared
       secret (`SW_INTERNAL_RENDER_SECRET` in both web and worker;
       constant-time compare) and refused on the public host; the worker

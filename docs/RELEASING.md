@@ -32,7 +32,7 @@ The pipeline is [`.github/workflows/release.yml`](../.github/workflows/release.y
   `sha-<short>` and `latest`. A pre-release `v0.2.0-rc.1` gets only
   `0.2.0-rc.1` and `sha-<short>`; it never moves `0.2` or `latest`.
 - The version users get by default is pinned in two places, which must
-  agree: `web/src/lib/agent-image.ts` (the dashboard's install command)
+  agree: `apps/web/src/lib/agent-image.ts` (the dashboard's install command)
   and `agent/docker-compose.example.yml`. `scripts/check-version-pins.sh`
   checks and bumps both, and the release refuses a stable tag that
   doesn't match them.
@@ -42,7 +42,7 @@ The pipeline is [`.github/workflows/release.yml`](../.github/workflows/release.y
   comment by hand in the same PR.
 
 Self-hosters who mirror the agent image into their own registry set
-`SW_AGENT_IMAGE` on the web container (`web/.env.example`); it's read at
+`SW_AGENT_IMAGE` on the web container (`apps/web/.env.example`); it's read at
 runtime, no rebuild needed.
 
 ## Cutting a release

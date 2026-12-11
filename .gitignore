@@ -6,13 +6,12 @@
 # Local test-agent build (start-dev skill)
 /.agent-test-binary
 
+# JS workspace (apps/web has its own .gitignore for .next, .env*)
+node_modules/
+.turbo/
+
 # Env files (real secrets) — .env.example files are the templates, kept
 .env
-web/node_modules/
-web/.next/
-web/out/
-web/.env
-web/.env.local
 
 # Editors / OS
 .vscode/

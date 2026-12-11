@@ -30,10 +30,10 @@ for i in $(seq 1 30); do
   sleep 1
 done
 
-cd "$REPO_ROOT/web"
+cd "$REPO_ROOT/apps/web"
 
 if [ ! -f .env.local ]; then
-  echo "==> web/.env.local missing, creating it from .env.example..."
+  echo "==> apps/web/.env.local missing, creating it from .env.example..."
   cp .env.example .env.local
   # Generate a real secret instead of leaving the placeholder in place —
   # Better Auth needs an actual random value to sign session cookies, and the
@@ -49,7 +49,7 @@ fi
 # A .env.local from the Auth.js days: rename its variables for Better Auth
 # (same secret value) and drop AUTH_TRUST_HOST, which Better Auth doesn't use.
 if grep -q '^AUTH_SECRET=' .env.local && ! grep -q '^BETTER_AUTH_SECRET=' .env.local; then
-  echo "==> Renaming the Auth.js settings in web/.env.local for Better Auth..."
+  echo "==> Renaming the Auth.js settings in apps/web/.env.local for Better Auth..."
   awk '/^AUTH_TRUST_HOST=/ || /Auth.js won.t trust/ { next }
        { sub(/^AUTH_SECRET=/, "BETTER_AUTH_SECRET="); sub(/^NEXTAUTH_URL=/, "BETTER_AUTH_URL="); print }' \
     .env.local > .env.local.tmp
@@ -60,18 +60,18 @@ fi
 # this dev server with a fixed dev-only secret. A .env.local made before
 # reports existed lacks the pair, so add the values from .env.example.
 if ! grep -q '^SW_INTERNAL_RENDER_SECRET=' .env.local; then
-  echo "==> Adding the report render settings (SW_INTERNAL_RENDER_SECRET, SW_WEB_INTERNAL_URL) to web/.env.local..."
+  echo "==> Adding the report render settings (SW_INTERNAL_RENDER_SECRET, SW_WEB_INTERNAL_URL) to apps/web/.env.local..."
   {
     echo ""
     grep -E '^SW_(INTERNAL_RENDER_SECRET|WEB_INTERNAL_URL)=' .env.example
   } >> .env.local
 fi
 
-echo "==> Installing web dependencies (bun install, only reinstalls if the lockfile changed)..."
-bun install
+echo "==> Installing workspace dependencies (bun install at the repo root, only reinstalls if bun.lock changed)..."
+(cd "$REPO_ROOT" && bun install)
 
 echo "==> Starting the Next.js dev server (Turbopack, native — not Docker)..."
-echo "    web/next.config.ts already disables experimental.turbopackFileSystemCacheForDev;"
+echo "    apps/web/next.config.ts already disables experimental.turbopackFileSystemCacheForDev;"
 echo "    don't re-enable that without confirming hot reload still works, it's what caused"
 echo "    stale builds to survive full dev-server restarts before it was found and disabled."
 exec bun run dev

@@ -21,7 +21,7 @@ func loadExample(t *testing.T) Snapshot {
 	return s
 }
 
-// Mirrors web/src/lib/report-summary.test.ts: the email subject there and
+// Mirrors apps/web/src/lib/report-summary.test.ts: the email subject there and
 // the ntfy title here must be the same text.
 func TestSummary(t *testing.T) {
 	fixture := loadExample(t)

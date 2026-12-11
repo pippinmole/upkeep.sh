@@ -22,7 +22,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## MCP server: checking the sign-in by hand
 
-`/api/mcp` is a read-only MCP server ([docs/MCP.md](../docs/MCP.md)); Claude Code signs in through the
+`/api/mcp` is a read-only MCP server ([docs/MCP.md](../../docs/MCP.md)); Claude Code signs in through the
 browser (OAuth, CIMD). Against the dev stack (`BETTER_AUTH_URL=http://localhost:3000`), in a scratch directory
 so your own config stays untouched:
 

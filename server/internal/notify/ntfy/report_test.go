@@ -12,7 +12,7 @@ import (
 )
 
 // The shared snapshot fixture (see internal/reports/snapshot_test.go).
-const exampleFile = "../../../../web/src/lib/report-snapshot.example.json"
+const exampleFile = "../../../../apps/web/src/lib/report-snapshot.example.json"
 
 func reportNotification(t *testing.T) (notify.Notification, *reports.Snapshot) {
 	t.Helper()

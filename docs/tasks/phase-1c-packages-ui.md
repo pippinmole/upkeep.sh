@@ -22,13 +22,13 @@ params, no new Go endpoints.
 - [x] History tab: installed/removed/"changed" per range boundary, paired
       on read by (ecosystem, name, arch).
 - [x] History tab: upgraded vs downgraded (deb, via a TS port of dpkg
-      ordering in `web/src/lib/debversion.ts`, checked against the Go
+      ordering in `apps/web/src/lib/debversion.ts`, checked against the Go
       package's 806 dpkg vectors) and "fixed N / introduced N" per change
       (set difference of `software_vulnerabilities`, today's advisory
       data), computed on read.
 - [ ] Move the FilterBar tables (host packages / vulnerabilities / history,
       fleet packages / vulnerabilities) to `DataTable` in server mode
-      (`web/src/components/data-table/`, `tableStateFromParams` +
+      (`apps/web/src/components/data-table/`, `tableStateFromParams` +
       `useServerTable`); the SQL side keeps its allowlisted sort keys and
       bound params (DOMAIN_MODEL Q11).
 - [ ] `host_software_changes` derived table written by ingest (pairing +
@@ -40,7 +40,7 @@ params, no new Go endpoints.
 - [ ] "Previously affected" from inventory ranges (hosts that had a
       vulnerable version before findings existed); today it is resolved
       findings only.
-- [ ] Automated test for `web/src/lib/debversion.ts` against
+- [ ] Automated test for `apps/web/src/lib/debversion.ts` against
       `server/internal/debversion/testdata/dpkg_compare_vectors.txt`
       (checked by hand; web/ has no test runner yet).
 - [x] Fleet `/dashboard/packages` + `/dashboard/packages/[name]` ("which

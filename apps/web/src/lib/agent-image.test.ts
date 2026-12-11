@@ -24,7 +24,7 @@ describe("agent image pin", () => {
 
   test("the compose example pins the same image", () => {
     const compose = readFileSync(
-      join(import.meta.dir, "../../../agent/docker-compose.example.yml"),
+      join(import.meta.dir, "../../../../agent/docker-compose.example.yml"),
       "utf8",
     );
     expect(compose).toContain(`image: ${DEFAULT_AGENT_IMAGE}\n`);

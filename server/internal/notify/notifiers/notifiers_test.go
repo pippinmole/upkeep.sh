@@ -15,7 +15,7 @@ var update = flag.Bool("update", false, "rewrite the dashboard's notifier schema
 
 // schemaFile is the dashboard's copy of the channel type schemas: the web
 // app renders channel forms and validates input from it.
-const schemaFile = "../../../../web/src/lib/notifier-types.json"
+const schemaFile = "../../../../apps/web/src/lib/notifier-types.json"
 
 // SchemaJSON is the content of schemaFile.
 func SchemaJSON() []byte {
