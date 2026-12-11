@@ -5,19 +5,14 @@ import { INSTALL_COMMAND } from "./hero";
 
 const steps = [
   {
-    title: "Grab the Compose file",
-    body: "One box runs the platform: dashboard, API, worker and Postgres. Copy .env.example to .env and fill in the secrets it describes.",
+    title: "Install the platform",
+    body: "One box runs the dashboard, API, worker and Postgres in Docker. The script generates the secrets, asks for your public URL, then starts everything. Put your reverse proxy in front of ports 8080 and 3000.",
     command: INSTALL_COMMAND,
-  },
-  {
-    title: "Start the platform",
-    body: "Runs the migrations, then the api, worker and web. Put your reverse proxy in front of ports 8080 and 3000.",
-    command: "docker compose up -d",
   },
   {
     title: "Add a host",
     body: "Agents → Register agent gives you a one-time token and a ready-to-paste install command. The agent runs on the host as a systemd service, is read-only and opens no ports.",
-    command: "curl -fsSL https://upkeep.sh/install | sudo sh -s -- --token …",
+    command: "curl -fsSL https://upkeep.sh/agent | sudo sh -s -- --token …",
   },
   {
     title: "Ask Claude what to fix (soon)",
@@ -38,13 +33,13 @@ export function Cli() {
             Up and running from the terminal
           </h2>
           <p className="mt-3 chatcn-text-16 text-chatcn-fg-muted">
-            Four commands from an empty box to a ranked patch list. The platform ships as signed
+            Three commands from an empty box to a ranked patch list. The platform ships as signed
             images on GitHub Container Registry; the agent is a single binary. Press <Kbd>⌘</Kbd>{" "}
             <Kbd>K</Kbd> in the dashboard to jump anywhere.
           </p>
         </div>
 
-        <ol className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <ol className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
           {steps.map((step, i) => (
             <li
               key={step.title}

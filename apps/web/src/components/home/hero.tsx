@@ -24,8 +24,7 @@ const agentScript: TerminalScript = [
 // packages inside Docker images.
 const sourceMarks: BrandMarkName[] = ["ubuntu", "debian", "docker", "alpinelinux"];
 
-export const INSTALL_COMMAND =
-  "curl -fsSLO https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/deploy/docker-compose.yml";
+export const INSTALL_COMMAND = "curl -fsSL https://upkeep.sh/install | sh";
 
 export function Hero() {
   return (
@@ -75,7 +74,7 @@ export function Hero() {
             <code className="min-w-0 flex-1 truncate font-mono chatcn-text-13 text-chatcn-fg">
               {INSTALL_COMMAND}
             </code>
-            <CopyButton value={INSTALL_COMMAND} label="Copy the Compose download command" />
+            <CopyButton value={INSTALL_COMMAND} label="Copy the install command" />
           </div>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-2 chatcn-text-13 text-chatcn-fg-subtle">
             Checks CVEs in
