@@ -1,6 +1,7 @@
 import { buttonVariants } from "@upkeep/ui/components/chatcn/button";
 import { CopyButton } from "@upkeep/ui/components/chatcn/copy-button";
 import { ArrowRightIcon, GithubIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { BrandMark, type BrandMarkName } from "@/components/brand";
 import { AnimatedTerminal, type TerminalScript } from "@/components/home/animated-terminal";
 import { AgentStack } from "@/components/home/agent-stack";
 import { PixelField } from "@/components/home/pixel-field";
@@ -19,6 +20,10 @@ const agentScript: TerminalScript = [
   [`${E}1mweb-01 is reporting.${E}0m Next report in 15m.`, 200],
   [`  ${E}36mhttps://upkeep.example.com/dashboard/hosts/web-01${E}0m`, 150],
 ];
+// Matched against OSV: Debian and Ubuntu hosts, plus the OS and language
+// packages inside Docker images.
+const sourceMarks: BrandMarkName[] = ["ubuntu", "debian", "docker", "alpinelinux"];
+
 export const INSTALL_COMMAND =
   "curl -fsSLO https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/deploy/docker-compose.yml";
 
@@ -72,6 +77,13 @@ export function Hero() {
             </code>
             <CopyButton value={INSTALL_COMMAND} label="Copy the Compose download command" />
           </div>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-2 chatcn-text-13 text-chatcn-fg-subtle">
+            Checks CVEs in
+            {sourceMarks.map((mark) => (
+              <BrandMark key={mark} mark={mark} size={16} />
+            ))}
+            <span>npm · PyPI · Go</span>
+          </p>
         </div>
 
         <AnimatedTerminal
