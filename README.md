@@ -348,3 +348,7 @@ please **don't open a public issue**. Report it privately through
 ## License
 
 [MIT](LICENSE) © Jonathan Ruffles
+
+The chatcn-derived files in [`packages/ui`](packages/ui) are excluded from the MIT grant: they are
+under the [chatcn License](https://chatcn.dev/docs/license). See
+[`packages/ui/LICENSE.md`](packages/ui/LICENSE.md).

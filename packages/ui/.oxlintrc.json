@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "import", "unicorn"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "browser": true
+  },
+  "settings": {
+    "react": {
+      "version": "19.2.8"
+    }
+  },
+  "overrides": [
+    {
+      // Vendored chatcn code, kept as upstream ships it so it can be re-synced. It reads refs
+      // during render and sets state in effects, which the React Compiler rules flag; the
+      // compiler then just skips optimizing those components, so behavior is unchanged.
+      "files": ["src/components/chatcn/**", "src/hooks/use-chatcn-*"],
+      "rules": {
+        "react/refs": "off",
+        "react/immutability": "off",
+        "react/set-state-in-effect": "off"
+      }
+    }
+  ]
+}
