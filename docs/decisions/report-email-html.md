@@ -11,10 +11,10 @@ plain-text part), built with [React Email](https://react.email/).
 - **Rendered by an internal endpoint in Next.js, sent by the Go
   worker.** React Email renders JSX in JavaScript, but delivery (SMTP,
   retries, delivery log) lives in the worker. The worker posts the
-  stored snapshot to an internal route in `web/` that returns
+  stored snapshot to an internal route in `apps/web/` that returns
   `{subject, html, text}` and is authenticated with a shared secret. It
   must not be reachable through the public site. The worker then sends
-  as today. The templates live in `web/`, next to the dashboard code
+  as today. The templates live in `apps/web/`, next to the dashboard code
   that already knows how to show findings. Cost: sending a report email
   depends on `web` being up. A failed render is treated like a
   retryable send failure (same backoff), never as a permanent one.

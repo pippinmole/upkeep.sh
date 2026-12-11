@@ -11,9 +11,9 @@ import (
 )
 
 // ExampleFile is the snapshot fixture, shared with the web app (which
-// type-checks it against web/src/lib/report-snapshot.ts). It lives in web/
+// type-checks it against apps/web/src/lib/report-snapshot.ts). It lives in web/
 // because the web image is built from that directory alone.
-const ExampleFile = "../../../web/src/lib/report-snapshot.example.json"
+const ExampleFile = "../../../apps/web/src/lib/report-snapshot.example.json"
 
 // The fixture must decode into Snapshot with no unknown fields and encode
 // back to the same JSON: every field it has is in the Go types, and every

@@ -119,12 +119,12 @@ func eventURL(base string, ev notify.Event) string {
 	case ev.Finding != nil && ev.Host != nil && ev.Finding.ImageID != "":
 		// The image detail page's Vulnerabilities tab, searched to this
 		// vulnerability; ?host= picks the platform the image has on that
-		// host (web/src/lib/image-key.ts).
+		// host (apps/web/src/lib/image-key.ts).
 		return ImageFindingURL(base, ev.Finding.ImageID, ev.Host.ID, ev.Finding.VulnKey)
 	case ev.Finding != nil && ev.Host != nil:
 		return base + "/dashboard/hosts/" + url.PathEscape(ev.Host.ID) + "/vulnerabilities?v=" + url.QueryEscape(ev.Finding.VulnKey)
 	case ev.Host != nil:
-		// The alerts list filtered to the host (web/src/lib/alerts-table.ts).
+		// The alerts list filtered to the host (apps/web/src/lib/alerts-table.ts).
 		return base + "/dashboard/alerts?host=" + url.QueryEscape(ev.Host.ID)
 	}
 	return ""
@@ -132,7 +132,7 @@ func eventURL(base string, ev notify.Event) string {
 
 // ImageFindingURL is the dashboard link for an image finding: the image
 // detail page (/dashboard/images/-/<image id>, see
-// web/src/lib/image-key.ts) on its Vulnerabilities tab, filtered to the
+// apps/web/src/lib/image-key.ts) on its Vulnerabilities tab, filtered to the
 // vulnerability, with the host choosing the platform.
 func ImageFindingURL(base, imageID, hostID, vulnKey string) string {
 	q := url.Values{}

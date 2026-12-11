@@ -22,10 +22,10 @@ import (
 	"github.com/pippinmole/upkeep.sh/server/internal/reports"
 )
 
-// fixture is the shared report snapshot fixture (web/src/lib).
+// fixture is the shared report snapshot fixture (apps/web/src/lib).
 func fixture(t *testing.T) (*reports.Snapshot, []byte) {
 	t.Helper()
-	raw, err := os.ReadFile("../../../../web/src/lib/report-snapshot.example.json")
+	raw, err := os.ReadFile("../../../../apps/web/src/lib/report-snapshot.example.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -49,7 +49,7 @@ func reportNote(s *reports.Snapshot, url string) notify.Notification {
 func TestRenderReportPlainText(t *testing.T) {
 	s, _ := fixture(t)
 	m := Render(reportNote(s, "https://upkeep.example/dashboard/reports/r-1"))
-	// Same subject as web/src/lib/report-summary.ts reportEmailSubject.
+	// Same subject as apps/web/src/lib/report-summary.ts reportEmailSubject.
 	if SubjectPrefix+m.Subject != "[upkeep.sh] Monday patch list: 1 urgent action, 2 to patch this week, 1 image to update, 1 host not reporting" {
 		t.Errorf("subject %q", m.Subject)
 	}

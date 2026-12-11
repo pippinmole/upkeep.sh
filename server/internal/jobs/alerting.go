@@ -53,7 +53,7 @@ func (AlertDigestArgs) InsertOpts() river.InsertOpts {
 // AlertRulesEvaluateArgs evaluates alert rules (store.EvaluateAlertRules):
 // the rules of HostID's owner over that host, or with HostID empty every
 // rule over every host. The dashboard inserts it with plain SQL after a
-// rule change (web/src/lib/river.ts), so keep the kind and args stable. Not
+// rule change (apps/web/src/lib/river.ts), so keep the kind and args stable. Not
 // unique, for the same reason as alert_evaluate; passes are serialized by
 // an advisory lock and idempotent.
 type AlertRulesEvaluateArgs struct {
@@ -73,7 +73,7 @@ func (AlertPruneArgs) InsertOpts() river.InsertOpts {
 }
 
 // AlertDeliverArgs sends one notification_deliveries row. The dashboard's
-// "send test" inserts this job with plain SQL (web/src/lib/river.ts), so
+// "send test" inserts this job with plain SQL (apps/web/src/lib/river.ts), so
 // keep the kind and args shape stable.
 type AlertDeliverArgs struct {
 	DeliveryID string `json:"delivery_id"`

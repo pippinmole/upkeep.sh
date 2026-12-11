@@ -4,12 +4,12 @@ package alerting
 // its operators, the value each operator takes and its options
 // (docs/ALERTING.md "MVP property catalog"). The dashboard renders the
 // rule form from the same declaration: `go test ./internal/alerting
-// -update` writes web/src/lib/alert-properties.json (golden test).
+// -update` writes apps/web/src/lib/alert-properties.json (golden test).
 //
 // Adding a property: declare it here, add its evaluator in
 // store/alertrules_eval.go (TestEveryPropertyHasAnEvaluator in the store
 // package fails otherwise), regenerate the JSON and add vectors to
-// web/src/lib/alert-conditions.vectors.json.
+// apps/web/src/lib/alert-conditions.vectors.json.
 
 // ValueKind is the type of a condition's value.
 type ValueKind string

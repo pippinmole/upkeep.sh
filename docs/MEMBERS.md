@@ -62,7 +62,7 @@ deliveries and contact external endpoints, so they are admin-only.
 ## Enforcement
 
 - **Server side** (the actual control): every mutating server action calls
-  `requireAdmin()` (`web/src/lib/viewer.ts`) before touching the database:
+  `requireAdmin()` (`apps/web/src/lib/viewer.ts`) before touching the database:
   `app/dashboard/actions.ts`, `manage-actions.ts`,
   `notification-actions.ts` and `settings/members/actions.ts`. The role is
   read from the `users` row on every request, not from the session, so a
@@ -74,7 +74,7 @@ deliveries and contact external endpoints, so they are admin-only.
   temporary password, results scoped to the workspace. The Go API has no
   user-facing endpoints (only the agent protocol), so it needs no role
   checks.
-- **Sign-up lockout**: `web/src/lib/auth.ts` refuses user creation once any
+- **Sign-up lockout**: `apps/web/src/lib/auth.ts` refuses user creation once any
   user exists, in two places: a Better Auth `hooks.before` on
   `/sign-up/email` and a `databaseHooks.user.create.before` (which covers
   any other path that creates a user). The Members "Add member" action

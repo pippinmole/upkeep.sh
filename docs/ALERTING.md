@@ -65,10 +65,10 @@ The catalogue lives in Go (`server/internal/alerting/catalog.go`). Go
 validates and normalises conditions (`alerting.Validate`: sorted and
 de-duplicated lists, lower-cased identifiers, option defaults filled in) and
 refuses to evaluate an invalid one. The dashboard gets the same catalogue
-as generated JSON (`web/src/lib/alert-properties.json`, written by
+as generated JSON (`apps/web/src/lib/alert-properties.json`, written by
 `go test ./internal/alerting -update` and checked by a golden test, like
 `notifier-types.json`) and validates with a generic, schema-driven
-validator. A shared vector file (`web/src/lib/alert-conditions.vectors.json`)
+validator. A shared vector file (`apps/web/src/lib/alert-conditions.vectors.json`)
 of valid and invalid conditions with their normalised form is run by both
 the Go and the Bun tests, so the two validators can't drift apart.
 
@@ -214,8 +214,8 @@ Per workspace, like hosts and channels (migration 0023, docs/MEMBERS.md):
   its trigger on `workspaces` (migration 0024).
 - Go: `store/alertrules.go` scopes rules to hosts through
   `alertRuleHostsSQL` (the only place joining a rule's workspace to hosts).
-- Web: `web/src/lib/queries-alerts.ts` (reads) and
-  `web/src/app/dashboard/alert-rule-actions.ts` (writes); every statement
+- Web: `apps/web/src/lib/queries-alerts.ts` (reads) and
+  `apps/web/src/app/dashboard/alert-rule-actions.ts` (writes); every statement
   filters by the viewer's workspace id. Rule actions need the admin role
   (`requireAdmin`); members get read-only pages.
 

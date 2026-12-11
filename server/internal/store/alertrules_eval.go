@@ -35,7 +35,7 @@ var propertyEvaluators = map[string]propertyEvaluator{
 }
 
 // loopbackSQL mirrors the dashboard's listener classification
-// (web/src/lib/queries-host-facts.ts): 127.0.0.0/8, ::1, v4-mapped 127/8.
+// (apps/web/src/lib/queries-host-facts.ts): 127.0.0.0/8, ::1, v4-mapped 127/8.
 const loopbackSQL = `(l.local_addr LIKE '127.%' OR l.local_addr = '::1' OR l.local_addr LIKE '::ffff:127.%')`
 
 func details(v any) json.RawMessage {

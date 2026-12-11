@@ -28,7 +28,7 @@
       snapshot_packages, listening_sockets, vulnerabilities, findings,
       alert_rules, notification_channels, alert_events.
 
-**Web** (`web/`)
+**Web** (`apps/web/`)
 - [x] Next.js 16 App Router + Bun + Tailwind + oxlint/oxfmt.
 - [x] Auth.js credentials auth (signup + login), `proxy.ts` route
       protection for `/dashboard/*`.

@@ -19,7 +19,11 @@ on:
       - .github/workflows/release.yml
       - agent/Dockerfile
       - server/Dockerfile
-      - web/Dockerfile
+      - apps/web/Dockerfile
+      - package.json
+      - bun.lock
+      - turbo.json
+      - .dockerignore
       - scripts/check-version-pins.sh
   workflow_dispatch:
 
@@ -146,7 +150,9 @@ jobs:
       - name: 🚀 Build multi-arch images (no push)
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          context: ${{ matrix.image }}
+          # web builds from the repo root (Turborepo workspace, apps/web/Dockerfile).
+          context: ${{ matrix.image == 'web' && '.' || matrix.image }}
+          file: ${{ matrix.image == 'web' && 'apps/web/Dockerfile' || format('{0}/Dockerfile', matrix.image) }}
           platforms: linux/amd64,linux/arm64
           build-args: VERSION=${{ needs.guard.outputs.version }}
           push: false
@@ -237,7 +243,9 @@ jobs:
         id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          context: ${{ matrix.image }}
+          # web builds from the repo root (Turborepo workspace, apps/web/Dockerfile).
+          context: ${{ matrix.image == 'web' && '.' || matrix.image }}
+          file: ${{ matrix.image == 'web' && 'apps/web/Dockerfile' || format('{0}/Dockerfile', matrix.image) }}
           platforms: linux/amd64,linux/arm64
           build-args: VERSION=${{ needs.guard.outputs.version }}
           push: true

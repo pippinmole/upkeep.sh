@@ -28,9 +28,9 @@
 //  2. Register it in internal/notify/notifiers.Registry.
 //  3. Regenerate the dashboard's copy of the schemas:
 //     `go test ./internal/notify/notifiers -update` (writes
-//     web/src/lib/notifier-types.json). The dashboard renders the channel
+//     apps/web/src/lib/notifier-types.json). The dashboard renders the channel
 //     form from it; for a type that needs a custom form, register a
-//     component in web/src/app/dashboard/settings/channels/channel-forms.tsx.
+//     component in apps/web/src/app/dashboard/settings/channels/channel-forms.tsx.
 //
 // That's all: rules, evaluation, dedup, digests, retries and the delivery
 // log are shared.

@@ -7,8 +7,8 @@
 // This file is the snapshot contract. Every consumer reads the stored
 // JSON, so it is shared across runtimes: the webhook channel sends it as
 // is (docs/WEBHOOKS.md), the dashboard and the email template read it
-// (web/src/lib/report-snapshot.ts mirrors these types by hand), and the
-// next run compares against it. The fixture web/src/lib/
+// (apps/web/src/lib/report-snapshot.ts mirrors these types by hand), and the
+// next run compares against it. The fixture apps/web/src/lib/
 // report-snapshot.example.json exercises every field; snapshot_test.go
 // round-trips it through these types and the web type-checks it, so the
 // two sides can't drift silently.

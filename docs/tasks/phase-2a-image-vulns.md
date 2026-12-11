@@ -93,7 +93,7 @@ first (no agent upgrade needed), then more ecosystems, then the agent.
       Image finding notifications link to the page (`store.ImageFindingURL`).
       Follow-ups: the host Vulnerabilities tab and fleet vulnerability
       pages still list only `vulnerable_package`; the web mirrors
-      `matcher.Assessed` (`web/src/lib/assessed.ts`). Its SQL mirror of
+      `matcher.Assessed` (`apps/web/src/lib/assessed.ts`). Its SQL mirror of
       `severity.Assess` is gone, item below.)
 - [x] Overview page (`/dashboard`) folds in container images, kept apart
       from host packages (never one summed total: an image is fixed by
@@ -108,8 +108,8 @@ first (no agent upgrade needed), then more ecosystems, then the agent.
       in one image links to that image's Vulnerabilities tab filtered to
       it. No Docker data: one line pointing at Images.
       (Done 2026-09-28, DOMAIN_MODEL.md §3.6 "Overview";
-      `web/src/lib/queries-overview-images.ts`,
-      `web/src/components/overview/`.) Follow-up: the "View all" link and
+      `apps/web/src/lib/queries-overview-images.ts`,
+      `apps/web/src/components/overview/`.) Follow-up: the "View all" link and
       the CVE page are still host-package only (item below).
 - [x] One copy of the ranking rules: have `ScoreImageSBOM` persist the
       per-(source, vuln_key) rows it already assesses, and switch the
@@ -119,7 +119,7 @@ first (no agent upgrade needed), then more ecosystems, then the agent.
       merges. (Done 2026-09-29: `image_sbom_vulns`, migration 0019,
       written with the score in `store.ScoreImageSBOM`
       (`imagescore_vulns.go`); the image Vulnerabilities tab and the
-      Packages tab's worst severity read it, `web/src/lib/severity-sql.ts`
+      Packages tab's worst severity read it, `apps/web/src/lib/severity-sql.ts`
       deleted; `StaleImageScores` re-scores lists with vulnerabilities
       but no rows, the backfill. On a copy of dev data the rows equal
       the old SQL's output exactly (1021 rows, 6 lists, keys, installed
@@ -127,14 +127,14 @@ first (no agent upgrade needed), then more ecosystems, then the agent.
       open image findings' `severity_key`s match. DOMAIN_MODEL.md §2.6,
       §3.8.)
 - [ ] Drop the web mirror of `matcher.Assessed`
-      (`web/src/lib/assessed.ts`): persist a per-package "assessed" flag
+      (`apps/web/src/lib/assessed.ts`): persist a per-package "assessed" flag
       (or the not-assessed reason) with the list so the Packages tab and
       list states read Go's answer.
 - [x] Image findings on the host Vulnerabilities tab and the fleet
       vulnerability pages (they list only `vulnerable_package` today).
       (Done 2026-09-29, DOMAIN_MODEL.md §3.5, §3.6;
-      `web/src/lib/queries-vuln-list.ts`, `web/src/lib/vuln-tables.ts`,
-      `web/src/components/vuln/where.tsx`. Host tab and fleet list are
+      `apps/web/src/lib/queries-vuln-list.ts`, `apps/web/src/lib/vuln-tables.ts`,
+      `apps/web/src/components/vuln/where.tsx`. Host tab and fleet list are
       server-mode DataTables over both kinds with a Where column (host
       package, or image ref + platform + containers linking to the image
       page's Vulnerabilities tab filtered to the CVE) and a Kind facet
@@ -273,7 +273,7 @@ first (no agent upgrade needed), then more ecosystems, then the agent.
       separate filesystem. When agent-side Syft is built, bind both
       read-only under `/host-extra` **only in the Docker opt-in** (the
       compose example's commented socket block and the Register agent
-      dialog's Docker checkbox, via `web/src/lib/host-mounts.ts`), with
+      dialog's Docker checkbox, via `apps/web/src/lib/host-mounts.ts`), with
       `create_host_path: false`, and extend `agent/test/host-mount/run.sh`
       to check that neither directory carries a reachable socket
       (containerd keeps its sockets in `/run`, but check).

@@ -90,8 +90,8 @@ implemented".)*
 - `POST /v1/snapshots` reads `X-Agent-ID`, looks up
   `agent_credentials.host_id` and writes `snapshots.host_id` from it. There is
   no `agents` table. "Agent" and "host" are the same row.
-- In the dashboard, `web/src/app/dashboard/agents/page.tsx` ("Agents") lists
-  `hosts` through `getHostsForUser` (`web/src/lib/queries.ts`). The
+- In the dashboard, `apps/web/src/app/dashboard/agents/page.tsx` ("Agents") lists
+  `hosts` through `getHostsForUser` (`apps/web/src/lib/queries.ts`). The
   "Register agent" dialog issues an enrollment token. The UI uses the two
   words for the same thing.
 - The agent only runs on Linux, in Docker, with `pid: host`,
@@ -944,7 +944,7 @@ queues `reconcile_host` for hosts having such an image
 ## 3. Packages in the dashboard
 
 This follows the existing pattern in [decisions/direct-postgres-reads.md](decisions/direct-postgres-reads.md): **Next.js Server
-Components read Postgres directly** through `web/src/lib/queries*.ts`.
+Components read Postgres directly** through `apps/web/src/lib/queries*.ts`.
 None of the views below needs a new Go HTTP endpoint. The Go side writes
 `host_software`, `software_vulnerabilities` and `findings`, and Next.js
 reads them. Every query is scoped by `hosts.user_id = session.user.id`.
@@ -957,7 +957,7 @@ filter) and a small pagination component. Tables use the shadcn data table
 (`@tanstack/react-table`) in its server-driven mode, state in URL params
 (Q11, resolved).
 
-### 3.1 Navigation (sidebar `navGroups` in `web/src/components/layout/app-sidebar.tsx`)
+### 3.1 Navigation (sidebar `navGroups` in `apps/web/src/components/layout/app-sidebar.tsx`)
 
 ```
 General
@@ -1099,7 +1099,7 @@ same table.
 **As implemented (P1c).** Computed on read, no `host_software_changes`
 table. Changes are paired per boundary as before; deb pairs are
 classified Upgraded / Downgraded with a TS port of dpkg ordering
-(`web/src/lib/debversion.ts`, verified against the Go package's dpkg
+(`apps/web/src/lib/debversion.ts`, verified against the Go package's dpkg
 vectors; unparseable versions and other ecosystems stay "Changed").
 "Security effect" is "Fixed N (k KEV)" / "Introduced N": the
 `software_vulnerabilities` set difference between the two versions, one
@@ -1140,8 +1140,8 @@ kernel is unknown.
 **With container images (P2a, as built).** The tab also lists the
 host's `vulnerable_image` findings (images a current container on the
 host uses, §2.6), one row per finding, in a server-mode DataTable
-(`getHostVulnList`, `web/src/lib/queries-vuln-list.ts`; URL state
-`hostVulnsTable()` in `web/src/lib/vuln-tables.ts`): `?q` (CVE, package,
+(`getHostVulnList`, `apps/web/src/lib/queries-vuln-list.ts`; URL state
+`hostVulnsTable()` in `apps/web/src/lib/vuln-tables.ts`): `?q` (CVE, package,
 binary, image ref or container name), facets `kind` = `package` |
 `image` (none = both), `severity`, `kev=1`, `fix` = `available` | `pro`
 | `none`, sort `severity` | `vuln` | `seen` (first seen when open,
@@ -1235,8 +1235,8 @@ package changes across fleet".
   or re-pulling it, a host package by upgrading the host). The host
   cards and bars count `vulnerable_package` only and say "Host
   packages". The **Container images** section
-  (`web/src/lib/queries-overview-images.ts`,
-  `web/src/components/overview/image-section.tsx`) starts from the
+  (`apps/web/src/lib/queries-overview-images.ts`,
+  `apps/web/src/components/overview/image-section.tsx`) starts from the
   user's current `host_images` on non-archived hosts (inspected keys)
   joined to `image_scores(user)`: images with vulnerabilities of images
   scored; open `vulnerable_image` findings with image, host and KEV
@@ -1260,7 +1260,7 @@ package changes across fleet".
 - Fleet list with container images (P2a): `/dashboard/vulnerabilities`
   lists `vulnerable_package` and `vulnerable_image` findings in one
   server-mode DataTable (`getFleetVulnList`,
-  `web/src/lib/queries-vuln-list.ts`; URL state `FLEET_VULNS_TABLE`).
+  `apps/web/src/lib/queries-vuln-list.ts`; URL state `FLEET_VULNS_TABLE`).
   Rows: one per `vuln_key` for host packages (grouped across hosts, as
   before) and one per (`vuln_key`, image key) for images, since each
   image is its own fix. Facets `kind` (`package` | `image`, none =
@@ -1288,7 +1288,7 @@ package changes across fleet".
   kinds and they are never summed; urgent images have their own "Needs
   attention" item on the Overview.
 - Severity colours live in one component
-  (`web/src/components/vuln/badges.tsx`).
+  (`apps/web/src/components/vuln/badges.tsx`).
 
 ### 3.7 Query and index notes
 
@@ -1304,8 +1304,8 @@ package changes across fleet".
 ### 3.8 Container images (P2a, as built)
 
 **Image detail: `/dashboard/images/-/<image id>`** (folder
-`web/src/app/dashboard/images/-/[imageId]`; key and URL rules in
-`web/src/lib/image-key.ts`). The key is `container_images`'
+`apps/web/src/app/dashboard/images/-/[imageId]`; key and URL rules in
+`apps/web/src/lib/image-key.ts`). The key is `container_images`'
 (image_id, os, arch, variant): `?platform=linux/arm64/v8` selects it,
 else the platform the image has on `?host=`, else the user's first (a
 platform switcher lists the others). `?tab=vulnerabilities` switches tabs.
@@ -1322,7 +1322,7 @@ through `image_sbom_effective(user)`, never by list id.
   effective list, server-driven DataTable (`?q` name/source/path, facets
   `?ecosystem=` and `?status=vulnerable,not-assessed,pending,no-known`,
   `?sort=status|name|ecosystem`, paging). Not assessed = outside
-  `matcher.Assessed` (mirrored in `web/src/lib/assessed.ts`, which
+  `matcher.Assessed` (mirrored in `apps/web/src/lib/assessed.ts`, which
   takes the release's `distro_releases.supported` too): never "no
   vulnerabilities".
 - *Vulnerabilities tab* (`queries-image-vulns.ts`): the effective
@@ -1482,7 +1482,7 @@ remote collection would need the fixed read-only commands Q3 allows.
   (`target_ref` = the host id) exist before the first push; its identity
   and hostname fill in from that push.
 
-**Management (migration 0011, `web/src/app/dashboard/manage-actions.ts`).**
+**Management (migration 0011, `apps/web/src/app/dashboard/manage-actions.ts`).**
 Every dashboard mutation on these Go-owned tables is a server action that
 calls one `mgmt_*` SQL function with the session user's id; the function
 scopes every row it touches by that id and returns a status (`ok`,
@@ -2109,7 +2109,7 @@ Linux/Debian-family only. Nothing else is collected today.
     insert-only client and enqueues with `InsertTx`.
 11. **Resolved: shadcn data table (TanStack) as the standard; server-driven
     mode for large tables.** `@tanstack/react-table` v9 behind a reusable
-    `DataTable` (`web/src/components/data-table/`): column defs, sorting,
+    `DataTable` (`apps/web/src/components/data-table/`): column defs, sorting,
     faceted + text filtering, column visibility, pagination, expandable
     sub-rows. Small per-user lists (agents) load everything and run
     client-side. Large tables (packages, vulnerabilities) use its server

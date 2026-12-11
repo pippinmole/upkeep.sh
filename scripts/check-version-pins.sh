@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks (or sets) the agent image version pinned in the repo. Two pins
-# must agree: web/src/lib/agent-image.ts (the dashboard's install command)
+# must agree: apps/web/src/lib/agent-image.ts (the dashboard's install command)
 # and agent/docker-compose.example.yml. See docs/RELEASING.md.
 #
 #   scripts/check-version-pins.sh              the two pins agree
@@ -13,7 +13,7 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 image="ghcr.io/pippinmole/upkeep-agent"
-files=(web/src/lib/agent-image.ts agent/docker-compose.example.yml)
+files=(apps/web/src/lib/agent-image.ts agent/docker-compose.example.yml)
 semver='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'
 
 # pin FILE: the tag after $image: in FILE (exactly one occurrence).

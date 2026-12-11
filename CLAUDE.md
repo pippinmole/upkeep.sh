@@ -25,4 +25,10 @@ silencing them; a `//nolint` must name the linter and give a reason (`//nolint:g
 
 GitHub Actions is currently unavailable. Verify locally: `go vet ./...` and `go test ./...` in `server/` and
 `agent/` (integration tests: `-tags integration` with `SW_TEST_DATABASE_URL` pointing at a migrated, throwaway
-database), plus the web typecheck, lint, test and build.
+database), plus `bun run typecheck`, `lint`, `format:check`, `test` and `build` from the repo root.
+
+## Layout
+
+A Turborepo + Bun workspace: the Next.js dashboard is `apps/web` (package `web`), shared JS packages go in
+`packages/`, one `bun.lock` at the root. `server/` and `agent/` are Go modules outside the JS workspace. The web
+image builds from the repo root: `docker build -f apps/web/Dockerfile .`.

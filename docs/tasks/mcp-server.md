@@ -64,7 +64,7 @@ gh stack submit --auto --open
 
 No MCP code. Only the upgrade, so a regression bisects to this PR.
 
-- [x] Pin `better-auth` to exactly `1.7.7` (no `^`) in `web/package.json`, the lowest version
+- [x] Pin `better-auth` to exactly `1.7.7` (no `^`) in `apps/web/package.json`, the lowest version
       `@better-auth/mcp` 1.7.7 accepts; `bun install`, commit `bun.lock`. Later PRs add `@better-auth/*`
       packages at the same exact version.
 - [x] Apply anything the 1.7.6 → 1.7.7 changelog calls for to `lib/auth.ts` and `lib/auth-client.ts`
@@ -82,7 +82,7 @@ No MCP code. Only the upgrade, so a regression bisects to this PR.
 
 ### PR 2: `feat/mcp/2-schema` (feat(server): add MCP OAuth and call log tables)
 
-Migrations live in `server/migrations/` (the contract between `server/` and `web/`), hence the `server` scope.
+Migrations live in `server/migrations/` (the contract between `server/` and `apps/web/`), hence the `server` scope.
 
 - [x] Migration `00NN_mcp` (next free number; 0026 at the time of writing), up and down:
   - [x] The `@better-auth/mcp` / OAuth provider models (`oauthClient`, `oauthAccessToken`, `oauthRefreshToken`,
@@ -125,7 +125,7 @@ The whole auth path end to end, with one tool to prove it.
 - [x] Tests: `defineTool` (schema validation, error mapping, logging); the viewer resolution.
 - [ ] By hand: `claude mcp add --transport http upkeep http://localhost:3000/api/mcp`, `/mcp`, sign in,
       consent, ask for a summary; then revoke the consent in the database and see Claude Code ask again. Note
-      the steps in `web/README.md`.
+      the steps in `apps/web/README.md`.
 
 ### PR 4: `feat/mcp/4-settings` (feat(web): add Settings → Integrations)
 

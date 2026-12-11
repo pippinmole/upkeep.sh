@@ -2,7 +2,7 @@
 
 Design and candidate list: [NEEDS_ATTENTION.md](../NEEDS_ATTENTION.md).
 
-- [x] Provider registry (`web/src/lib/attention/`): each item kind is a
+- [x] Provider registry (`apps/web/src/lib/attention/`): each item kind is a
       small aggregate query plus a pure mapper, ranked by severity then
       registry order, capped at 6 on the Overview with a "View all" page
       (`/dashboard/attention`). Ownership in one place (`owner.ts`).

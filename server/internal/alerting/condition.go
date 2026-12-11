@@ -48,7 +48,7 @@ func ParseCondition(raw []byte) (Condition, error) {
 // Validate checks c against the catalog and returns its normalised form:
 // lists de-duplicated and sorted (strings trimmed, lower-cased where the
 // value says so), option defaults filled in, a ValueNone value dropped.
-// web/src/lib/alert-conditions.ts implements the same rules;
+// apps/web/src/lib/alert-conditions.ts implements the same rules;
 // alert-conditions.vectors.json keeps the two in step.
 func Validate(c Condition) (Condition, error) {
 	p, ok := PropertyByKey(c.Property)

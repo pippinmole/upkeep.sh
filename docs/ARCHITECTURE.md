@@ -63,7 +63,7 @@
     matcher writes take a Postgres advisory lock, so extra replicas are
     safe.
 
-- **`web/`** — Next.js (App Router) on Bun. Marketing page, Better Auth
+- **`apps/web/`** — Next.js (App Router) on Bun. Marketing page, Better Auth
   username + password auth (self-hosted library, database sessions,
   bcrypt, own `users` table; server/migrations/0018_better_auth), and the
   dashboard. Deployed as a standalone Docker image (`output: "standalone"`
@@ -79,7 +79,7 @@
   dashboard's queries ([decisions/mcp-server-in-web.md](decisions/mcp-server-in-web.md)).
 
 - **`server/migrations/`** — SQL migrations (golang-migrate `.up.sql`/`.down.sql`
-  pairs). This is the actual contract between `server/` and `web/`, since
+  pairs). This is the actual contract between `server/` and `apps/web/`, since
   both read/write the same Postgres schema directly. They are embedded in
   the server image, whose `/migrate` binary applies them (reads
   `DATABASE_URL`, runs every pending up migration, exits 0 when there is
@@ -361,7 +361,7 @@ alerts queue:
 
 - **Conditions** are a typed property + operator + value (+ options), stored
   as JSON; the catalogue is Go (`internal/alerting/catalog.go`), exported to
-  the dashboard as `web/src/lib/alert-properties.json` (golden test), and
+  the dashboard as `apps/web/src/lib/alert-properties.json` (golden test), and
   validated identically on both sides (shared vectors).
 - **Stateful**: one firing `alert_instances` row per (rule, host, subject);
   a notification only on a transition, never per snapshot. Unknown data
@@ -377,9 +377,9 @@ alerts queue:
   webhook body ([WEBHOOKS.md](WEBHOOKS.md)).
 - **Dashboard forms come from the same declaration**: `go test
   ./internal/notify/notifiers -update` writes
-  `web/src/lib/notifier-types.json` (a golden test fails when it is stale);
+  `apps/web/src/lib/notifier-types.json` (a golden test fails when it is stale);
   the channel dialog renders any type from it, with a per-type override map
-  in `web/src/app/dashboard/settings/channels/channel-forms.tsx` for
+  in `apps/web/src/app/dashboard/settings/channels/channel-forms.tsx` for
   forms that need more.
 - **Secrets**: fields declared secret live in `notification_channels.secrets`,
   which dashboard queries never select; generated ones (the webhook
@@ -585,7 +585,7 @@ Next.js (Reports):
   report_schedules + report_schedule_channels (next_run_at NULL on insert
   and whenever the timing changes or the schedule is enabled)
   "Send now" -> River job report_send_now (plain SQL + pg_notify, like
-                "Send test"; web/src/lib/river.ts)
+                "Send test"; apps/web/src/lib/river.ts)
 
 alerts queue (server/internal/jobs/reports.go):
   report_due       (1m) advisory-locked pass over enabled schedules:
@@ -640,11 +640,11 @@ alerts queue (server/internal/jobs/reports.go):
 - **Snapshot contract**: `server/internal/reports/snapshot.go` defines
   the JSON stored in `reports.snapshot` (`SchemaVersion` for its shape,
   `RankingVersion` for the tier definitions), mirrored by hand in
-  `web/src/lib/report-snapshot.ts`. Lists are complete (cutting them is
+  `apps/web/src/lib/report-snapshot.ts`. Lists are complete (cutting them is
   a rendering concern), optional values are `null` rather than omitted,
   and there are no URLs (channels build links at send time, since the
   dashboard's base URL can change). The one shared fixture,
-  `web/src/lib/report-snapshot.example.json`, is round-tripped through
+  `apps/web/src/lib/report-snapshot.example.json`, is round-tripped through
   the Go types by `go test ./internal/reports` and type-checked by
   `bunx tsc --noEmit`, so the two sides can't drift silently: change the
   Go type, the TS type and the fixture together. Readers must handle
@@ -668,7 +668,7 @@ alerts queue (server/internal/jobs/reports.go):
   e.g. `Monday patch list: 1 urgent action, 2 to patch this week, 1 image
   to update, 1 host not reporting`, or `…: all clear`), stored as the
   notification's `summary`. It is the ntfy title and, prefixed with
-  `[upkeep.sh] `, the email subject (`web/src/lib/report-summary.ts` must
+  `[upkeep.sh] `, the email subject (`apps/web/src/lib/report-summary.ts` must
   produce the same text).
 - **Channels**: [WEBHOOKS.md](WEBHOOKS.md#report-notifications),
   "ntfy channel" and "Email (SMTP) channel" above. Only report emails
@@ -693,8 +693,8 @@ Report emails are the one place the worker calls `web` at runtime. The
 worker POSTs `{"snapshot": …, "report_url": … | null}` with
 `Authorization: Bearer <secret>` to
 `{SW_WEB_INTERNAL_URL}/api/internal/render/report`
-(`web/src/app/api/internal/render/report/route.ts`), which renders the
-template in `web/src/emails/` and returns `{subject, html, text}`. The
+(`apps/web/src/app/api/internal/render/report/route.ts`), which renders the
+template in `apps/web/src/emails/` and returns `{subject, html, text}`. The
 request is a plain HTTP call to an operator-configured internal URL, not
 through `netguard` (which only allows public https), with a 20 s timeout,
 a 2 MB response cap and no redirects followed (so the secret can't be
@@ -735,7 +735,7 @@ versioning policy.
   `.env` needed, zero-setup. The dev worker renders report emails
   through the natively run Next.js dev server at
   `http://host.docker.internal:3000`, with a fixed dev-only secret that
-  `web/.env.example` matches.
+  `apps/web/.env.example` matches.
 - **Production (the platform itself)**: `docker-compose.yml`, deployed
   once on your own box via Dokploy, reading a root `.env`
   (`.env.example` is the template). `worker` and `web` share

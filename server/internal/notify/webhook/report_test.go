@@ -17,7 +17,7 @@ import (
 )
 
 // The shared snapshot fixture (see internal/reports/snapshot_test.go).
-const exampleFile = "../../../../web/src/lib/report-snapshot.example.json"
+const exampleFile = "../../../../apps/web/src/lib/report-snapshot.example.json"
 
 // A report notification is the usual signed envelope with kind "report",
 // no events, and "report": {id, url, snapshot} carrying the full stored

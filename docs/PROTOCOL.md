@@ -7,7 +7,7 @@ server never connects to it. Everything below is initiated by the agent.
 
 One-time, per **agent**. The dashboard generates a token
 (`enrollment_tokens` table, 1-hour expiry, optional `agent_name`) via the
-"Register agent" / "Add host" button (`web/src/app/dashboard/actions.ts`).
+"Register agent" / "Add host" button (`apps/web/src/app/dashboard/actions.ts`).
 
 ```
 POST /v1/enroll

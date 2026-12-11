@@ -6,7 +6,7 @@ import (
 )
 
 // The one-line summary of a report: the ntfy title (here, in Go) and the
-// email subject (web/src/lib/report-summary.ts) must produce the same text
+// email subject (apps/web/src/lib/report-summary.ts) must produce the same text
 // for the same snapshot, so change both together. Parts, in order, each
 // only when > 0: urgent actions, to patch this week, images to update,
 // hosts not reporting. No parts -> "all clear".

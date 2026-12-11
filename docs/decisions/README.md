@@ -19,7 +19,7 @@ roughly by when they were made.
 - [MCP server in the Next.js app, not the Go API or its own container](mcp-server-in-web.md) — `/api/mcp` is a Next.js route handler reusing the dashboard's queries and auth; the Go API stays agent-protocol only.
 - [MCP auth: Better Auth OAuth plus API tokens, no installer CLI](mcp-auth.md) — Clerk-style browser sign-in via Better Auth's MCP plugin (Better Auth 1.7.7, pinned exactly), API tokens for headless agents, roles read per call, setup by copy-paste.
 - [Next.js deploys as a Docker standalone image, not on Vercel](nextjs-docker-standalone.md) — the web app ships as a standalone Docker image for self-hosting, not on Vercel.
-- [Package manager: Bun (migrated from npm)](package-manager-bun.md) — Bun for install/build in `web/`; the runtime image stays plain Node.
+- [Package manager: Bun (migrated from npm)](package-manager-bun.md) — Bun for install/build in `apps/web/`; the runtime image stays plain Node.
 - [Linting/formatting: oxlint + oxfmt (migrated from ESLint)](linting-oxlint-oxfmt.md) — oxlint + oxfmt replaced ESLint.
 - [Version policy](version-policy.md) — pins were verified current on 2026-09-26 and will drift; re-check live sources rather than trusting docs.
 - [Postgres 18's data directory mount](postgres-18-data-mount.md) — Postgres 18 images need the volume at `/var/lib/postgresql`, not `.../data`.

@@ -83,7 +83,8 @@ services:
 
   web:
     build:
-      context: ./web
+      context: .
+      dockerfile: apps/web/Dockerfile
     restart: unless-stopped
     depends_on:
       - api

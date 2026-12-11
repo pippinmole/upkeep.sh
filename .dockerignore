@@ -1,0 +1,21 @@
+# Build context is the repo root (apps/web/Dockerfile prunes the Turborepo
+# workspace). Keep it to what `git clone` would give: the image installs
+# its own Linux node_modules and runs its own builds, so host artefacts
+# (native binaries, a stale .next, Go builds) and local secrets must not be
+# copied in.
+.git
+**/node_modules
+**/.next
+**/.turbo
+**/out
+**/coverage
+**/.env
+**/.env*.local
+**/tsconfig.tsbuildinfo
+**/next-env.d.ts
+/agent/agent
+/server/api
+*.exe
+*.test
+/.agent-test-binary
+**/*.credentials.json

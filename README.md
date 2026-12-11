@@ -196,7 +196,7 @@ ports, port exposure, restart-needed processes or public IP.
 - **server/** (Go): agent enrollment and ingest (`api`); feed sync,
   vulnerability matching, exposure analysis, image scanning, alerting and
   reports (`worker`); and the SQL migrations (`migrate`).
-- **web/** (Next.js, Bun, Better Auth): the dashboard. It reads Postgres
+- **apps/web/** (Next.js, Bun, Better Auth): the dashboard. It reads Postgres
   directly ([why](docs/decisions/direct-postgres-reads.md)).
 
 Currently supported: Debian and Ubuntu hosts (x86-64 and arm64), with Docker
@@ -285,7 +285,7 @@ docker compose -f docker-compose.dev.yml up --build
 This starts Postgres, runs the migrations, then the Go API on `:8080` and
 the Next.js app on `:3000`. You don't need to set anything up: the dev
 credentials are hardcoded in that file on purpose. To run `bun dev` outside
-Docker, copy `web/.env.example` to `web/.env.local`.
+Docker, copy `apps/web/.env.example` to `apps/web/.env.local`.
 
 To build the production stack from source instead of pulling images, use the
 root [`docker-compose.yml`](docker-compose.yml) with `.env.example`.
@@ -293,7 +293,8 @@ root [`docker-compose.yml`](docker-compose.yml) with `.env.example`.
 ```
 agent/     Go host agent (collectors, enrollment, check-mounts)
 server/    Go api, worker and migrate; server/migrations/ is the schema contract
-web/       Next.js dashboard (App Router, Bun, Better Auth, shadcn/ui)
+apps/web/  Next.js dashboard (App Router, Bun, Better Auth, shadcn/ui)
+packages/  shared JS packages (Bun workspaces + Turborepo; see turbo.json)
 deploy/    Compose + env for running the published images
 docs/      Architecture, protocol, decision log, task tracker
 ```
