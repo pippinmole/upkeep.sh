@@ -1,0 +1,78 @@
+import {
+  BellRingIcon,
+  BotIcon,
+  BoxIcon,
+  NetworkIcon,
+  RefreshCwIcon,
+  ShieldAlertIcon,
+} from "@upkeep/ui/lib/chatcn-icons";
+
+const features = [
+  {
+    icon: ShieldAlertIcon,
+    title: "Patch what's being exploited",
+    body: "Packages are matched against OSV with real dpkg version comparison, then ranked by CISA KEV and EPSS. CVSS only breaks ties.",
+  },
+  {
+    icon: NetworkIcon,
+    title: "See what's really exposed",
+    body: "Listening sockets checked against ufw and Docker's published ports, so you learn that Docker skips ufw for port 5432.",
+  },
+  {
+    icon: RefreshCwIcon,
+    title: "Know the patch took",
+    body: "Pending reboots and services still running old library versions after an upgrade.",
+  },
+  {
+    icon: BoxIcon,
+    title: "Look inside your containers",
+    body: "Containers, images, networks and Swarm services per host, plus known CVEs in the packages inside each image.",
+  },
+  {
+    icon: BellRingIcon,
+    title: "Alerts and estate reports",
+    body: "Hear when something changes, and get a weekly or monthly patch list by email, webhook or ntfy.",
+  },
+  {
+    icon: BotIcon,
+    title: "Ask Claude about your estate",
+    body: "Coming soon: a read-only MCP server lets Claude Code find what to fix first, patch it with your approval, and confirm it landed.",
+  },
+];
+
+export function Features() {
+  return (
+    <section
+      id="explore"
+      aria-labelledby="explore-heading"
+      className="mx-auto max-w-6xl scroll-mt-14 px-4 py-24 sm:px-6"
+    >
+      <div className="max-w-2xl">
+        <h2
+          id="explore-heading"
+          className="chatcn-text-40 font-semibold tracking-tight text-chatcn-fg"
+        >
+          The answers a small fleet needs
+        </h2>
+        <p className="mt-3 chatcn-text-16 text-chatcn-fg-muted">
+          Built for developers running a handful of VPSes, not for a security team. upkeep.sh reads,
+          ranks and tells you. It never patches or runs commands on your hosts.
+        </p>
+      </div>
+      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map(({ icon: Icon, title, body }) => (
+          <li
+            key={title}
+            className="rounded-chatcn-xl border border-chatcn-border bg-chatcn-card p-6 shadow-chatcn-xs"
+          >
+            <span className="grid size-9 place-items-center rounded-chatcn-md bg-chatcn-fill text-chatcn-fg">
+              <Icon aria-hidden="true" className="size-4" />
+            </span>
+            <h3 className="mt-4 chatcn-text-16 font-medium text-chatcn-fg">{title}</h3>
+            <p className="mt-1.5 chatcn-text-14 text-chatcn-fg-muted">{body}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
