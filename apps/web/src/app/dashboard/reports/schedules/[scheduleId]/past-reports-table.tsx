@@ -23,13 +23,13 @@ const STATUSES: (keyof DeliveryCounts)[] = ["failed", "retrying", "pending", "de
 // (every channel deleted) or its notification was pruned.
 export function DeliveryCountsCell({ counts }: { counts: DeliveryCounts }) {
   const present = STATUSES.filter((s) => counts[s] > 0);
-  if (present.length === 0) return <span className="text-muted-foreground">Not sent</span>;
+  if (present.length === 0) return <span className="text-chatcn-fg-muted">Not sent</span>;
   return (
     <span className="flex flex-wrap gap-1.5">
       {present.map((s) => (
         <span key={s} className="inline-flex items-center gap-1">
           <DeliveryStatusBadge status={s} />
-          <span className="text-muted-foreground text-xs tabular-nums">{counts[s]}</span>
+          <span className="text-chatcn-fg-muted text-xs tabular-nums">{counts[s]}</span>
         </span>
       ))}
     </span>

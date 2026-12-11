@@ -32,12 +32,12 @@ export function RolePicker({
           <label
             key={r}
             htmlFor={`${id}-${r}`}
-            className="has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-muted/50 hover:bg-muted/30 flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors"
+            className="has-[[data-state=checked]]:border-chatcn-primary has-[[data-state=checked]]:bg-chatcn-fill/50 hover:bg-chatcn-fill/30 flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors"
           >
             <RadioGroupItem id={`${id}-${r}`} value={r} className="mt-0.5" />
             <span className="flex flex-col gap-0.5">
               <span className="text-sm font-medium">{ROLE_LABELS[r]}</span>
-              <span className="text-muted-foreground text-xs">{ROLE_DESCRIPTIONS[r]}</span>
+              <span className="text-chatcn-fg-muted text-xs">{ROLE_DESCRIPTIONS[r]}</span>
             </span>
           </label>
         ))}

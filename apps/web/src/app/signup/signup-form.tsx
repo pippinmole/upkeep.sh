@@ -32,7 +32,7 @@ export function SignupForm() {
           required
           aria-describedby="username-help"
         />
-        <p id="username-help" className="text-muted-foreground text-xs">
+        <p id="username-help" className="text-chatcn-fg-muted text-xs">
           3 to 30 characters: letters, numbers, underscores and dots
         </p>
       </div>
@@ -59,12 +59,12 @@ export function SignupForm() {
           required
           aria-describedby="password-help"
         />
-        <p id="password-help" className="text-muted-foreground text-xs">
+        <p id="password-help" className="text-chatcn-fg-muted text-xs">
           At least 8 characters
         </p>
       </div>
       {state.error && (
-        <p role="alert" className="text-destructive text-sm">
+        <p role="alert" className="text-chatcn-red text-sm">
           {state.error}
         </p>
       )}

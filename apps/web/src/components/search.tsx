@@ -29,7 +29,7 @@ export function Shortcut({ keyName, className }: { keyName: string; className?: 
   return (
     <kbd
       className={cn(
-        "bg-muted text-muted-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded border px-1.5 font-mono text-[10px] font-medium select-none",
+        "bg-chatcn-fill text-chatcn-fg-muted pointer-events-none inline-flex h-5 items-center gap-1 rounded border px-1.5 font-mono text-[10px] font-medium select-none",
         className,
       )}
     >
@@ -51,7 +51,7 @@ export function Search({ className = "", placeholder = "Search CVEs, hosts, pack
       <Button
         variant="outline"
         className={cn(
-          "bg-muted/25 text-muted-foreground hover:bg-muted/50 relative hidden h-8 w-full justify-start rounded-md text-sm font-normal shadow-none sm:flex sm:pr-14 md:w-40 lg:w-56 xl:w-64",
+          "bg-chatcn-fill/25 text-chatcn-fg-muted hover:bg-chatcn-fill/50 relative hidden h-8 w-full justify-start rounded-md text-sm font-normal shadow-none sm:flex sm:pr-14 md:w-40 lg:w-56 xl:w-64",
           className,
         )}
         onClick={() => setOpen(true)}

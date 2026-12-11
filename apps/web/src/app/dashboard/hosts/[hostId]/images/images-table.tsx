@@ -49,11 +49,11 @@ const columns = col.columns([
               </span>
             ))
           ) : (
-            <span className="text-muted-foreground text-sm">Untagged</span>
+            <span className="text-chatcn-fg-muted text-sm">Untagged</span>
           )}
           {i.repoDigests.length > 0 && (
             <span
-              className="text-muted-foreground w-fit cursor-help text-xs underline decoration-dotted"
+              className="text-chatcn-fg-muted w-fit cursor-help text-xs underline decoration-dotted"
               title={i.repoDigests.join("\n")}
             >
               {i.repoDigests.length} {i.repoDigests.length === 1 ? "digest" : "digests"}
@@ -61,7 +61,7 @@ const columns = col.columns([
           )}
           {i.inspectError && (
             <span
-              className="text-muted-foreground w-fit cursor-help text-xs underline decoration-dotted"
+              className="text-chatcn-fg-muted w-fit cursor-help text-xs underline decoration-dotted"
               title={`The latest push couldn't inspect this image: ${i.inspectError}`}
             >
               Partial: details unavailable
@@ -86,13 +86,13 @@ const columns = col.columns([
     cell: ({ row }) =>
       row.original.created ? (
         <span
-          className="text-muted-foreground whitespace-nowrap"
+          className="text-chatcn-fg-muted whitespace-nowrap"
           title={formatDateTime(row.original.created)}
         >
           {relativeTime(row.original.created)}
         </span>
       ) : (
-        <span className="text-muted-foreground">—</span>
+        <span className="text-chatcn-fg-muted">—</span>
       ),
   }),
   col.accessor((i) => [i.os, i.arch, i.variant].filter(Boolean).join("/"), {
@@ -103,7 +103,7 @@ const columns = col.columns([
       return v ? (
         <span className="font-mono text-xs">{v}</span>
       ) : (
-        <span className="text-muted-foreground" title="Not inspected on this host yet">
+        <span className="text-chatcn-fg-muted" title="Not inspected on this host yet">
           Unknown
         </span>
       );
@@ -138,7 +138,7 @@ const columns = col.columns([
       a.original.running - b.original.running || a.original.containers - b.original.containers,
     cell: ({ row }) => {
       const i = row.original;
-      if (i.containers === 0) return <span className="text-muted-foreground">Not used</span>;
+      if (i.containers === 0) return <span className="text-chatcn-fg-muted">Not used</span>;
       return (
         <Badge
           variant={i.running > 0 ? "success" : "neutral"}
@@ -156,7 +156,7 @@ const columns = col.columns([
     sortFn: (a, b) => Date.parse(a.original.since) - Date.parse(b.original.since),
     cell: ({ row }) => (
       <span
-        className="text-muted-foreground whitespace-nowrap"
+        className="text-chatcn-fg-muted whitespace-nowrap"
         title={`${formatDateTime(row.original.since)} (with these tags; first seen by the agent)`}
       >
         {relativeTime(row.original.since)}

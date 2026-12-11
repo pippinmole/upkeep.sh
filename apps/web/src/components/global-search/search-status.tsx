@@ -38,7 +38,7 @@ export function SearchStatus({
     <div
       role="status"
       aria-live="polite"
-      className="text-muted-foreground flex items-center gap-2 px-4 py-2 text-xs"
+      className="text-chatcn-fg-muted flex items-center gap-2 px-4 py-2 text-xs"
     >
       {text}
     </div>

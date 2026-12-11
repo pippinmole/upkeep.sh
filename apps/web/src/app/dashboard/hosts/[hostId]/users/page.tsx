@@ -28,7 +28,7 @@ export default async function HostUsersPage({ params }: { params: Params }) {
         <h2 className="font-semibold">
           Local users{" "}
           {rows.length > 0 && (
-            <span className="text-muted-foreground text-sm font-normal">
+            <span className="text-chatcn-fg-muted text-sm font-normal">
               {rows.length} accounts, {interactive} with a login shell, {admins} admin
             </span>
           )}

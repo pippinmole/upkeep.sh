@@ -13,7 +13,7 @@ const SEVERITY_CLASS: Record<Severity, string> = {
   medium: "border-sev-medium/40 bg-sev-medium/15 text-sev-medium-fg",
   unknown: "border-dashed border-sev-unknown/50 bg-sev-unknown/10 text-sev-unknown-fg",
   low: "border-sev-low/40 bg-sev-low/10 text-sev-low-fg",
-  negligible: "border-border bg-muted text-muted-foreground",
+  negligible: "border-chatcn-border bg-chatcn-fill text-chatcn-fg-muted",
 };
 
 // Solid severity colour for charts and bars.
@@ -79,7 +79,7 @@ export function NoFixBadge({ className }: { className?: string }) {
   return (
     <Badge
       variant="outline"
-      className={cn("text-muted-foreground font-normal whitespace-nowrap", className)}
+      className={cn("text-chatcn-fg-muted font-normal whitespace-nowrap", className)}
       title="No fixed version has been published for this release yet"
     >
       No fix yet
@@ -104,7 +104,7 @@ export function ScoreLine({
   ].filter(Boolean);
   if (parts.length === 0) return null;
   return (
-    <span className="text-muted-foreground text-xs whitespace-nowrap">{parts.join(" · ")}</span>
+    <span className="text-chatcn-fg-muted text-xs whitespace-nowrap">{parts.join(" · ")}</span>
   );
 }
 

@@ -173,7 +173,7 @@ function KindLine({
         href={href({ kind, severity: null, kev: null })}
         className="inline-flex items-center gap-1.5 hover:underline"
       >
-        <Icon className="text-muted-foreground size-4" aria-hidden />
+        <Icon className="text-chatcn-fg-muted size-4" aria-hidden />
         <span className="font-medium">{VULN_KIND_LABEL[kind]}</span>
         <span className="tabular-nums">
           {n} {status}
@@ -197,7 +197,7 @@ function KindLine({
           )}
         </span>
       )}
-      <span className="text-muted-foreground text-xs">
+      <span className="text-chatcn-fg-muted text-xs">
         {kind === "image"
           ? "fixed by rebuilding or re-pulling the image"
           : "fixed by upgrading the host"}

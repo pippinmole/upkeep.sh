@@ -10,9 +10,9 @@ export function MemberCell({ member, isYou }: { member: MemberRow; isYou: boolea
     <div className="flex max-w-72 min-w-0 flex-col lg:max-w-none" title={member.email}>
       <span className="truncate font-medium">
         {username}
-        {isYou && <span className="text-muted-foreground ml-1.5 text-xs font-normal">(you)</span>}
+        {isYou && <span className="text-chatcn-fg-muted ml-1.5 text-xs font-normal">(you)</span>}
       </span>
-      <span className="text-muted-foreground truncate text-xs">{secondary}</span>
+      <span className="text-chatcn-fg-muted truncate text-xs">{secondary}</span>
     </div>
   );
 }

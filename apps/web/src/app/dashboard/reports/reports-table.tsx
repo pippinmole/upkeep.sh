@@ -67,7 +67,7 @@ function SendNowDialog({
             <Spinner className="size-4" /> Queuing…
           </p>
         ) : state.error ? (
-          <p className="text-destructive text-sm">{state.error}</p>
+          <p className="text-chatcn-red text-sm">{state.error}</p>
         ) : (
           <div className="flex flex-col gap-2 text-sm">
             <p className="flex items-center gap-2 font-medium">
@@ -82,7 +82,7 @@ function SendNowDialog({
               in a few seconds.
             </p>
             {schedule.channels.length === 0 && (
-              <p className="text-muted-foreground">
+              <p className="text-chatcn-fg-muted">
                 This schedule has no channels left, so the report is stored but not sent anywhere.
               </p>
             )}
@@ -165,7 +165,7 @@ function ScheduleActionsControl({ schedule, ctx }: { schedule: ScheduleRow; ctx:
             {schedule.enabled ? "Disable" : "Enable"}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem className="text-destructive" onSelect={() => setDeleting(true)}>
+          <DropdownMenuItem className="text-chatcn-red" onSelect={() => setDeleting(true)}>
             Delete
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -216,7 +216,7 @@ function makeColumns(ctx: Ctx) {
     col.accessor((s) => s.channels.map((c) => c.name).join(", "), {
       id: "channels",
       header: ({ column }) => <DataTableColumnHeader column={column} title="Channels" />,
-      cell: ({ getValue }) => getValue() || <span className="text-muted-foreground">None</span>,
+      cell: ({ getValue }) => getValue() || <span className="text-chatcn-fg-muted">None</span>,
     }),
     col.accessor("enabled", {
       header: ({ column }) => <DataTableColumnHeader column={column} title="Status" />,
@@ -227,10 +227,10 @@ function makeColumns(ctx: Ctx) {
       header: ({ column }) => <DataTableColumnHeader column={column} title="Next run" />,
       cell: ({ row }) => {
         const s = row.original;
-        if (!s.enabled) return <span className="text-muted-foreground">—</span>;
+        if (!s.enabled) return <span className="text-chatcn-fg-muted">—</span>;
         return (
           <span
-            className={s.nextRunAt ? "whitespace-nowrap" : "text-muted-foreground"}
+            className={s.nextRunAt ? "whitespace-nowrap" : "text-chatcn-fg-muted"}
             title={
               s.nextRunAt ? formatDateTime(s.nextRunAt) : "The worker works it out within a minute"
             }
@@ -245,7 +245,7 @@ function makeColumns(ctx: Ctx) {
       header: ({ column }) => <DataTableColumnHeader column={column} title="Last run" />,
       cell: ({ row }) => {
         const s = row.original;
-        if (!s.lastRunAt) return <span className="text-muted-foreground">Never</span>;
+        if (!s.lastRunAt) return <span className="text-chatcn-fg-muted">Never</span>;
         const when = relativeTime(s.lastRunAt);
         return s.latestReportId ? (
           <Link

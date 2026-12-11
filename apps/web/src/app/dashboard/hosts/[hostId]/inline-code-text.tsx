@@ -8,7 +8,7 @@ export function InlineCodeText({ text }: { text: string }) {
         s.code ? (
           <code
             key={i}
-            className="bg-muted text-foreground rounded px-1 py-0.5 font-mono text-[0.8125rem]"
+            className="bg-chatcn-fill text-chatcn-fg rounded px-1 py-0.5 font-mono text-[0.8125rem]"
           >
             {s.text}
           </code>

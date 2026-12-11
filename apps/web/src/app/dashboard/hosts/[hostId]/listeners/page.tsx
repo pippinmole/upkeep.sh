@@ -35,14 +35,14 @@ export default async function HostListenersPage({ params }: { params: Params }) 
         <h2 className="font-semibold">
           Listening ports{" "}
           {rows.length > 0 && (
-            <span className="text-muted-foreground text-sm font-normal">
+            <span className="text-chatcn-fg-muted text-sm font-normal">
               {rows.length} sockets, {exposed} on all interfaces
             </span>
           )}
         </h2>
         <FactFreshnessNote label="listeners" freshness={latest} />
         {freshness.tcp && !freshness.udp && (
-          <p className="text-muted-foreground text-xs">
+          <p className="text-chatcn-fg-muted text-xs">
             UDP listeners haven&apos;t been reported yet (older agent).
           </p>
         )}

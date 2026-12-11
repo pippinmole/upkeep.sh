@@ -36,7 +36,7 @@ function hostPath(id: string): string {
 }
 
 function HostLinks({ hosts }: { hosts: ReportHostRef[] }) {
-  if (hosts.length === 0) return <span className="text-muted-foreground">none</span>;
+  if (hosts.length === 0) return <span className="text-chatcn-fg-muted">none</span>;
   return (
     <>
       {hosts.map((h, i) => (
@@ -88,7 +88,7 @@ function RiskBadges(a: {
 function Detail({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="text-sm">
-      <span className="text-muted-foreground">{label}: </span>
+      <span className="text-chatcn-fg-muted">{label}: </span>
       {children}
     </div>
   );
@@ -104,7 +104,7 @@ function Item({
   children?: ReactNode;
 }) {
   return (
-    <li className="border-border/60 flex flex-col gap-1.5 border-t py-3 first:border-t-0">
+    <li className="border-chatcn-border/60 flex flex-col gap-1.5 border-t py-3 first:border-t-0">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium break-all">{title}</span>
         {badges}
@@ -122,7 +122,7 @@ function HostActionItem({ a, tz }: { a: ReportHostAction; tz: string }) {
     <Item
       title={
         <>
-          {a.package} <span className="text-muted-foreground">→</span>{" "}
+          {a.package} <span className="text-chatcn-fg-muted">→</span>{" "}
           <span className="font-mono text-sm">{a.fixed_version}</span>
         </>
       }
@@ -170,7 +170,7 @@ function ImageLink(i: {
       <Link href={imageHref(i.image_id, { platform: i })} className={linkClass}>
         {imageTitle(i)}
       </Link>{" "}
-      <span className="text-muted-foreground text-sm font-normal">({platformLabel(i)})</span>
+      <span className="text-chatcn-fg-muted text-sm font-normal">({platformLabel(i)})</span>
     </>
   );
 }
@@ -288,7 +288,7 @@ function SectionItems({ id, s }: { id: SectionId; s: ReportSnapshot }) {
                   <HostLinks hosts={a.hosts} />
                 </Detail>
               ) : (
-                <div className="text-muted-foreground text-sm">No hosts enrolled</div>
+                <div className="text-chatcn-fg-muted text-sm">No hosts enrolled</div>
               )}
             </Item>
           ))}
@@ -304,7 +304,7 @@ function SectionItems({ id, s }: { id: SectionId; s: ReportSnapshot }) {
                 </>
               }
             >
-              <div className="text-muted-foreground text-sm">
+              <div className="text-chatcn-fg-muted text-sm">
                 Containers and images on this host aren&apos;t checked
               </div>
             </Item>
@@ -318,7 +318,7 @@ function SectionItems({ id, s }: { id: SectionId; s: ReportSnapshot }) {
                 </>
               }
             >
-              <div className="text-muted-foreground text-sm">
+              <div className="text-chatcn-fg-muted text-sm">
                 {IMAGE_STATUS[i.status] ?? i.status}
               </div>
             </Item>
@@ -333,11 +333,11 @@ export function HeadlineGrid({ model }: { model: ReportEmailModel }) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
       {model.headline.map((h) => (
-        <div key={h.key} className="border-border bg-card rounded-lg border p-3">
-          <div className="text-muted-foreground text-xs">{h.label}</div>
+        <div key={h.key} className="border-chatcn-border bg-chatcn-card rounded-lg border p-3">
+          <div className="text-chatcn-fg-muted text-xs">{h.label}</div>
           <div className="mt-1 text-2xl font-semibold tabular-nums">{h.value}</div>
           {h.change && (
-            <div className="text-muted-foreground mt-0.5 text-xs tabular-nums">{h.change}</div>
+            <div className="text-chatcn-fg-muted mt-0.5 text-xs tabular-nums">{h.change}</div>
           )}
         </div>
       ))}
@@ -352,19 +352,19 @@ export function ReportSections({ model, s }: { model: ReportEmailModel; s: Repor
         <section
           key={sec.id}
           aria-labelledby={`section-${sec.id}`}
-          className="border-border bg-card rounded-lg border p-4"
+          className="border-chatcn-border bg-chatcn-card rounded-lg border p-4"
         >
           <h2 id={`section-${sec.id}`} className="text-lg font-semibold">
             {sec.heading}
           </h2>
-          <p className="text-muted-foreground text-sm">{sec.lead}</p>
+          <p className="text-chatcn-fg-muted text-sm">{sec.lead}</p>
           {sec.notes.map((n) => (
             <p key={n} className="mt-2 text-sm">
               {n}
             </p>
           ))}
           {sec.empty ? (
-            <p className="text-muted-foreground mt-2 text-sm">{sec.empty}</p>
+            <p className="text-chatcn-fg-muted mt-2 text-sm">{sec.empty}</p>
           ) : (
             <div className="mt-2">
               <SectionItems id={sec.id} s={s} />

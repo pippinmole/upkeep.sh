@@ -12,7 +12,7 @@ import { AddChannelButton, ChannelsTable } from "./channels-table";
 
 export const metadata: Metadata = { title: "Channels" };
 
-const linkClass = "text-foreground font-medium underline underline-offset-4";
+const linkClass = "text-chatcn-fg font-medium underline underline-offset-4";
 
 export default async function ChannelsPage() {
   const { workspaceId } = await requireViewer();

@@ -73,7 +73,7 @@ export default async function HostOverviewPage({ params }: { params: Params }) {
                 <span className="font-semibold tabular-nums">{vulns.open}</span> open
               </span>
               {vulns.kev > 0 && <KevBadge count={vulns.kev} />}
-              <span className="text-muted-foreground">
+              <span className="text-chatcn-fg-muted">
                 {vulns.fixable} fixable · {vulns.unfixed} no fix yet
               </span>
             </p>
@@ -91,7 +91,7 @@ export default async function HostOverviewPage({ params }: { params: Params }) {
               container images
             </Link>
             {imageVulns.kev > 0 && <KevBadge count={imageVulns.kev} />}
-            <span className="text-muted-foreground">fixed by rebuilding or re-pulling</span>
+            <span className="text-chatcn-fg-muted">fixed by rebuilding or re-pulling</span>
           </p>
         )}
       </OverviewCard>
@@ -116,7 +116,7 @@ export default async function HostOverviewPage({ params }: { params: Params }) {
                   {f.vulnKey}
                 </Link>
                 <span
-                  className="text-muted-foreground ml-auto truncate font-mono text-xs"
+                  className="text-chatcn-fg-muted ml-auto truncate font-mono text-xs"
                   title={
                     f.image
                       ? `${f.sourcePackage} in ${imageName(f.image)}`
@@ -139,13 +139,13 @@ export default async function HostOverviewPage({ params }: { params: Params }) {
             <p>
               <span className="font-semibold tabular-nums">{wildcard.length}</span>{" "}
               {wildcard.length === 1 ? "port listens" : "ports listen"} on all interfaces
-              <span className="text-muted-foreground">
+              <span className="text-chatcn-fg-muted">
                 {" "}
                 · {listeners.rows.length} listening in total
               </span>
             </p>
             {wildcard.length > 0 && (
-              <p className="text-muted-foreground flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs">
+              <p className="text-chatcn-fg-muted flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs">
                 {wildcard.slice(0, 12).map((l) => (
                   <span key={l.key} title={l.processName ?? undefined}>
                     {l.port}/{l.proto}
@@ -154,7 +154,7 @@ export default async function HostOverviewPage({ params }: { params: Params }) {
                 {wildcard.length > 12 && <span>…</span>}
               </p>
             )}
-            <p className="text-muted-foreground text-xs">
+            <p className="text-chatcn-fg-muted text-xs">
               Reachability also depends on the host&apos;s firewall, which isn&apos;t collected.
             </p>
           </div>
@@ -164,7 +164,7 @@ export default async function HostOverviewPage({ params }: { params: Params }) {
             <Link href={`${base}/containers`} className="hover:underline">
               <span className="font-semibold tabular-nums">{docker.containers}</span>{" "}
               {docker.containers === 1 ? "container" : "containers"}
-              <span className="text-muted-foreground"> ({docker.running} running)</span>
+              <span className="text-chatcn-fg-muted"> ({docker.running} running)</span>
             </Link>
             <Link href={`${base}/images`} className="hover:underline">
               <span className="font-semibold tabular-nums">{docker.images}</span>{" "}
@@ -190,7 +190,7 @@ export default async function HostOverviewPage({ params }: { params: Params }) {
                     {inv.ecosystem} packages
                   </Link>
                 </dt>
-                <dd className="text-muted-foreground">
+                <dd className="text-chatcn-fg-muted">
                   Confirmed{" "}
                   <span title={formatDateTime(inv.confirmedAt)}>
                     {relativeTime(inv.confirmedAt)}
@@ -223,7 +223,7 @@ export default async function HostOverviewPage({ params }: { params: Params }) {
           ) : (
             <Muted>No reboot pending.</Muted>
           )}
-          <p className="text-muted-foreground mt-2 text-xs">
+          <p className="text-chatcn-fg-muted mt-2 text-xs">
             Registered {formatDateTime(host.createdAt)}
           </p>
         </div>

@@ -80,14 +80,14 @@ function TestResultDialog({
             <Spinner className="size-4" /> Sending…
           </p>
         ) : error ? (
-          <p className="text-destructive text-sm">{error}</p>
+          <p className="text-chatcn-red text-sm">{error}</p>
         ) : result ? (
           <div className="flex flex-col gap-2 text-sm">
             <p className="flex items-center gap-2 font-medium">
               {ok ? (
                 <CircleCheckIcon className="text-success size-4" />
               ) : (
-                <CircleXIcon className="text-destructive size-4" />
+                <CircleXIcon className="text-chatcn-red size-4" />
               )}
               {ok
                 ? "Delivered"
@@ -95,7 +95,7 @@ function TestResultDialog({
                   ? "Failed"
                   : "Still pending (is the worker running?)"}
               {result.statusCode !== null && (
-                <span className="text-muted-foreground font-normal">HTTP {result.statusCode}</span>
+                <span className="text-chatcn-fg-muted font-normal">HTTP {result.statusCode}</span>
               )}
             </p>
             {result.error && <DeliveryError error={result.error} defaultOpen />}
@@ -201,7 +201,7 @@ const columns = col.columns([
     filterFn: "arrHas",
     cell: ({ row }) => (
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-        <ChannelIcon type={row.original.type} className="text-muted-foreground size-4 shrink-0" />
+        <ChannelIcon type={row.original.type} className="text-chatcn-fg-muted size-4 shrink-0" />
         {channelType(row.original.type)?.label ?? row.original.type}
       </span>
     ),
@@ -230,10 +230,10 @@ const columns = col.columns([
       row.original.lastStatus ? (
         <span className="inline-flex items-center gap-2 whitespace-nowrap">
           <DeliveryStatusBadge status={row.original.lastStatus as TestResult["status"]} />
-          <span className="text-muted-foreground">{relativeTime(row.original.lastDeliveryAt)}</span>
+          <span className="text-chatcn-fg-muted">{relativeTime(row.original.lastDeliveryAt)}</span>
         </span>
       ) : (
-        <span className="text-muted-foreground">Never</span>
+        <span className="text-chatcn-fg-muted">Never</span>
       ),
   }),
   col.display({

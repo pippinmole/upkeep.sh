@@ -48,11 +48,11 @@ export default async function AlertsPage({
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-muted-foreground text-sm">
+      <p className="text-chatcn-fg-muted text-sm">
         What your{" "}
         <Link
           href={ALERT_RULES_URL}
-          className="text-foreground font-medium underline underline-offset-4"
+          className="text-chatcn-fg font-medium underline underline-offset-4"
         >
           alert rules
         </Link>{" "}

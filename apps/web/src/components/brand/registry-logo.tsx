@@ -50,7 +50,7 @@ export function RegistryLogo({
       size={size}
       colored={colored}
       title={labelled ? "" : info.name}
-      className={cn(!host && "text-muted-foreground", !labelled && className)}
+      className={cn(!host && "text-chatcn-fg-muted", !labelled && className)}
     />
   );
   if (!labelled) return icon;

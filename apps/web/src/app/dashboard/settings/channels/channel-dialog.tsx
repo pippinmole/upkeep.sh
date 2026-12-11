@@ -129,7 +129,7 @@ export function ChannelDialog({
             )}
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="channel-name">
-                Name<span className="text-destructive">*</span>
+                Name<span className="text-chatcn-red">*</span>
               </Label>
               <Input
                 id="channel-name"
@@ -139,7 +139,7 @@ export function ChannelDialog({
                 aria-invalid={!!errors.name}
                 onChange={(e) => setName(e.target.value)}
               />
-              {errors.name && <p className="text-destructive text-xs">{errors.name}</p>}
+              {errors.name && <p className="text-chatcn-red text-xs">{errors.name}</p>}
             </div>
             {spec ? (
               <ChannelFields
@@ -153,7 +153,7 @@ export function ChannelDialog({
                 rotating={rotating}
               />
             ) : (
-              <p className="text-muted-foreground text-sm">
+              <p className="text-chatcn-fg-muted text-sm">
                 This channel type ({type}) is not supported by this version.
               </p>
             )}

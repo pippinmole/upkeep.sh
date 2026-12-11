@@ -23,7 +23,7 @@ function FindingsCell({ r }: { r: ImageVulnRow }) {
   if (r.findings.length === 0) {
     return (
       <span
-        className="text-muted-foreground text-xs"
+        className="text-chatcn-fg-muted text-xs"
         title="No container on your hosts uses this image, so it has a score but no findings"
       >
         —
@@ -38,7 +38,7 @@ function FindingsCell({ r }: { r: ImageVulnRow }) {
             {hostName(f)}
           </Link>{" "}
           {f.status === "open" ? (
-            <span className="text-muted-foreground" title={formatDateTime(f.firstSeenAt)}>
+            <span className="text-chatcn-fg-muted" title={formatDateTime(f.firstSeenAt)}>
               open since {formatDate(f.firstSeenAt)}
               {f.reopenedAt && ` · reopened ${formatDate(f.reopenedAt)}`}
             </span>
@@ -70,7 +70,7 @@ export const vulnColumns = col.columns([
           </Link>
           {r.description && (
             <p
-              className="text-muted-foreground line-clamp-2 text-xs whitespace-normal"
+              className="text-chatcn-fg-muted line-clamp-2 text-xs whitespace-normal"
               title={r.description}
             >
               {r.description}
@@ -88,7 +88,7 @@ export const vulnColumns = col.columns([
         <div className="flex flex-col items-start gap-0.5">
           <SeverityBadge severity={r.severity} />
           {r.distroSeverity && (
-            <span className="text-muted-foreground text-xs whitespace-nowrap">
+            <span className="text-chatcn-fg-muted text-xs whitespace-nowrap">
               {/* Language ecosystems store the GHSA's reviewed severity here. */}
               {r.ecosystem === "npm" || r.ecosystem === "pypi" || r.ecosystem === "golang"
                 ? "advisory"
@@ -105,7 +105,7 @@ export const vulnColumns = col.columns([
     header: ({ column }) => <DataTableColumnHeader column={column} title="KEV" />,
     enableSorting: false,
     cell: ({ row }) =>
-      row.original.isKev ? <KevBadge /> : <span className="text-muted-foreground">—</span>,
+      row.original.isKev ? <KevBadge /> : <span className="text-chatcn-fg-muted">—</span>,
   }),
   col.accessor("epssScore", {
     id: "epss",
@@ -116,7 +116,7 @@ export const vulnColumns = col.columns([
     cell: ({ getValue }) => {
       const v = getValue();
       return v === null ? (
-        <span className="text-muted-foreground">—</span>
+        <span className="text-chatcn-fg-muted">—</span>
       ) : (
         <EpssValue score={v} className="text-xs" />
       );
@@ -144,7 +144,7 @@ export const vulnColumns = col.columns([
           <span className="font-medium">{r.sourcePackage}</span>
           {others.length > 0 && (
             <span
-              className="text-muted-foreground line-clamp-2 max-w-56 text-xs whitespace-normal"
+              className="text-chatcn-fg-muted line-clamp-2 max-w-56 text-xs whitespace-normal"
               title={r.packages.join(", ")}
             >
               {r.packages.join(", ")}

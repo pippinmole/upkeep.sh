@@ -73,7 +73,7 @@ export function DataTableToolbar<TData extends object>({
     <div className="flex flex-wrap items-center gap-2">
       {searchPlaceholder !== undefined && (
         <div className="relative w-full sm:w-64">
-          <SearchIcon className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
+          <SearchIcon className="text-chatcn-fg-muted pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
           <Input
             type="search"
             value={text}

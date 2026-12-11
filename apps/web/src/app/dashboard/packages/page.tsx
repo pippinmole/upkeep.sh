@@ -100,7 +100,7 @@ export default async function FleetPackagesPage({
         }}
       />
 
-      <div className="bg-card rounded-lg border">
+      <div className="bg-chatcn-card rounded-lg border">
         <Table>
           <TableHeader>
             <TableRow>
@@ -114,7 +114,7 @@ export default async function FleetPackagesPage({
           <TableBody>
             {rows.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={4} className="text-muted-foreground h-24 text-center">
+                <TableCell colSpan={4} className="text-chatcn-fg-muted h-24 text-center">
                   {filters.q || filters.ecosystem ? (
                     <NoMatches things="packages" clearHref={clearFiltersHref(BASE_PATH)} />
                   ) : (
@@ -142,7 +142,7 @@ export default async function FleetPackagesPage({
                   <TableCell className="font-mono text-xs">
                     {r.sampleVersions.join(", ")}
                     {r.versions > r.sampleVersions.length && (
-                      <span className="text-muted-foreground font-sans">
+                      <span className="text-chatcn-fg-muted font-sans">
                         {" "}
                         +{r.versions - r.sampleVersions.length} more
                       </span>

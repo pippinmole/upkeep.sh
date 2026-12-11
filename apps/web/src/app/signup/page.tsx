@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 const signInLink = (
   <p>
     Already have an account?{" "}
-    <Link href="/login" className="text-foreground font-medium hover:underline">
+    <Link href="/login" className="text-chatcn-fg font-medium hover:underline">
       Sign in
     </Link>
   </p>

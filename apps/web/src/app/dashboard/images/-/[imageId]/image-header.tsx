@@ -34,7 +34,7 @@ const repoOf = (tag: string) => tag.replace(/:[^:/]+$/, "");
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <>
-      <dt className="text-muted-foreground">{label}</dt>
+      <dt className="text-chatcn-fg-muted">{label}</dt>
       <dd className="min-w-0">{children}</dd>
     </>
   );
@@ -42,14 +42,14 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
 
 function ListSource({ list }: { list: ImageListState | null }) {
   if (!list || list.status !== "ok")
-    return <span className="text-muted-foreground">No package list</span>;
+    return <span className="text-chatcn-fg-muted">No package list</span>;
   const tool = [list.toolName, list.toolVersion].filter(Boolean).join(" ");
   return (
     <span>
       From {SOURCE_LABEL[list.source ?? ""] ?? list.source}
       {tool && `, ${tool}`}
       {list.generatedAt && (
-        <span className="text-muted-foreground" title={formatDateTime(list.generatedAt)}>
+        <span className="text-chatcn-fg-muted" title={formatDateTime(list.generatedAt)}>
           {" "}
           · generated {formatDate(list.generatedAt)}
         </span>
@@ -70,14 +70,14 @@ function ScoreSummary({ overview }: { overview: ImageOverview }) {
             No known vulnerabilities
           </Badge>
           {st.partial && (
-            <span className="text-muted-foreground text-xs">
+            <span className="text-chatcn-fg-muted text-xs">
               {s?.notAssessed} of {s?.packages} packages not assessed
             </span>
           )}
         </div>
       );
     }
-    return <span className="text-muted-foreground">No score</span>;
+    return <span className="text-chatcn-fg-muted">No score</span>;
   }
   return (
     <div className="flex flex-col gap-1" title={scoreTitle(s)}>
@@ -87,7 +87,7 @@ function ScoreSummary({ overview }: { overview: ImageOverview }) {
         ))}
         {s.kev > 0 && <KevBadge count={s.kev} />}
       </div>
-      <span className="text-muted-foreground text-xs">
+      <span className="text-chatcn-fg-muted text-xs">
         {s.vulns} {s.vulns === 1 ? "vulnerability" : "vulnerabilities"}, worst{" "}
         {s.worst ?? "unknown"}
         {s.maxCvss !== null && ` · max CVSS ${s.maxCvss.toFixed(1)}`}
@@ -137,14 +137,14 @@ export function ImageHeader({
         }
       />
 
-      <dl className="bg-card grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-lg border p-4 text-sm">
+      <dl className="bg-chatcn-card grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-lg border p-4 text-sm">
         <Fact label="Score">
           <ScoreSummary overview={o} />
         </Fact>
         <Fact label="Package list">
           <ListSource list={list} />
           {list?.status === "ok" && list.packageCount !== null && (
-            <span className="text-muted-foreground"> · {list.packageCount} packages</span>
+            <span className="text-chatcn-fg-muted"> · {list.packageCount} packages</span>
           )}
         </Fact>
         {distro && <Fact label="Distribution">{distro}</Fact>}
@@ -161,7 +161,7 @@ export function ImageHeader({
         )}
         <Fact label="Digests">
           {o.digests.length === 0 ? (
-            <span className="text-muted-foreground">None (built locally or loaded)</span>
+            <span className="text-chatcn-fg-muted">None (built locally or loaded)</span>
           ) : (
             <div className="flex flex-col gap-0.5 font-mono text-xs break-all">
               {o.digests.map((d) => (
@@ -188,7 +188,7 @@ export function ImageHeader({
                     variant={active ? "secondary" : "outline"}
                     className={cn(
                       "font-mono text-xs font-normal",
-                      !active && "text-muted-foreground",
+                      !active && "text-chatcn-fg-muted",
                     )}
                   >
                     {platformLabel(p)}
@@ -197,7 +197,7 @@ export function ImageHeader({
               );
             })}
             {uninspected && (
-              <span className="text-muted-foreground text-xs">
+              <span className="text-chatcn-fg-muted text-xs">
                 (some hosts haven&apos;t inspected it yet)
               </span>
             )}
@@ -208,19 +208,19 @@ export function ImageHeader({
 
       <section className="flex flex-col gap-2">
         <SectionHeading>Hosts and containers</SectionHeading>
-        <ul className="bg-card flex flex-col divide-y rounded-lg border">
+        <ul className="bg-chatcn-card flex flex-col divide-y rounded-lg border">
           {o.hosts.map((h) => (
             <li key={h.hostId} className="flex flex-col gap-1.5 px-4 py-3 text-sm">
               <div className="flex flex-wrap items-center gap-2">
                 <HostLink hostId={h.hostId} hostname={h.hostname} label={h.label} tab="images" />
                 {h.openFindings > 0 && (
-                  <span className="text-muted-foreground text-xs">
+                  <span className="text-chatcn-fg-muted text-xs">
                     {h.openFindings} open {h.openFindings === 1 ? "finding" : "findings"}
                   </span>
                 )}
               </div>
               {h.containers.length === 0 ? (
-                <span className="text-muted-foreground text-xs">
+                <span className="text-chatcn-fg-muted text-xs">
                   No container uses it: scored, but no findings or alerts on this host.
                 </span>
               ) : (
@@ -235,7 +235,7 @@ export function ImageHeader({
                       </Link>
                       <ContainerStateBadge state={c.state} />
                       {(c.composeProject || c.swarmServiceName) && (
-                        <span className="text-muted-foreground text-xs">
+                        <span className="text-chatcn-fg-muted text-xs">
                           {c.swarmServiceName
                             ? `service ${c.swarmServiceName}`
                             : `compose ${c.composeProject}`}

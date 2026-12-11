@@ -43,9 +43,9 @@ function CollectorFailureRow({ name, error }: { name: string; error?: string }) 
   return (
     <li className="flex flex-col gap-1 py-2.5 last:pb-0">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-        <span className="text-foreground font-medium">{label}</span>
+        <span className="text-chatcn-fg font-medium">{label}</span>
         {label !== name && (
-          <span className="text-muted-foreground font-mono text-xs" title="Collector name">
+          <span className="text-chatcn-fg-muted font-mono text-xs" title="Collector name">
             {name}
           </span>
         )}
@@ -53,7 +53,7 @@ function CollectorFailureRow({ name, error }: { name: string; error?: string }) 
       {error?.trim() ? (
         <CollectorFailureMessage error={error} />
       ) : (
-        <p className="text-muted-foreground">No error message was reported.</p>
+        <p className="text-chatcn-fg-muted">No error message was reported.</p>
       )}
     </li>
   );

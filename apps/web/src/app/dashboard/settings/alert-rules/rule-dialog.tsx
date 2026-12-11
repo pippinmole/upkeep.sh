@@ -146,7 +146,7 @@ export function RuleDialog({
           <div className="flex flex-col gap-1.5">
             <Label>Send to</Label>
             {channels.length === 0 ? (
-              <p className="text-muted-foreground text-sm">
+              <p className="text-chatcn-fg-muted text-sm">
                 No channels yet: alerts show in the dashboard only. Add one in{" "}
                 <NotificationSettingsLink /> to be notified.
               </p>
@@ -159,7 +159,7 @@ export function RuleDialog({
             )}
             <Err msg={errors.channelIds} />
             {channels.length > 0 && (
-              <p className="text-muted-foreground text-xs">
+              <p className="text-chatcn-fg-muted text-xs">
                 None ticked: the rule only shows alerts in the dashboard.
               </p>
             )}
@@ -168,7 +168,7 @@ export function RuleDialog({
           <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
-              className="accent-primary size-4"
+              className="accent-chatcn-primary size-4"
               checked={notifyOnResolve}
               onChange={(e) => setNotifyOnResolve(e.target.checked)}
             />

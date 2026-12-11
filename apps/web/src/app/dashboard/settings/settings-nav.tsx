@@ -37,8 +37,8 @@ export function SettingsNav() {
               className={cn(
                 "inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors [&_svg]:size-4 [&_svg]:shrink-0",
                 active
-                  ? "bg-muted text-foreground"
-                  : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                  ? "bg-chatcn-fill text-chatcn-fg"
+                  : "text-chatcn-fg-muted hover:bg-chatcn-fill/60 hover:text-chatcn-fg",
               )}
             >
               <s.icon />

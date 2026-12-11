@@ -174,7 +174,7 @@ export default async function FleetImagePage({
           <SectionHeading description="A tag flagged as varying points to different image content on different hosts (more than one digest, or more image IDs than platforms): some hosts have an older or locally built image under the same name.">
             Tags
           </SectionHeading>
-          <div className="bg-card rounded-lg border">
+          <div className="bg-chatcn-card rounded-lg border">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -202,7 +202,7 @@ export default async function FleetImagePage({
                             href={repoHref(repoKey, { tag: t.tag })}
                             className={cn(
                               "font-mono text-sm hover:underline",
-                              t.tag === NO_TAG && "text-muted-foreground italic",
+                              t.tag === NO_TAG && "text-chatcn-fg-muted italic",
                             )}
                           >
                             {t.tag}
@@ -230,7 +230,7 @@ export default async function FleetImagePage({
                       </TableCell>
                       <TableCell className="align-top font-mono text-xs">
                         {t.digests.length === 0 ? (
-                          <span className="text-muted-foreground font-sans">
+                          <span className="text-chatcn-fg-muted font-sans">
                             none (built locally or loaded)
                           </span>
                         ) : (
@@ -248,7 +248,7 @@ export default async function FleetImagePage({
                           </div>
                         )}
                       </TableCell>
-                      <TableCell className="text-muted-foreground align-top font-mono text-xs">
+                      <TableCell className="text-chatcn-fg-muted align-top font-mono text-xs">
                         {t.platforms.join(", ") || "—"}
                       </TableCell>
                       <TableCell className="text-right align-top tabular-nums">{t.hosts}</TableCell>
@@ -276,7 +276,7 @@ export default async function FleetImagePage({
               </Link>
             )}
           </div>
-          <div className="bg-card rounded-lg border">
+          <div className="bg-chatcn-card rounded-lg border">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -292,12 +292,12 @@ export default async function FleetImagePage({
                   <TableRow>
                     <TableCell
                       colSpan={untagged ? 4 : 5}
-                      className="text-muted-foreground h-20 text-center"
+                      className="text-chatcn-fg-muted h-20 text-center"
                     >
                       No host has {filterLabel}.{" "}
                       <Link
                         href={repoHref(repoKey)}
-                        className="text-foreground underline underline-offset-4"
+                        className="text-chatcn-fg underline underline-offset-4"
                       >
                         Clear filter
                       </Link>
@@ -323,7 +323,7 @@ export default async function FleetImagePage({
                                 variant="outline"
                                 className={cn(
                                   "font-mono text-xs font-normal",
-                                  t === NO_TAG && "text-muted-foreground italic",
+                                  t === NO_TAG && "text-chatcn-fg-muted italic",
                                 )}
                               >
                                 {t}
@@ -332,7 +332,7 @@ export default async function FleetImagePage({
                           </div>
                           {r.otherRefs.length > 0 && (
                             <div
-                              className="text-muted-foreground mt-1 line-clamp-2 font-mono text-xs break-all"
+                              className="text-chatcn-fg-muted mt-1 line-clamp-2 font-mono text-xs break-all"
                               title={`Other names for the same image on this host: ${r.otherRefs.join(", ")}`}
                             >
                               also {r.otherRefs.join(", ")}
@@ -343,11 +343,11 @@ export default async function FleetImagePage({
                       <TableCell className="align-top font-mono text-xs">
                         <div title={r.imageId}>{shortId(r.imageId)}</div>
                         {r.digests.map((d) => (
-                          <div key={d} className="text-muted-foreground" title={d}>
+                          <div key={d} className="text-chatcn-fg-muted" title={d}>
                             @{shortId(d)}
                           </div>
                         ))}
-                        <div className="text-muted-foreground font-sans">
+                        <div className="text-chatcn-fg-muted font-sans">
                           {r.platform || (r.inspectError ? "details unavailable" : "—")}
                         </div>
                         {r.key && (
@@ -361,7 +361,7 @@ export default async function FleetImagePage({
                       </TableCell>
                       <TableCell className="align-top">
                         {r.containers.length === 0 ? (
-                          <span className="text-muted-foreground text-sm">None</span>
+                          <span className="text-chatcn-fg-muted text-sm">None</span>
                         ) : (
                           <ul className="flex flex-col gap-1">
                             {r.containers.map((c) => (
@@ -369,7 +369,7 @@ export default async function FleetImagePage({
                                 <span className="font-mono text-xs">{c.name}</span>
                                 <ContainerStateBadge state={c.state} />
                                 {(c.composeProject || c.swarmServiceName) && (
-                                  <span className="text-muted-foreground text-xs">
+                                  <span className="text-chatcn-fg-muted text-xs">
                                     {c.swarmServiceName
                                       ? `service ${c.swarmServiceName}`
                                       : `compose ${c.composeProject}`}
@@ -380,7 +380,7 @@ export default async function FleetImagePage({
                           </ul>
                         )}
                       </TableCell>
-                      <TableCell className="text-muted-foreground align-top whitespace-nowrap">
+                      <TableCell className="text-chatcn-fg-muted align-top whitespace-nowrap">
                         <span title={formatDateTime(r.firstSeenAt)}>
                           {formatDate(r.firstSeenAt)}
                         </span>

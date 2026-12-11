@@ -105,7 +105,7 @@ function HostRowActionsControl({ host }: { host: HostListRow }) {
           <DropdownMenuSeparator />
           <DropdownMenuItem
             onSelect={() => setDialog("delete")}
-            className="text-destructive focus:text-destructive"
+            className="text-chatcn-red focus:text-chatcn-red"
           >
             <Trash2Icon />
             Delete
@@ -199,7 +199,7 @@ function HostRowActionsControl({ host }: { host: HostListRow }) {
               its history.
             </p>
             {activeAgents.length > 0 && (
-              <p className="text-foreground font-medium">
+              <p className="text-chatcn-fg font-medium">
                 {activeAgents.map((a) => a.name).join(", ")} still{" "}
                 {activeAgents.length === 1 ? "reports" : "report"} this host, so it will be
                 re-created on the next push. Revoke the agent first to remove it for good.

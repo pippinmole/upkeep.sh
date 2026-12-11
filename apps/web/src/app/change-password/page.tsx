@@ -37,7 +37,7 @@ export default async function ChangePasswordPage({
         temporary ? (
           <LogOutButton />
         ) : (
-          <Link href="/dashboard" className="text-foreground font-medium hover:underline">
+          <Link href="/dashboard" className="text-chatcn-fg font-medium hover:underline">
             Back to the dashboard
           </Link>
         )

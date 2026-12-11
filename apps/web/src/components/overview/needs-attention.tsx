@@ -31,7 +31,7 @@ export function NeedsAttention({
         {hidden > 0 && (
           <Link
             href="/dashboard/attention"
-            className="text-muted-foreground hover:text-foreground flex items-center gap-1 self-start px-3 py-1 text-sm hover:underline"
+            className="text-chatcn-fg-muted hover:text-chatcn-fg flex items-center gap-1 self-start px-3 py-1 text-sm hover:underline"
           >
             View all {items.length} ({hidden} more)
             <ArrowRightIcon className="size-3.5" aria-hidden />

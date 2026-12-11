@@ -49,7 +49,7 @@ const columns = col.columns([
         <div className="font-mono text-sm">{row.original.name}</div>
         {row.original.displayName && (
           <div
-            className="text-muted-foreground max-w-80 truncate text-xs"
+            className="text-chatcn-fg-muted max-w-80 truncate text-xs"
             title={row.original.displayName}
           >
             {row.original.displayName}
@@ -64,7 +64,7 @@ const columns = col.columns([
     filterFn: "arrHas",
     cell: ({ row }) => {
       const s = row.original.state;
-      if (!s) return <span className="text-muted-foreground">Unknown</span>;
+      if (!s) return <span className="text-chatcn-fg-muted">Unknown</span>;
       return (
         <StatusBadge
           tone={s === "running" ? "success" : "neutral"}
@@ -81,13 +81,13 @@ const columns = col.columns([
       (MODE_RANK[a.original.startMode ?? ""] ?? 99) - (MODE_RANK[b.original.startMode ?? ""] ?? 99),
     cell: ({ row }) => {
       const m = START_MODES.find((x) => x.value === row.original.startMode);
-      if (!m) return <span className="text-muted-foreground">{row.original.startMode ?? "—"}</span>;
+      if (!m) return <span className="text-chatcn-fg-muted">{row.original.startMode ?? "—"}</span>;
       const title = row.original.activatedBy ? `${m.hint} (${row.original.activatedBy})` : m.hint;
       return (
-        <span title={title} className={cn(m.value === "masked" && "text-muted-foreground")}>
+        <span title={title} className={cn(m.value === "masked" && "text-chatcn-fg-muted")}>
           {m.label}
           {row.original.activatedBy && (
-            <span className="text-muted-foreground ml-1 font-mono text-xs">
+            <span className="text-chatcn-fg-muted ml-1 font-mono text-xs">
               via {row.original.activatedBy}
             </span>
           )}
@@ -105,7 +105,7 @@ const columns = col.columns([
     header: ({ column }) => <DataTableColumnHeader column={column} title="Binary" />,
     cell: ({ row }) => (
       <span
-        className="text-muted-foreground block max-w-72 truncate font-mono text-xs"
+        className="text-chatcn-fg-muted block max-w-72 truncate font-mono text-xs"
         title={row.original.binaryPath ?? undefined}
       >
         {row.original.binaryPath ?? "—"}
@@ -115,7 +115,7 @@ const columns = col.columns([
   col.accessor("since", {
     header: ({ column }) => <DataTableColumnHeader column={column} title="In this state since" />,
     sortFn: (a, b) => Date.parse(a.original.since) - Date.parse(b.original.since),
-    cell: ({ row }) => <TimeAgo iso={row.original.since} className="text-muted-foreground" />,
+    cell: ({ row }) => <TimeAgo iso={row.original.since} className="text-chatcn-fg-muted" />,
   }),
 ]);
 

@@ -53,13 +53,13 @@ function ResultItem({
 }) {
   return (
     <CommandItem value={itemValue(group, result)} onSelect={() => onSelect(result.href)}>
-      <Icon className="text-muted-foreground" />
+      <Icon className="text-chatcn-fg-muted" />
       <div className="flex min-w-0 flex-1 flex-col">
         <span className={cn("truncate", group === "vulnerabilities" && "font-mono")}>
           {result.title}
         </span>
         {result.subtitle && (
-          <span className="text-muted-foreground truncate text-xs">{result.subtitle}</span>
+          <span className="text-chatcn-fg-muted truncate text-xs">{result.subtitle}</span>
         )}
       </div>
       {result.badge && (
@@ -67,8 +67,8 @@ function ResultItem({
           className={cn(
             "ml-auto shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-medium uppercase",
             result.badge === "KEV"
-              ? "border-destructive/40 text-destructive"
-              : "text-muted-foreground",
+              ? "border-chatcn-red/40 text-chatcn-red"
+              : "text-chatcn-fg-muted",
           )}
         >
           {result.badge}

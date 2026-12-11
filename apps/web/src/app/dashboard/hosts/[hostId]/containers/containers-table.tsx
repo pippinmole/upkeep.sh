@@ -42,7 +42,7 @@ function groupContainers(rows: HostContainerRow[]): Group[] {
 }
 
 function StateCell({ c }: { c: HostContainerRow }) {
-  if (!c.state) return <span className="text-muted-foreground">Unknown</span>;
+  if (!c.state) return <span className="text-chatcn-fg-muted">Unknown</span>;
   return (
     <div className="flex flex-col items-start gap-0.5">
       <StatusBadge
@@ -51,7 +51,7 @@ function StateCell({ c }: { c: HostContainerRow }) {
       />
       {c.state === "running" && c.startedAt && (
         <span
-          className="text-muted-foreground text-xs"
+          className="text-chatcn-fg-muted text-xs"
           title={`Started ${formatDateTime(c.startedAt)}`}
         >
           started {relativeTime(c.startedAt)}
@@ -76,7 +76,7 @@ function ImageCell({ c }: { c: HostContainerRow }) {
   const ref = c.image?.startsWith("sha256:") ? c.image.slice(7, 19) : c.image;
   return (
     <span className="block max-w-64 truncate font-mono text-xs" title={title || undefined}>
-      {ref ?? <span className="text-muted-foreground">—</span>}
+      {ref ?? <span className="text-chatcn-fg-muted">—</span>}
     </span>
   );
 }
@@ -102,7 +102,7 @@ const BIND_TITLE: Record<Bind, string> = {
 };
 
 function PortsCell({ ports }: { ports: ContainerPort[] }) {
-  if (ports.length === 0) return <span className="text-muted-foreground">—</span>;
+  if (ports.length === 0) return <span className="text-chatcn-fg-muted">—</span>;
   // 0.0.0.0 and :: of the same mapping on one line.
   const merged = new Map<string, { ips: (string | undefined)[]; p: ContainerPort }>();
   for (const p of ports) {
@@ -119,7 +119,7 @@ function PortsCell({ ports }: { ports: ContainerPort[] }) {
           return (
             <span
               key={`x:${target}`}
-              className="text-muted-foreground font-mono text-xs"
+              className="text-chatcn-fg-muted font-mono text-xs"
               title="Exposed by the image but not published on the host"
             >
               {target} (not published)
@@ -170,7 +170,7 @@ function NetworksCell({ c }: { c: HostContainerRow }) {
           </span>
         ))
       ) : (
-        <span className="text-muted-foreground">{mode ?? "—"}</span>
+        <span className="text-chatcn-fg-muted">{mode ?? "—"}</span>
       )}
     </div>
   );
@@ -215,13 +215,13 @@ function FlagsCell({ c }: { c: HostContainerRow }) {
   if (fs.length === 0) {
     return binds.length > 0 ? (
       <span
-        className="text-muted-foreground text-xs"
+        className="text-chatcn-fg-muted text-xs"
         title={binds.map((m) => `${m.source} → ${m.destination}${m.rw ? "" : " (ro)"}`).join("\n")}
       >
         {binds.length} bind {binds.length === 1 ? "mount" : "mounts"}
       </span>
     ) : (
-      <span className="text-muted-foreground">—</span>
+      <span className="text-chatcn-fg-muted">—</span>
     );
   }
   return (
@@ -253,13 +253,13 @@ function ContainerRow({ c }: { c: HostContainerRow }) {
             {c.name}
           </span>
           {sub && sub !== c.name && (
-            <span className="text-muted-foreground text-xs">
+            <span className="text-chatcn-fg-muted text-xs">
               {c.swarmServiceName ? "service" : "compose service"} {sub}
             </span>
           )}
           {c.inspectError && known && (
             <span
-              className="text-muted-foreground w-fit cursor-help text-xs underline decoration-dotted"
+              className="text-chatcn-fg-muted w-fit cursor-help text-xs underline decoration-dotted"
               title={`The latest push couldn't inspect this container: ${c.inspectError}. Details shown are from an earlier collection.`}
             >
               Partial: details may be out of date
@@ -282,7 +282,7 @@ function ContainerRow({ c }: { c: HostContainerRow }) {
             href={c.imagePlatform ? imageHref(c.imageId, { platform: c.imagePlatform }) : null}
           />
         ) : (
-          <span className="text-muted-foreground">—</span>
+          <span className="text-chatcn-fg-muted">—</span>
         )}
       </TableCell>
       {known ? (
@@ -294,7 +294,7 @@ function ContainerRow({ c }: { c: HostContainerRow }) {
             <NetworksCell c={c} />
           </TableCell>
           <TableCell className="font-mono text-xs whitespace-nowrap">
-            {c.restartPolicy ?? <span className="text-muted-foreground">—</span>}
+            {c.restartPolicy ?? <span className="text-chatcn-fg-muted">—</span>}
           </TableCell>
           <TableCell>
             <FlagsCell c={c} />
@@ -303,7 +303,7 @@ function ContainerRow({ c }: { c: HostContainerRow }) {
       ) : (
         <TableCell colSpan={4}>
           <span
-            className="text-muted-foreground cursor-help text-xs underline decoration-dotted"
+            className="text-chatcn-fg-muted cursor-help text-xs underline decoration-dotted"
             title={
               c.inspectError
                 ? `Inspecting this container failed: ${c.inspectError}`
@@ -325,7 +325,7 @@ export function ContainersTable({ rows }: { rows: HostContainerRow[] }) {
       {groups.map((g) => {
         const running = g.rows.filter((r) => r.state === "running").length;
         return (
-          <section key={g.key} className="bg-card rounded-lg border">
+          <section key={g.key} className="bg-chatcn-card rounded-lg border">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-4 py-2.5 text-sm">
               <span className="font-medium">
                 {g.kind === null ? (groups.length > 1 ? "Other containers" : "Containers") : g.name}
@@ -335,7 +335,7 @@ export function ContainersTable({ rows }: { rows: HostContainerRow[] }) {
                   {g.kind === "stack" ? "Swarm stack" : "Compose project"}
                 </Badge>
               )}
-              <span className="text-muted-foreground">
+              <span className="text-chatcn-fg-muted">
                 {running} running of {g.rows.length}
               </span>
             </div>

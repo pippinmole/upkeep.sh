@@ -40,11 +40,11 @@ export function ChannelFields(props: ChannelFieldsProps) {
 }
 
 function FieldError({ msg }: { msg?: string }) {
-  return msg ? <p className="text-destructive text-xs">{msg}</p> : null;
+  return msg ? <p className="text-chatcn-red text-xs">{msg}</p> : null;
 }
 
 function Help({ field }: { field: ChannelField }) {
-  return field.help ? <p className="text-muted-foreground text-xs">{field.help}</p> : null;
+  return field.help ? <p className="text-chatcn-fg-muted text-xs">{field.help}</p> : null;
 }
 
 // Renders any channel type from its declared fields.
@@ -68,8 +68,8 @@ export function SchemaFields({
           return (
             <div key={f.key} className="flex flex-col gap-1.5">
               <Label>{f.label}</Label>
-              <div className="bg-muted/50 flex items-center gap-2 rounded-md border px-3 py-2 text-sm">
-                <KeyRoundIcon className="text-muted-foreground size-4 shrink-0" />
+              <div className="bg-chatcn-fill/50 flex items-center gap-2 rounded-md border px-3 py-2 text-sm">
+                <KeyRoundIcon className="text-chatcn-fg-muted size-4 shrink-0" />
                 <span className="flex-1">
                   {mode === "create"
                     ? "Generated when you save, and shown once."
@@ -102,7 +102,7 @@ export function SchemaFields({
                 <input
                   id={id}
                   type="checkbox"
-                  className="accent-primary size-4"
+                  className="accent-chatcn-primary size-4"
                   checked={values[f.key] === "true"}
                   onChange={(e) => onChange(f.key, e.target.checked ? "true" : "false")}
                 />
@@ -148,7 +148,7 @@ export function SchemaFields({
           <div key={f.key} className="flex flex-col gap-1.5">
             <Label htmlFor={id}>
               {f.label}
-              {f.required && !(f.secret && isSet) && <span className="text-destructive">*</span>}
+              {f.required && !(f.secret && isSet) && <span className="text-chatcn-red">*</span>}
             </Label>
             <Input
               id={id}

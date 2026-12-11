@@ -17,7 +17,7 @@ import { formatDate, formatDateTime } from "@/lib/time";
 
 const col = dataTableColumnHelper<FindingRow & { hostId: string }>();
 
-const dash = <span className="text-muted-foreground">—</span>;
+const dash = <span className="text-chatcn-fg-muted">—</span>;
 
 // Opens the finding sheet (?v=), keeping the table's URL state.
 function SheetLink({ vulnKey }: { vulnKey: string }) {
@@ -48,7 +48,7 @@ export function hostVulnColumns(status: "open" | "resolved") {
             <SheetLink vulnKey={r.vulnKey} />
             {r.description && (
               <p
-                className="text-muted-foreground line-clamp-2 text-xs whitespace-normal"
+                className="text-chatcn-fg-muted line-clamp-2 text-xs whitespace-normal"
                 title={r.description}
               >
                 {r.description}
@@ -117,7 +117,7 @@ export function hostVulnColumns(status: "open" | "resolved") {
           title={status === "resolved" ? "Resolved" : "Detected"}
         />
       ),
-      meta: { className: "text-muted-foreground whitespace-nowrap" },
+      meta: { className: "text-chatcn-fg-muted whitespace-nowrap" },
       cell: ({ row, getValue }) => {
         const at = getValue();
         const r = row.original;
@@ -144,13 +144,13 @@ function PackageLine({ r }: { r: FindingRow }) {
   return (
     <div className="flex flex-col">
       <span className={r.image ? "text-sm" : "font-medium"}>
-        {r.image && <span className="text-muted-foreground">package </span>}
+        {r.image && <span className="text-chatcn-fg-muted">package </span>}
         {r.sourcePackage ?? "—"}{" "}
-        <span className="text-muted-foreground font-mono text-xs">{r.installedVersion}</span>
+        <span className="text-chatcn-fg-muted font-mono text-xs">{r.installedVersion}</span>
       </span>
       {binaries && (
         <span
-          className="text-muted-foreground line-clamp-2 max-w-56 text-xs whitespace-normal"
+          className="text-chatcn-fg-muted line-clamp-2 max-w-56 text-xs whitespace-normal"
           title={r.packages.join(", ")}
         >
           {r.packages.join(", ")}
@@ -158,7 +158,7 @@ function PackageLine({ r }: { r: FindingRow }) {
       )}
       {r.runningKernelUnknown && (
         <span
-          className="text-muted-foreground text-xs"
+          className="text-chatcn-fg-muted text-xs"
           title="The running kernel isn't known, so every installed kernel is counted"
         >
           kernel {r.kernelRelease ?? ""} · running kernel unknown

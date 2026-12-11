@@ -35,7 +35,7 @@ const TONE_CLASS: Record<AttentionTone, string> = {
   danger: "bg-sev-critical/10 text-sev-critical-fg",
   warning: "bg-warning/10 text-warning-fg",
   info: "bg-info/10 text-info-fg",
-  neutral: "bg-muted text-muted-foreground",
+  neutral: "bg-chatcn-fill text-chatcn-fg-muted",
 };
 
 // The coloured icon chip in front of a "Needs attention" row.

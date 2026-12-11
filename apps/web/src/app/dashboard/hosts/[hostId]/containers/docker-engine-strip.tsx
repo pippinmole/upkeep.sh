@@ -64,16 +64,16 @@ export function DockerEngineStrip({ engine }: { engine: HostDockerEngine }) {
   items.push({ label: "Swarm", value: swarm });
 
   return (
-    <div className="bg-card flex flex-wrap items-center gap-x-5 gap-y-1 rounded-lg border px-4 py-2 text-sm">
+    <div className="bg-chatcn-card flex flex-wrap items-center gap-x-5 gap-y-1 rounded-lg border px-4 py-2 text-sm">
       {items.map((it) => (
         <span key={it.label} className="inline-flex items-center gap-1.5" title={it.title}>
-          <span className="text-muted-foreground">{it.label}</span>
+          <span className="text-chatcn-fg-muted">{it.label}</span>
           <span className="font-medium">{it.value}</span>
         </span>
       ))}
       {engine.collectedAt && (
         <span
-          className="text-muted-foreground ml-auto text-xs"
+          className="text-chatcn-fg-muted ml-auto text-xs"
           title={formatDateTime(engine.collectedAt)}
         >
           Engine info from {relativeTime(engine.collectedAt)}

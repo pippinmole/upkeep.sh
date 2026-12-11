@@ -73,7 +73,7 @@ export default async function AgentsPage({
 // "Agent ─▶ Host(s)": what an agent is for, at a glance.
 function AgentToHost() {
   return (
-    <p className="text-muted-foreground flex items-center gap-2 text-xs font-medium">
+    <p className="text-chatcn-fg-muted flex items-center gap-2 text-xs font-medium">
       <span className="inline-flex items-center gap-1">
         <RadioTower className="size-3.5" aria-hidden />
         Agent

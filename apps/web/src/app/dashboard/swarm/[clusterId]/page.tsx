@@ -36,7 +36,7 @@ function ModeCell({ s }: { s: SwarmService }) {
     return (
       <span title="Job services report no completions / concurrency target yet">
         {s.mode}
-        <span className="text-muted-foreground"> · no target</span>
+        <span className="text-chatcn-fg-muted"> · no target</span>
       </span>
     );
   }
@@ -46,7 +46,7 @@ function ModeCell({ s }: { s: SwarmService }) {
 
 function TasksCell({ s }: { s: SwarmService }) {
   if (s.runningTasks === null || s.desiredTasks === null) {
-    return <span className="text-muted-foreground">not reported</span>;
+    return <span className="text-chatcn-fg-muted">not reported</span>;
   }
   const degraded = !isJob(s.mode) && s.runningTasks < s.desiredTasks;
   return (
@@ -130,7 +130,7 @@ export default async function SwarmClusterPage({ params }: { params: Params }) {
         </div>
       )}
 
-      <div className="bg-muted/40 text-muted-foreground flex gap-2 rounded-lg border px-4 py-3 text-sm">
+      <div className="bg-chatcn-fill/40 text-chatcn-fg-muted flex gap-2 rounded-lg border px-4 py-3 text-sm">
         <InfoIcon className="mt-0.5 size-4 shrink-0" />
         <p>
           Only nodes running an agent are listed. Tasks on worker nodes without an agent count
@@ -140,7 +140,7 @@ export default async function SwarmClusterPage({ params }: { params: Params }) {
 
       <section className="flex flex-col gap-2">
         <SectionHeading>Services</SectionHeading>
-        <div className="bg-card rounded-lg border">
+        <div className="bg-chatcn-card rounded-lg border">
           <Table>
             <TableHeader>
               <TableRow>
@@ -155,7 +155,7 @@ export default async function SwarmClusterPage({ params }: { params: Params }) {
             <TableBody>
               {services.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-muted-foreground h-20 text-center">
+                  <TableCell colSpan={6} className="text-chatcn-fg-muted h-20 text-center">
                     {summary.confirmedAt
                       ? "No services in this cluster."
                       : "No manager of this cluster has reported its services yet."}
@@ -177,13 +177,13 @@ export default async function SwarmClusterPage({ params }: { params: Params }) {
                         <span className="flex items-start gap-1.5">
                           <RegistryLogo
                             repo={s.image.split("@")[0].replace(/:[^:/]+$/, "")}
-                            className="text-muted-foreground mt-px shrink-0"
+                            className="text-chatcn-fg-muted mt-px shrink-0"
                             size={14}
                           />
                           {s.image}
                         </span>
                       ) : (
-                        <span className="text-muted-foreground font-sans">plugin</span>
+                        <span className="text-chatcn-fg-muted font-sans">plugin</span>
                       )}
                     </TableCell>
                     <TableCell className="align-top text-sm whitespace-nowrap">
@@ -194,7 +194,7 @@ export default async function SwarmClusterPage({ params }: { params: Params }) {
                     </TableCell>
                     <TableCell className="align-top font-mono text-xs">
                       {s.ports.length === 0 ? (
-                        <span className="text-muted-foreground font-sans">None</span>
+                        <span className="text-chatcn-fg-muted font-sans">None</span>
                       ) : (
                         <ul className="flex flex-col gap-0.5">
                           {s.ports.map((p, i) => (
@@ -207,7 +207,7 @@ export default async function SwarmClusterPage({ params }: { params: Params }) {
                     </TableCell>
                     <TableCell className="align-top">
                       {s.tasks.length === 0 ? (
-                        <span className="text-muted-foreground text-sm">
+                        <span className="text-chatcn-fg-muted text-sm">
                           None on nodes with an agent
                         </span>
                       ) : (
@@ -224,7 +224,7 @@ export default async function SwarmClusterPage({ params }: { params: Params }) {
                                 tab="containers"
                               />
                               <span
-                                className="text-muted-foreground font-mono text-xs"
+                                className="text-chatcn-fg-muted font-mono text-xs"
                                 title={t.taskId ? `Task ${t.taskId}` : undefined}
                               >
                                 {t.name}
@@ -245,7 +245,7 @@ export default async function SwarmClusterPage({ params }: { params: Params }) {
 
       <section className="flex flex-col gap-2">
         <SectionHeading>Nodes with an agent</SectionHeading>
-        <div className="bg-card rounded-lg border">
+        <div className="bg-chatcn-card rounded-lg border">
           <Table>
             <TableHeader>
               <TableRow>
@@ -259,7 +259,7 @@ export default async function SwarmClusterPage({ params }: { params: Params }) {
             <TableBody>
               {nodes.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-muted-foreground h-20 text-center">
+                  <TableCell colSpan={5} className="text-chatcn-fg-muted h-20 text-center">
                     No host with an agent is known to be in this cluster.
                   </TableCell>
                 </TableRow>
@@ -275,7 +275,7 @@ export default async function SwarmClusterPage({ params }: { params: Params }) {
                       />
                     </TableCell>
                     <TableCell>
-                      {n.role ?? <span className="text-muted-foreground">unknown</span>}
+                      {n.role ?? <span className="text-chatcn-fg-muted">unknown</span>}
                     </TableCell>
                     <TableCell>
                       {n.state === "locked" ? (
@@ -283,10 +283,10 @@ export default async function SwarmClusterPage({ params }: { params: Params }) {
                           locked
                         </Badge>
                       ) : (
-                        <span className="text-muted-foreground">{n.state ?? "—"}</span>
+                        <span className="text-chatcn-fg-muted">{n.state ?? "—"}</span>
                       )}
                     </TableCell>
-                    <TableCell className="text-muted-foreground font-mono text-xs">
+                    <TableCell className="text-chatcn-fg-muted font-mono text-xs">
                       {n.engineVersion ?? "—"}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">

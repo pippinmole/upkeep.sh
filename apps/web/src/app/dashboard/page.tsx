@@ -149,7 +149,7 @@ export default async function DashboardPage() {
             No fixed version published yet
           </MetricCard>
         </div>
-        <p className="text-muted-foreground text-xs">
+        <p className="text-chatcn-fg-muted text-xs">
           Host packages only: container images are counted separately below.
         </p>
       </section>
@@ -208,7 +208,7 @@ function HostSeverityCard({
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
         {v.open === 0 ? (
-          <p className="text-muted-foreground text-sm">No open host package findings.</p>
+          <p className="text-chatcn-fg-muted text-sm">No open host package findings.</p>
         ) : (
           <>
             <SeverityBars
@@ -225,7 +225,7 @@ function HostSeverityCard({
                       <Link href={r.href} className="hover:underline">
                         {r.label}
                       </Link>
-                      <span className="text-muted-foreground block text-xs">{r.help}</span>
+                      <span className="text-chatcn-fg-muted block text-xs">{r.help}</span>
                     </dt>
                     <dd className="text-right text-lg font-semibold tabular-nums">{r.value}</dd>
                   </div>

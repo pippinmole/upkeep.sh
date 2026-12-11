@@ -155,11 +155,11 @@ function ChoiceCard({
       onClick={onClick}
       disabled={disabled}
       aria-describedby={disabled ? noteId : undefined}
-      className="hover:bg-accent focus-visible:ring-ring flex flex-col items-start gap-2 rounded-lg border p-4 text-left transition-colors focus-visible:ring-2 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent"
+      className="hover:bg-chatcn-fill-hover focus-visible:ring-chatcn-fg-subtle flex flex-col items-start gap-2 rounded-lg border p-4 text-left transition-colors focus-visible:ring-2 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent"
     >
-      <span className="text-muted-foreground">{icon}</span>
+      <span className="text-chatcn-fg-muted">{icon}</span>
       <span className="font-medium">{title}</span>
-      <span className="text-muted-foreground text-sm">{body}</span>
+      <span className="text-chatcn-fg-muted text-sm">{body}</span>
       {disabledNote && (
         <span id={noteId} className="text-warning-fg text-sm font-medium">
           {disabledNote}
@@ -186,7 +186,7 @@ const REMOTE_NOT_COLLECTED = [
 
 function RemoteLimits() {
   return (
-    <span className="text-muted-foreground flex flex-col gap-1 text-xs">
+    <span className="text-chatcn-fg-muted flex flex-col gap-1 text-xs">
       <span>Not collected over SSH:</span>
       <span className="flex flex-col gap-0.5">
         {REMOTE_NOT_COLLECTED.map((item) => (
@@ -218,7 +218,7 @@ function RemoteHostForm({
 
   if (agents.length === 0) {
     return (
-      <p className="text-muted-foreground text-sm">
+      <p className="text-chatcn-fg-muted text-sm">
         You don&apos;t have an agent yet. Install one on a machine on the same network as the host
         (&quot;Install the agent on it&quot;), then come back here.
       </p>
@@ -254,13 +254,13 @@ function RemoteHostForm({
               <SelectItem key={a.id} value={a.id}>
                 {a.name}
                 {a.status !== "online" && (
-                  <span className="text-muted-foreground"> ({a.status})</span>
+                  <span className="text-chatcn-fg-muted"> ({a.status})</span>
                 )}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
-        <p className="text-muted-foreground text-xs">
+        <p className="text-chatcn-fg-muted text-xs">
           It must be able to reach the host&apos;s SSH port.
         </p>
       </div>
@@ -316,7 +316,7 @@ function RemoteHostForm({
         </div>
       </div>
 
-      {error && <p className="text-destructive text-sm">{error}</p>}
+      {error && <p className="text-chatcn-red text-sm">{error}</p>}
 
       <div className="flex justify-end">
         <Button type="submit" disabled={pending || !agentId || !address.trim()}>

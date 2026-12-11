@@ -42,11 +42,11 @@ export function ResponseBody({ body, defaultOpen }: { body: string; defaultOpen?
   const { kind, text } = format(truncated ? body.slice(0, -1) : body);
   return (
     <details open={defaultOpen}>
-      <summary className="text-muted-foreground hover:text-foreground cursor-pointer text-xs select-none">
+      <summary className="text-chatcn-fg-muted hover:text-chatcn-fg cursor-pointer text-xs select-none">
         Response body ({KIND_LABEL[kind]}
         {truncated && ", truncated"})
       </summary>
-      <pre className="bg-muted mt-1.5 max-h-80 max-w-3xl overflow-auto rounded-md p-3 font-mono text-xs leading-relaxed whitespace-pre">
+      <pre className="bg-chatcn-fill mt-1.5 max-h-80 max-w-3xl overflow-auto rounded-md p-3 font-mono text-xs leading-relaxed whitespace-pre">
         {kind === "text" ? (
           <code>{text}</code>
         ) : (
@@ -58,7 +58,7 @@ export function ResponseBody({ body, defaultOpen }: { body: string; defaultOpen?
             }}
           />
         )}
-        {truncated && <span className="text-muted-foreground">{"\n"}…</span>}
+        {truncated && <span className="text-chatcn-fg-muted">{"\n"}…</span>}
       </pre>
     </details>
   );

@@ -72,7 +72,7 @@ export function DataTableFacetedFilter<TData extends object>({
           >
             <span className="flex-1">{o.label}</span>
             {counts && (
-              <span className="text-muted-foreground ml-auto font-mono text-xs">
+              <span className="text-chatcn-fg-muted ml-auto font-mono text-xs">
                 {counts.get(o.value) ?? 0}
               </span>
             )}

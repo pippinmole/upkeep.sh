@@ -68,7 +68,7 @@ export function FilterBar({
   return (
     <Form ref={formRef} action={action} className="flex flex-wrap items-center gap-2">
       <div className="relative w-full sm:w-64">
-        <SearchIcon className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
+        <SearchIcon className="text-chatcn-fg-muted pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
         <Input
           name="q"
           type="search"
@@ -136,7 +136,7 @@ export function FilterBar({
         </Select>
       )}
       {at && (
-        <label className="text-muted-foreground flex items-center gap-2 text-sm">
+        <label className="text-chatcn-fg-muted flex items-center gap-2 text-sm">
           As of
           <Input
             name="at"
@@ -151,7 +151,7 @@ export function FilterBar({
         Apply
       </Button>
       {filtered && (
-        <Button asChild variant="ghost" className="text-muted-foreground">
+        <Button asChild variant="ghost" className="text-chatcn-fg-muted">
           <Link href={clearFiltersHref(action, hidden)}>
             <XIcon aria-hidden />
             Clear

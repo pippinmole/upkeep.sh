@@ -10,12 +10,12 @@ import { API_TOKENS_URL, CONNECTED_APPS_URL } from "./links";
 
 export const metadata: Metadata = { title: "Integrations" };
 
-const linkClass = "text-foreground font-medium underline underline-offset-4";
+const linkClass = "text-chatcn-fg font-medium underline underline-offset-4";
 
 function Command({ command }: { command: string }) {
   return (
     <div className="relative mt-2">
-      <pre className="bg-muted text-foreground overflow-x-auto rounded-md border p-3 pr-12 text-xs">
+      <pre className="bg-chatcn-fill text-chatcn-fg overflow-x-auto rounded-md border p-3 pr-12 text-xs">
         {command}
       </pre>
       <CopyButton className="absolute top-2 right-2 h-7 w-7" text={command} />
@@ -37,25 +37,25 @@ export default async function ConnectPage() {
     <div className="flex max-w-3xl flex-col gap-6">
       <section className="flex flex-col gap-3">
         <h3 className="text-sm font-semibold">Connect Claude Code</h3>
-        <ol className="text-muted-foreground flex list-decimal flex-col gap-3 pl-5 text-sm">
+        <ol className="text-chatcn-fg-muted flex list-decimal flex-col gap-3 pl-5 text-sm">
           <li className="pl-1">
             <span>Add this install as an MCP server:</span>
             <Command command={command} />
           </li>
           <li className="pl-1">
-            In Claude Code, run <code className="text-foreground">/mcp</code>, pick{" "}
-            <code className="text-foreground">upkeep</code> and choose{" "}
-            <span className="text-foreground font-medium">Authenticate</span>.
+            In Claude Code, run <code className="text-chatcn-fg">/mcp</code>, pick{" "}
+            <code className="text-chatcn-fg">upkeep</code> and choose{" "}
+            <span className="text-chatcn-fg font-medium">Authenticate</span>.
           </li>
           <li className="pl-1">
             Your browser opens on upkeep.sh. Sign in if asked, check what Claude Code will be able
-            to do, and choose <span className="text-foreground font-medium">Allow</span>.
+            to do, and choose <span className="text-chatcn-fg font-medium">Allow</span>.
           </li>
           <li className="pl-1">
             Back in Claude Code, ask something like &ldquo;summarize my upkeep.sh workspace&rdquo;.
           </li>
         </ol>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-chatcn-fg-muted text-sm">
           Claude Code reads the workspace with your permissions and can&apos;t change anything. It
           then appears under{" "}
           <Link href={CONNECTED_APPS_URL} className={linkClass}>
@@ -67,8 +67,8 @@ export default async function ConnectPage() {
 
       <section className="flex flex-col gap-3">
         <h3 className="text-sm font-semibold">Without a browser</h3>
-        <p className="text-muted-foreground text-sm">
-          For <code className="text-foreground">claude -p</code> in cron or CI, the Agent SDK, or a
+        <p className="text-chatcn-fg-muted text-sm">
+          For <code className="text-chatcn-fg">claude -p</code> in cron or CI, the Agent SDK, or a
           machine without a browser: create a token under{" "}
           <Link href={API_TOKENS_URL} className={linkClass}>
             API tokens
@@ -76,8 +76,8 @@ export default async function ConnectPage() {
           and pass it as a header instead of signing in:
         </p>
         <Command command={headless} />
-        <p className="text-muted-foreground text-sm">
-          Replace <code className="text-foreground">{API_TOKEN_PREFIX}…</code> with the token. It
+        <p className="text-chatcn-fg-muted text-sm">
+          Replace <code className="text-chatcn-fg">{API_TOKEN_PREFIX}…</code> with the token. It
           reads the workspace with your permissions until it expires or you revoke it.
         </p>
       </section>

@@ -46,7 +46,7 @@ function hostName(r: { hostname: string; label: string | null }) {
 function Release({ distro, release }: { distro: string; release: string }) {
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-      <OsLogo osId={distro} size={14} className="text-muted-foreground" />
+      <OsLogo osId={distro} size={14} className="text-chatcn-fg-muted" />
       {osName(distro)} {release}
     </span>
   );
@@ -54,7 +54,7 @@ function Release({ distro, release }: { distro: string; release: string }) {
 
 function HostsTable({ rows, resolved }: { rows: VulnHostRow[]; resolved: boolean }) {
   return (
-    <div className="bg-card rounded-lg border">
+    <div className="bg-chatcn-card rounded-lg border">
       <Table>
         <TableHeader>
           <TableRow>
@@ -71,7 +71,7 @@ function HostsTable({ rows, resolved }: { rows: VulnHostRow[]; resolved: boolean
             <TableRow key={`${r.hostId}:${r.sourcePackage}`}>
               <TableCell className="align-top">
                 <span className="inline-flex items-center gap-2">
-                  <OsLogo osId={r.osId} className="text-muted-foreground" />
+                  <OsLogo osId={r.osId} className="text-chatcn-fg-muted" />
                   <Link
                     href={`/dashboard/hosts/${r.hostId}/vulnerabilities?v=${encodeURIComponent(r.vulnKey)}${resolved ? "&status=resolved" : ""}`}
                     className="font-medium hover:underline"
@@ -84,13 +84,13 @@ function HostsTable({ rows, resolved }: { rows: VulnHostRow[]; resolved: boolean
                 <div className="flex flex-col">
                   <span className="font-medium">{r.sourcePackage ?? "—"}</span>
                   <span
-                    className="text-muted-foreground line-clamp-2 max-w-56 text-xs whitespace-normal"
+                    className="text-chatcn-fg-muted line-clamp-2 max-w-56 text-xs whitespace-normal"
                     title={r.packages.join(", ")}
                   >
                     {r.packages.join(", ")}
                   </span>
                   {r.runningKernelUnknown && (
-                    <span className="text-muted-foreground text-xs">running kernel unknown</span>
+                    <span className="text-chatcn-fg-muted text-xs">running kernel unknown</span>
                   )}
                 </div>
               </TableCell>
@@ -106,7 +106,7 @@ function HostsTable({ rows, resolved }: { rows: VulnHostRow[]; resolved: boolean
                   {r.isKev && <KevBadge />}
                 </div>
               </TableCell>
-              <TableCell className="text-muted-foreground align-top whitespace-nowrap">
+              <TableCell className="text-chatcn-fg-muted align-top whitespace-nowrap">
                 {resolved && r.resolvedAt ? (
                   <span title={formatDateTime(r.resolvedAt)}>{formatDate(r.resolvedAt)}</span>
                 ) : (
@@ -177,7 +177,7 @@ export default async function FleetVulnerabilityPage({ params }: { params: Param
         }
       />
 
-      <section className="bg-card flex flex-col gap-3 rounded-lg border p-4">
+      <section className="bg-chatcn-card flex flex-col gap-3 rounded-lg border p-4">
         <SectionHeading>Details</SectionHeading>
         <CveFacts cve={d.cve} />
       </section>
@@ -187,7 +187,7 @@ export default async function FleetVulnerabilityPage({ params }: { params: Param
           Host packages on hosts
         </SectionHeading>
         {d.affected.length === 0 ? (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-chatcn-fg-muted text-sm">
             None of your hosts has an open host package finding for {vulnKey}.
           </p>
         ) : (
@@ -200,7 +200,7 @@ export default async function FleetVulnerabilityPage({ params }: { params: Param
           Container images
         </SectionHeading>
         {d.images.length === 0 ? (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-chatcn-fg-muted text-sm">
             No image a container on your hosts runs has a finding for {vulnKey}.
           </p>
         ) : (
@@ -213,9 +213,9 @@ export default async function FleetVulnerabilityPage({ params }: { params: Param
           Affected versions installed on your hosts
         </SectionHeading>
         {d.versions.length === 0 ? (
-          <p className="text-muted-foreground text-sm">None.</p>
+          <p className="text-chatcn-fg-muted text-sm">None.</p>
         ) : (
-          <div className="bg-card rounded-lg border">
+          <div className="bg-chatcn-card rounded-lg border">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -236,7 +236,7 @@ export default async function FleetVulnerabilityPage({ params }: { params: Param
                       >
                         {v.name}
                       </Link>
-                      {v.arch && <span className="text-muted-foreground text-xs"> {v.arch}</span>}
+                      {v.arch && <span className="text-chatcn-fg-muted text-xs"> {v.arch}</span>}
                       {v.isKernel && (
                         <Badge variant="neutral" className="ml-2 font-normal">
                           kernel
@@ -244,7 +244,7 @@ export default async function FleetVulnerabilityPage({ params }: { params: Param
                       )}
                     </TableCell>
                     <TableCell className="font-mono text-xs">{v.version}</TableCell>
-                    <TableCell className="text-muted-foreground">
+                    <TableCell className="text-chatcn-fg-muted">
                       <Release distro={v.distro} release={v.release} />
                     </TableCell>
                     <TableCell>
@@ -271,11 +271,11 @@ export default async function FleetVulnerabilityPage({ params }: { params: Param
       <section className="flex flex-col gap-2">
         <SectionHeading>Fixed versions by release</SectionHeading>
         {d.releaseFixes.length === 0 ? (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-chatcn-fg-muted text-sm">
             No per-release data for the supported releases.
           </p>
         ) : (
-          <div className="bg-card rounded-lg border">
+          <div className="bg-chatcn-card rounded-lg border">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -301,7 +301,7 @@ export default async function FleetVulnerabilityPage({ params }: { params: Param
                         fixChannel={f.fixedVersion ? f.channel : null}
                       />
                     </TableCell>
-                    <TableCell className="text-muted-foreground">
+                    <TableCell className="text-chatcn-fg-muted">
                       {f.distroSeverity ?? "—"}
                     </TableCell>
                     <TableCell>
@@ -314,7 +314,7 @@ export default async function FleetVulnerabilityPage({ params }: { params: Param
           </div>
         )}
         {d.releaseFixesTruncated && (
-          <p className="text-muted-foreground text-xs">Showing the first 200 rows.</p>
+          <p className="text-chatcn-fg-muted text-xs">Showing the first 200 rows.</p>
         )}
       </section>
 

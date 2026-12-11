@@ -28,7 +28,7 @@ export function ShowAllGroup({
           value={`all:${list}`}
           onSelect={() => onSelect(listHref(list, query))}
         >
-          <SearchIcon className="text-muted-foreground" />
+          <SearchIcon className="text-chatcn-fg-muted" />
           <span>
             All {label} matching <span className="font-medium">“{query}”</span>
           </span>

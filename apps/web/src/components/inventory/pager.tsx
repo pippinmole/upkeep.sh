@@ -35,7 +35,7 @@ export function Pager({ basePath, searchParams, page, pageSize, total }: Props) 
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-      <p className="text-muted-foreground text-sm tabular-nums">
+      <p className="text-chatcn-fg-muted text-sm tabular-nums">
         {first > total
           ? `${n(total)} ${total === 1 ? "row" : "rows"}`
           : `Showing ${n(first)}–${n(last)} of ${n(total)}`}

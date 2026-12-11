@@ -16,7 +16,7 @@ export function ConsentForm({ oauthQuery }: { oauthQuery: string }) {
     <form action={action} className="flex flex-col gap-3">
       <input type="hidden" name="oauth_query" value={oauthQuery} />
       {state.error && (
-        <p role="alert" className="text-destructive text-sm">
+        <p role="alert" className="text-chatcn-red text-sm">
           {state.error}
         </p>
       )}

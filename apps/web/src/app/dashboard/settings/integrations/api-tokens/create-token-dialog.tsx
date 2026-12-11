@@ -182,7 +182,7 @@ export function CreateTokenButton({ mcpUrl }: { mcpUrl: string }) {
                   </SelectContent>
                 </Select>
                 {expiry === "never" && (
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-chatcn-fg-muted text-xs">
                     It works until it&rsquo;s revoked. Check its last use now and then.
                   </p>
                 )}

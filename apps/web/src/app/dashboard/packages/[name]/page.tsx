@@ -97,7 +97,7 @@ export default async function FleetPackagePage({ params }: { params: Params }) {
       {versions.length > 0 && (
         <section className="flex flex-col gap-2">
           <SectionHeading>Versions</SectionHeading>
-          <div className="bg-card rounded-lg border">
+          <div className="bg-chatcn-card rounded-lg border">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -114,11 +114,11 @@ export default async function FleetPackagePage({ params }: { params: Params }) {
                 {versions.map((v) => (
                   <TableRow key={`${v.ecosystem}:${v.distro}:${v.release}:${v.version}:${v.arch}`}>
                     <TableCell className="font-mono text-xs">{v.version}</TableCell>
-                    <TableCell className="text-muted-foreground">
+                    <TableCell className="text-chatcn-fg-muted">
                       <Release distro={v.distro} release={v.release} />
                     </TableCell>
-                    <TableCell className="text-muted-foreground">{v.arch || "—"}</TableCell>
-                    <TableCell className="text-muted-foreground text-xs">
+                    <TableCell className="text-chatcn-fg-muted">{v.arch || "—"}</TableCell>
+                    <TableCell className="text-chatcn-fg-muted text-xs">
                       {v.sourceName ? (
                         <>
                           {v.sourceName}{" "}
@@ -150,7 +150,7 @@ export default async function FleetPackagePage({ params }: { params: Params }) {
           <SectionHeading>
             Hosts with <span className="font-mono">{name}</span> installed
           </SectionHeading>
-          <div className="bg-card rounded-lg border">
+          <div className="bg-chatcn-card rounded-lg border">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -168,12 +168,12 @@ export default async function FleetPackagePage({ params }: { params: Params }) {
                     <TableCell>
                       <HostLink id={h.hostId} hostname={h.hostname} label={h.label} name={name} />
                     </TableCell>
-                    <TableCell className="text-muted-foreground">
+                    <TableCell className="text-chatcn-fg-muted">
                       <Release distro={h.distro} release={h.release} />
                     </TableCell>
                     <TableCell className="font-mono text-xs">{h.version}</TableCell>
-                    <TableCell className="text-muted-foreground">{h.arch || "—"}</TableCell>
-                    <TableCell className="text-muted-foreground whitespace-nowrap">
+                    <TableCell className="text-chatcn-fg-muted">{h.arch || "—"}</TableCell>
+                    <TableCell className="text-chatcn-fg-muted whitespace-nowrap">
                       <span title={formatDateTime(h.since)}>{formatDate(h.since)}</span>
                     </TableCell>
                   </TableRow>
@@ -189,7 +189,7 @@ export default async function FleetPackagePage({ params }: { params: Params }) {
           <SectionHeading description={`Hosts that had ${name} at some point but no longer do.`}>
             Previously installed
           </SectionHeading>
-          <div className="bg-card rounded-lg border">
+          <div className="bg-chatcn-card rounded-lg border">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -211,8 +211,8 @@ export default async function FleetPackagePage({ params }: { params: Params }) {
                       </Link>
                     </TableCell>
                     <TableCell className="font-mono text-xs">{h.lastVersion}</TableCell>
-                    <TableCell className="text-muted-foreground">{h.arch || "—"}</TableCell>
-                    <TableCell className="text-muted-foreground whitespace-nowrap">
+                    <TableCell className="text-chatcn-fg-muted">{h.arch || "—"}</TableCell>
+                    <TableCell className="text-chatcn-fg-muted whitespace-nowrap">
                       <span title={formatDateTime(h.removedAt)}>{formatDate(h.removedAt)}</span>
                     </TableCell>
                   </TableRow>

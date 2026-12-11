@@ -37,7 +37,7 @@ function imageLink(r: UrgentVulnRow): string {
 
 function Where({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <span className="text-muted-foreground inline-flex items-center gap-1.5 text-sm">
+    <span className="text-chatcn-fg-muted inline-flex items-center gap-1.5 text-sm">
       <Badge variant="outline" className="font-normal whitespace-nowrap">
         {label}
       </Badge>
@@ -55,7 +55,7 @@ export function UrgentVulns({ rows, className }: { rows: UrgentVulnRow[]; classN
         <CardAction>
           <Link
             href="/dashboard/vulnerabilities"
-            className="text-muted-foreground hover:text-foreground text-sm hover:underline"
+            className="text-chatcn-fg-muted hover:text-chatcn-fg text-sm hover:underline"
           >
             View all
           </Link>
@@ -63,7 +63,7 @@ export function UrgentVulns({ rows, className }: { rows: UrgentVulnRow[]; classN
       </CardHeader>
       <CardContent className="px-0">
         {rows.length === 0 ? (
-          <p className="text-muted-foreground px-6 text-sm">Nothing open.</p>
+          <p className="text-chatcn-fg-muted px-6 text-sm">Nothing open.</p>
         ) : (
           <ul className="divide-y border-t">
             {rows.map((r) => {
@@ -91,7 +91,7 @@ export function UrgentVulns({ rows, className }: { rows: UrgentVulnRow[]; classN
                   )}
                   {r.images > 0 && (
                     <Where label="Image">
-                      <Link href={imageLink(r)} className="hover:text-foreground hover:underline">
+                      <Link href={imageLink(r)} className="hover:text-chatcn-fg hover:underline">
                         {r.images === 1 && imgName ? imgName : plural(r.images, "image", "images")}
                       </Link>
                       {r.imagePackages.length > 0 && ` · ${r.imagePackages.join(", ")}`}

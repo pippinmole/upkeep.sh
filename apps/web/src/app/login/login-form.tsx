@@ -45,7 +45,7 @@ export function LoginForm({ oauthQuery }: { oauthQuery?: string | null }) {
         />
       </div>
       {state.error && (
-        <p id="login-error" role="alert" className="text-destructive text-sm">
+        <p id="login-error" role="alert" className="text-chatcn-red text-sm">
           {state.error}
         </p>
       )}

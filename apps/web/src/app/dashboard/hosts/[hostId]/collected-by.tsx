@@ -26,8 +26,8 @@ export function CollectedBy({ agents }: { agents: HostCollector[] }) {
               <Link
                 href="/dashboard/agents"
                 className={cn(
-                  "text-foreground hover:underline",
-                  a.status === "revoked" && "text-muted-foreground line-through",
+                  "text-chatcn-fg hover:underline",
+                  a.status === "revoked" && "text-chatcn-fg-muted line-through",
                 )}
               >
                 {a.name}
@@ -35,7 +35,7 @@ export function CollectedBy({ agents }: { agents: HostCollector[] }) {
               {remote && (
                 <Badge
                   variant="outline"
-                  className="text-muted-foreground font-normal"
+                  className="text-chatcn-fg-muted font-normal"
                   title={`${a.name} reads this host over ${a.mode.toUpperCase()} and can only read files: Docker containers and images, listening ports, port exposure, processes needing a restart and service running state aren't collected. Install the agent on this host for those.`}
                 >
                   <NetworkIcon aria-hidden />

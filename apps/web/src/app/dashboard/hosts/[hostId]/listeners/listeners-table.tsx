@@ -67,7 +67,7 @@ const columns = col.columns([
           All interfaces
         </Badge>
       ) : (
-        <span className="text-muted-foreground whitespace-nowrap">
+        <span className="text-chatcn-fg-muted whitespace-nowrap">
           {BINDINGS.find((x) => x.value === b)?.label}
         </span>
       );
@@ -81,7 +81,7 @@ const columns = col.columns([
         <span className="font-mono text-xs">{row.original.processName}</span>
       ) : (
         <span
-          className="text-muted-foreground"
+          className="text-chatcn-fg-muted"
           title="The owning process couldn't be read (kernel socket, or another user's process)"
         >
           —
@@ -91,7 +91,7 @@ const columns = col.columns([
   col.accessor("since", {
     header: ({ column }) => <DataTableColumnHeader column={column} title="Listening since" />,
     sortFn: (a, b) => Date.parse(a.original.since) - Date.parse(b.original.since),
-    cell: ({ row }) => <TimeAgo iso={row.original.since} className="text-muted-foreground" />,
+    cell: ({ row }) => <TimeAgo iso={row.original.since} className="text-chatcn-fg-muted" />,
   }),
 ]);
 

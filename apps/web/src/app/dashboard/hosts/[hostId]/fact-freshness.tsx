@@ -27,7 +27,7 @@ export function FactFreshnessNote({
     );
   }
   return (
-    <p className="text-muted-foreground text-sm">
+    <p className="text-chatcn-fg-muted text-sm">
       {label[0].toUpperCase() + label.slice(1)} confirmed{" "}
       <span title={formatDateTime(freshness.confirmedAt)}>
         {relativeTime(freshness.confirmedAt)}

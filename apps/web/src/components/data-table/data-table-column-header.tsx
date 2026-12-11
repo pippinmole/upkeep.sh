@@ -34,7 +34,7 @@ export function DataTableColumnHeader<TData extends object, TValue>({
       onClick={column.getToggleSortingHandler()}
     >
       {title}
-      <Icon className={cn("size-3.5", !sorted && "text-muted-foreground/60")} aria-hidden />
+      <Icon className={cn("size-3.5", !sorted && "text-chatcn-fg-muted/60")} aria-hidden />
     </Button>
   );
 }

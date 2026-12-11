@@ -22,25 +22,25 @@ export async function SystemOverview({
     <>
       <OverviewCard title="System">
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-          <dt className="text-muted-foreground">Uptime</dt>
+          <dt className="text-chatcn-fg-muted">Uptime</dt>
           <dd>
             {sys.uptimeSeconds !== null ? (
               <span title={sys.bootedAt ? `Booted ${formatDateTime(sys.bootedAt)}` : undefined}>
                 {formatUptime(sys.uptimeSeconds)}
-                <span className="text-muted-foreground"> at last snapshot</span>
+                <span className="text-chatcn-fg-muted"> at last snapshot</span>
               </span>
             ) : (
-              <span className="text-muted-foreground">Unknown</span>
+              <span className="text-chatcn-fg-muted">Unknown</span>
             )}
           </dd>
-          <dt className="text-muted-foreground">Architecture</dt>
+          <dt className="text-chatcn-fg-muted">Architecture</dt>
           <dd className="font-mono">
-            {sys.arch ?? <span className="text-muted-foreground font-sans">Unknown</span>}
+            {sys.arch ?? <span className="text-chatcn-fg-muted font-sans">Unknown</span>}
           </dd>
-          <dt className="text-muted-foreground">Automatic updates</dt>
+          <dt className="text-chatcn-fg-muted">Automatic updates</dt>
           <dd>
             {!uu ? (
-              <span className="text-muted-foreground">Not reported</span>
+              <span className="text-chatcn-fg-muted">Not reported</span>
             ) : uu.enabled ? (
               <span className="text-success-fg">unattended-upgrades enabled</span>
             ) : (
@@ -53,7 +53,7 @@ export async function SystemOverview({
           </dd>
           {uu && (
             <>
-              <dt className="text-muted-foreground">Last apt update</dt>
+              <dt className="text-chatcn-fg-muted">Last apt update</dt>
               <dd>
                 {uu.last_apt_update ? (
                   <span
@@ -66,11 +66,11 @@ export async function SystemOverview({
                     {relativeTime(uu.last_apt_update)}
                   </span>
                 ) : (
-                  <span className="text-muted-foreground">Unknown</span>
+                  <span className="text-chatcn-fg-muted">Unknown</span>
                 )}
                 {uu.last_unattended_run && (
                   <span
-                    className="text-muted-foreground"
+                    className="text-chatcn-fg-muted"
                     title={formatDateTime(uu.last_unattended_run)}
                   >
                     {" "}
@@ -102,10 +102,10 @@ export async function SystemOverview({
               {nr.processes.map((p) => (
                 <li key={p.pid}>
                   <span className="font-medium">{p.unit ?? p.name}</span>{" "}
-                  <span className="text-muted-foreground font-mono text-xs">
+                  <span className="text-chatcn-fg-muted font-mono text-xs">
                     {p.unit ? `${p.name} ` : ""}pid {p.pid}
                   </span>
-                  <div className="text-muted-foreground font-mono text-xs break-all">
+                  <div className="text-chatcn-fg-muted font-mono text-xs break-all">
                     {p.libraries.join(", ")}
                   </div>
                 </li>
@@ -114,7 +114,7 @@ export async function SystemOverview({
           </>
         )}
         {nr && nr.unreadable_processes > 0 && (
-          <p className="text-muted-foreground mt-3 text-xs">
+          <p className="text-chatcn-fg-muted mt-3 text-xs">
             {nr.unreadable_processes} processes owned by other users couldn&apos;t be checked (the
             agent runs without ptrace access).
           </p>

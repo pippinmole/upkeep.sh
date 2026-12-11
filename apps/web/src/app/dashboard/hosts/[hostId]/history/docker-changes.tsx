@@ -159,19 +159,19 @@ export function DockerChangesTable({ changes }: { changes: DockerChange[] }) {
                   <span
                     className={
                       c.kind === "removed"
-                        ? "text-muted-foreground font-mono text-sm line-through"
+                        ? "text-chatcn-fg-muted font-mono text-sm line-through"
                         : "font-mono text-sm"
                     }
                     title={e.key}
                   >
                     {e.factKind === "images:docker" && e.name === e.key ? shortId(e.key) : e.name}
                   </span>
-                  <span className="text-muted-foreground text-xs">
+                  <span className="text-chatcn-fg-muted text-xs">
                     {e.factKind === "containers:docker" ? "Container" : "Image"}
                   </span>
                 </div>
               </TableCell>
-              <TableCell className="text-muted-foreground max-w-md font-mono text-xs">
+              <TableCell className="text-chatcn-fg-muted max-w-md font-mono text-xs">
                 <span className="line-clamp-2 whitespace-normal" title={describe(c)}>
                   {describe(c)}
                 </span>

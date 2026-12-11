@@ -32,7 +32,7 @@ export function ScopeFields({
             <input
               type="radio"
               name="host-scope"
-              className="accent-primary size-4"
+              className="accent-chatcn-primary size-4"
               checked={scope === s}
               onChange={() => onScope(s)}
             />
@@ -42,11 +42,11 @@ export function ScopeFields({
       </div>
       {scope === "selected" &&
         (hosts.length === 0 ? (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-chatcn-fg-muted text-sm">
             Hosts appear here once an agent reports. See{" "}
             <Link
               href="/dashboard/hosts"
-              className="text-foreground font-medium underline underline-offset-4"
+              className="text-chatcn-fg font-medium underline underline-offset-4"
             >
               Hosts
             </Link>
@@ -61,8 +61,8 @@ export function ScopeFields({
             label={(h) => (
               <span>
                 {h.label || h.hostname}
-                {h.label && <span className="text-muted-foreground"> {h.hostname}</span>}
-                {h.archived && <span className="text-muted-foreground"> (archived)</span>}
+                {h.label && <span className="text-chatcn-fg-muted"> {h.hostname}</span>}
+                {h.archived && <span className="text-chatcn-fg-muted"> (archived)</span>}
               </span>
             )}
           />

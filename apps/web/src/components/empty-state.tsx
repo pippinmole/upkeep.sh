@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export type EmptyStateStep = { label: ReactNode; done: boolean };
 
 const ICON_TONE = {
-  default: "bg-muted text-muted-foreground",
+  default: "bg-chatcn-fill text-chatcn-fg-muted",
   warning: "bg-warning/10 text-warning-fg",
   info: "bg-info/10 text-info-fg",
 };
@@ -72,7 +72,7 @@ export function EmptyState({
       )}
       <div className="flex max-w-md flex-col gap-1">
         <p className={cn("font-semibold", s.title)}>{title}</p>
-        {description && <div className="text-muted-foreground text-sm">{description}</div>}
+        {description && <div className="text-chatcn-fg-muted text-sm">{description}</div>}
       </div>
       {steps && steps.length > 0 && (
         <ol className="flex flex-col gap-1.5 text-left text-sm">
@@ -83,12 +83,12 @@ export function EmptyState({
               ) : (
                 <span
                   aria-hidden
-                  className="text-muted-foreground flex size-4 shrink-0 items-center justify-center rounded-full border text-[10px] tabular-nums"
+                  className="text-chatcn-fg-muted flex size-4 shrink-0 items-center justify-center rounded-full border text-[10px] tabular-nums"
                 >
                   {i + 1}
                 </span>
               )}
-              <span className={cn(step.done && "text-muted-foreground line-through")}>
+              <span className={cn(step.done && "text-chatcn-fg-muted line-through")}>
                 {step.label}
               </span>
               {step.done && <span className="sr-only">(done)</span>}

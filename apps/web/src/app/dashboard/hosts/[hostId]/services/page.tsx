@@ -28,7 +28,7 @@ export default async function HostServicesPage({ params }: { params: Params }) {
         <h2 className="font-semibold">
           Services{" "}
           {rows.length > 0 && (
-            <span className="text-muted-foreground text-sm font-normal">
+            <span className="text-chatcn-fg-muted text-sm font-normal">
               {running} running of {rows.length}
             </span>
           )}

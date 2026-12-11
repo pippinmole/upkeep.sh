@@ -30,17 +30,17 @@ export default async function DeliveryLogPage({
   return (
     <div className="flex flex-col gap-4">
       {notificationId ? (
-        <p className="text-muted-foreground text-sm">
+        <p className="text-chatcn-fg-muted text-sm">
           Showing the deliveries of one notification.{" "}
           <Link
             href="/dashboard/alerts/log"
-            className="text-foreground font-medium underline underline-offset-4"
+            className="text-chatcn-fg font-medium underline underline-offset-4"
           >
             Show all
           </Link>
         </p>
       ) : (
-        <p className="text-muted-foreground text-sm">
+        <p className="text-chatcn-fg-muted text-sm">
           Every notification sent to each channel, with each attempt&apos;s response. Failed
           attempts are retried with backoff for about 11 hours. The newest {LIMIT} are shown; the
           log keeps 90 days.

@@ -30,7 +30,7 @@ export default async function AlertRulesPage() {
             when it stops. See what is firing under{" "}
             <Link
               href={ALERTS_URL}
-              className="text-foreground font-medium underline underline-offset-4"
+              className="text-chatcn-fg font-medium underline underline-offset-4"
             >
               Alerts
             </Link>

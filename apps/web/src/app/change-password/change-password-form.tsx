@@ -47,7 +47,7 @@ export function ChangePasswordForm({
         </div>
       ))}
       {state.error && (
-        <p id="change-password-error" role="alert" className="text-destructive text-sm">
+        <p id="change-password-error" role="alert" className="text-chatcn-red text-sm">
           {state.error}
         </p>
       )}

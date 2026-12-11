@@ -39,7 +39,7 @@ export function NavUser({ user }: { user: User }) {
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size="lg"
-              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+              className="data-[state=open]:bg-chatcn-fill-hover data-[state=open]:text-chatcn-fg"
             >
               <Avatar className="h-8 w-8 rounded-lg">
                 <AvatarFallback className="rounded-lg">{initialsFor(user)}</AvatarFallback>
@@ -65,7 +65,7 @@ export function NavUser({ user }: { user: User }) {
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-semibold">{user.name}</span>
                   <span className="truncate text-xs">{user.email}</span>
-                  <span className="text-muted-foreground truncate text-xs">
+                  <span className="text-chatcn-fg-muted truncate text-xs">
                     {ROLE_LABELS[user.role]}
                   </span>
                 </div>

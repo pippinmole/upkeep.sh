@@ -115,7 +115,7 @@ export default async function FleetVulnerabilitiesPage({
       {status === "open" ? (
         <KindSummary counts={counts} basePath={basePath} />
       ) : (
-        <p className="text-muted-foreground text-sm">
+        <p className="text-chatcn-fg-muted text-sm">
           No longer found on any host or in any image. A vulnerability moves back to Open if it
           reappears.
         </p>

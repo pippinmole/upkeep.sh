@@ -32,7 +32,7 @@ export function AppSidebar({ user, counts, ...props }: Props) {
           <UpkeepMark className="size-8 shrink-0" />
           <div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
             <span className="truncate font-semibold">upkeep.sh</span>
-            <span className="text-muted-foreground truncate text-xs">Estate security</span>
+            <span className="text-chatcn-fg-muted truncate text-xs">Estate security</span>
           </div>
         </div>
       </SidebarHeader>

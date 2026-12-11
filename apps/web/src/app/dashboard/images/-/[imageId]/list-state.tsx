@@ -62,7 +62,7 @@ export function ImageListStateNote({ overview }: { overview: ImageOverview }) {
         </AlertTitle>
         <AlertDescription className="flex flex-col gap-1">
           <p>
-            Reason: <span className="text-foreground font-medium">{list.reason}</span>
+            Reason: <span className="text-chatcn-fg font-medium">{list.reason}</span>
           </p>
           {agent && (
             <p>

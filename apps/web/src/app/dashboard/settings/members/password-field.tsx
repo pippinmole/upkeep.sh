@@ -55,7 +55,7 @@ export function TemporaryPasswordField({
           <CopyButton variant="ghost" text={value} disabled={!value} />
         </div>
       </div>
-      <p id={hintId} className="text-muted-foreground text-xs">
+      <p id={hintId} className="text-chatcn-fg-muted text-xs">
         At least {MIN_PASSWORD} characters. They&rsquo;ll choose their own when they sign in.
       </p>
       <FieldError id={errorId} msg={error} />

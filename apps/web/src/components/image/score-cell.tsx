@@ -33,7 +33,7 @@ export function scoreTitle(s: ImageScore): string {
 
 function Muted({ children, title }: { children: React.ReactNode; title?: string }) {
   return (
-    <span className={cn("text-muted-foreground text-xs", title && "cursor-help")} title={title}>
+    <span className={cn("text-chatcn-fg-muted text-xs", title && "cursor-help")} title={title}>
       {children}
     </span>
   );
@@ -106,7 +106,7 @@ export function ImageScoreCell({
             <SeverityBadge severity={worst} count={s.counts[worst]} />
             {s.kev > 0 && <KevBadge count={s.kev > 1 ? s.kev : undefined} />}
           </div>
-          <span className="text-muted-foreground text-xs whitespace-nowrap">
+          <span className="text-chatcn-fg-muted text-xs whitespace-nowrap">
             {s.vulns} {s.vulns === 1 ? "vulnerability" : "vulnerabilities"}
             {s.maxCvss !== null && ` · CVSS ${s.maxCvss.toFixed(1)}`}
           </span>

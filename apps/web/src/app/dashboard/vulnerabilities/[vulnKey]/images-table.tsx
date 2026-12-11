@@ -37,7 +37,7 @@ const columns = col.columns([
             {imageName(r.image)}
           </Link>
           {more > 0 && (
-            <span className="text-muted-foreground text-xs" title={r.image.refs.join(", ")}>
+            <span className="text-chatcn-fg-muted text-xs" title={r.image.refs.join(", ")}>
               +{more} more {more === 1 ? "tag" : "tags"}
             </span>
           )}
@@ -53,7 +53,7 @@ const columns = col.columns([
   col.accessor((r) => platformLabel(r.image), {
     id: "platform",
     header: ({ column }) => <DataTableColumnHeader column={column} title="Platform" />,
-    meta: { className: "text-muted-foreground whitespace-nowrap" },
+    meta: { className: "text-chatcn-fg-muted whitespace-nowrap" },
   }),
   col.accessor((r) => r.packages.map((p) => p.sourcePackage).join(", "), {
     id: "package",
@@ -63,7 +63,7 @@ const columns = col.columns([
         {row.original.packages.map((p) => (
           <li key={p.sourcePackage}>
             <span className="font-medium">{p.sourcePackage ?? "—"}</span>{" "}
-            <span className="text-muted-foreground font-mono text-xs">{p.installedVersion}</span>
+            <span className="text-chatcn-fg-muted font-mono text-xs">{p.installedVersion}</span>
           </li>
         ))}
       </ul>
@@ -92,7 +92,7 @@ const columns = col.columns([
               {hostName(h)}
             </Link>
             {h.containers.length > 0 && (
-              <span className="text-muted-foreground"> · {h.containers.join(", ")}</span>
+              <span className="text-chatcn-fg-muted"> · {h.containers.join(", ")}</span>
             )}
           </li>
         ))}
@@ -107,7 +107,7 @@ const columns = col.columns([
   col.accessor("firstSeenAt", {
     id: "since",
     header: ({ column }) => <DataTableColumnHeader column={column} title="Since" />,
-    meta: { className: "text-muted-foreground whitespace-nowrap" },
+    meta: { className: "text-chatcn-fg-muted whitespace-nowrap" },
     cell: ({ getValue }) => (
       <span title={formatDateTime(getValue())}>{formatDate(getValue())}</span>
     ),

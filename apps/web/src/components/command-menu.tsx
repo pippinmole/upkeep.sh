@@ -180,7 +180,7 @@ export function CommandMenu({ hasSwarm }: { hasSwarm: boolean }) {
                   onSelect={() => go(item.url)}
                 >
                   <div className="mr-2 flex h-4 w-4 items-center justify-center">
-                    <ArrowRightIcon className="text-muted-foreground/80 size-2" />
+                    <ArrowRightIcon className="text-chatcn-fg-muted/80 size-2" />
                   </div>
                   {item.title}
                 </CommandItem>

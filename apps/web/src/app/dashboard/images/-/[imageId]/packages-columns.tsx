@@ -42,7 +42,7 @@ function StatusCell({ r }: { r: ImagePackageRow }) {
             </span>
           </div>
           {details.length > 0 && (
-            <span className="text-muted-foreground text-xs whitespace-nowrap">
+            <span className="text-chatcn-fg-muted text-xs whitespace-nowrap">
               {details.join(" · ")}
             </span>
           )}
@@ -61,12 +61,12 @@ function StatusCell({ r }: { r: ImagePackageRow }) {
       );
     case "pending":
       return (
-        <span className="text-muted-foreground text-xs" title="Queued for the matcher">
+        <span className="text-chatcn-fg-muted text-xs" title="Queued for the matcher">
           {IMAGE_PACKAGE_STATUS_LABEL.pending}
         </span>
       );
     default:
-      return <span className="text-muted-foreground text-xs">None known</span>;
+      return <span className="text-chatcn-fg-muted text-xs">None known</span>;
   }
 }
 
@@ -81,7 +81,7 @@ export const packageColumns = col.columns([
           <span className="truncate font-medium" title={r.name}>
             {r.name}
           </span>
-          {r.arch && <span className="text-muted-foreground text-xs">{r.arch}</span>}
+          {r.arch && <span className="text-chatcn-fg-muted text-xs">{r.arch}</span>}
         </div>
       );
     },
@@ -106,7 +106,7 @@ export const packageColumns = col.columns([
             {r.ecosystem}
           </Badge>
           {r.distro && (
-            <span className="text-muted-foreground text-xs whitespace-nowrap">
+            <span className="text-chatcn-fg-muted text-xs whitespace-nowrap">
               {r.distro}
               {r.release && ` ${r.release}`}
             </span>
@@ -122,12 +122,12 @@ export const packageColumns = col.columns([
     cell: ({ row }) => {
       const r = row.original;
       if (!r.sourceName || (r.sourceName === r.name && r.sourceVersion === r.version))
-        return <span className="text-muted-foreground">—</span>;
+        return <span className="text-chatcn-fg-muted">—</span>;
       return (
         <div className="flex flex-col">
           <span className="text-sm">{r.sourceName}</span>
           {r.sourceVersion && r.sourceVersion !== r.version && (
-            <span className="text-muted-foreground font-mono text-xs">{r.sourceVersion}</span>
+            <span className="text-chatcn-fg-muted font-mono text-xs">{r.sourceVersion}</span>
           )}
         </div>
       );
@@ -139,7 +139,7 @@ export const packageColumns = col.columns([
     enableSorting: false,
     cell: ({ row }) => {
       const paths = row.original.paths;
-      if (paths.length === 0) return <span className="text-muted-foreground">—</span>;
+      if (paths.length === 0) return <span className="text-chatcn-fg-muted">—</span>;
       return (
         <div
           className="flex max-w-72 flex-col font-mono text-xs"
@@ -151,9 +151,7 @@ export const packageColumns = col.columns([
             </span>
           ))}
           {paths.length > MAX_PATHS && (
-            <span className="text-muted-foreground font-sans">
-              +{paths.length - MAX_PATHS} more
-            </span>
+            <span className="text-chatcn-fg-muted font-sans">+{paths.length - MAX_PATHS} more</span>
           )}
         </div>
       );

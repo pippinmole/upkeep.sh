@@ -51,7 +51,7 @@ function RuleActionsControl({ rule, ctx }: { rule: AlertRuleRow; ctx: RuleCtx })
             {rule.enabled ? "Disable" : "Enable"}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem className="text-destructive" onSelect={() => setDeleting(true)}>
+          <DropdownMenuItem className="text-chatcn-red" onSelect={() => setDeleting(true)}>
             Delete
           </DropdownMenuItem>
         </DropdownMenuContent>

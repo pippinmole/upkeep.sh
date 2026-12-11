@@ -51,7 +51,7 @@ function AgentRowActionsControl({ agent }: { agent: AgentWithHosts }) {
           <DropdownMenuItem
             disabled={revoked}
             onSelect={() => setDialog("revoke")}
-            className="text-destructive focus:text-destructive"
+            className="text-chatcn-red focus:text-chatcn-red"
           >
             <BanIcon />
             Revoke agent

@@ -55,7 +55,7 @@ export function KernelPanel({
               const fixable = Math.max(...pkgs.map((p) => p.fixableCount));
               return (
                 <li key={rel} className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="text-foreground font-mono text-xs">{rel}</span>
+                  <span className="text-chatcn-fg font-mono text-xs">{rel}</span>
                   {running === true && <Badge variant="info">running</Badge>}
                   {running === false && <Badge variant="neutral">not running · info only</Badge>}
                   {running === null && <Badge variant="dashed">running state unknown</Badge>}

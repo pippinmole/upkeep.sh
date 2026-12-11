@@ -66,7 +66,7 @@ export default async function SwarmClustersPage() {
           }
         />
       ) : (
-        <div className="bg-card rounded-lg border">
+        <div className="bg-chatcn-card rounded-lg border">
           <Table>
             <TableHeader>
               <TableRow>
@@ -110,7 +110,7 @@ export default async function SwarmClustersPage() {
                     </div>
                   </TableCell>
                   <TableCell className="text-right tabular-nums">{c.nodes}</TableCell>
-                  <TableCell className="text-muted-foreground whitespace-nowrap">
+                  <TableCell className="text-chatcn-fg-muted whitespace-nowrap">
                     {c.confirmedAt ? (
                       <>
                         <span title={formatDateTime(c.confirmedAt)}>
@@ -139,7 +139,7 @@ export default async function SwarmClustersPage() {
           <SectionHeading description="Docker doesn't tell worker nodes which cluster they're in, so a worker shows up under its cluster only once it runs a task of a service a manager reported.">
             Swarm members not placed in a cluster
           </SectionHeading>
-          <div className="bg-card rounded-lg border">
+          <div className="bg-chatcn-card rounded-lg border">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -154,14 +154,14 @@ export default async function SwarmClustersPage() {
                     <TableCell>
                       <HostLink hostId={h.hostId} hostname={h.hostname} label={h.label} />
                     </TableCell>
-                    <TableCell className="text-muted-foreground">{h.role ?? "unknown"}</TableCell>
+                    <TableCell className="text-chatcn-fg-muted">{h.role ?? "unknown"}</TableCell>
                     <TableCell>
                       {h.state === "locked" ? (
                         <Badge variant="warning" className="font-normal">
                           locked
                         </Badge>
                       ) : (
-                        <span className="text-muted-foreground">{h.state}</span>
+                        <span className="text-chatcn-fg-muted">{h.state}</span>
                       )}
                     </TableCell>
                   </TableRow>

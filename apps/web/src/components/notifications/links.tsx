@@ -30,7 +30,7 @@ export function deliveryLogHref(notificationId: string): string {
 
 export function NotificationSettingsLink({ children }: { children?: ReactNode }) {
   return (
-    <Link href={CHANNELS_URL} className="text-foreground font-medium underline underline-offset-4">
+    <Link href={CHANNELS_URL} className="text-chatcn-fg font-medium underline underline-offset-4">
       {children ?? "Settings → Channels"}
     </Link>
   );
@@ -40,7 +40,7 @@ export function AlertRulesLink() {
   return (
     <Link
       href={ALERT_RULES_URL}
-      className="text-foreground font-medium underline underline-offset-4"
+      className="text-chatcn-fg font-medium underline underline-offset-4"
     >
       alert rules
     </Link>

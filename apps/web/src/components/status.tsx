@@ -16,8 +16,8 @@ const DOT_CLASS: Record<Tone, string> = {
   warning: "bg-warning",
   danger: "bg-danger",
   info: "bg-info",
-  neutral: "bg-muted-foreground/60",
-  pending: "border border-dashed border-muted-foreground bg-transparent",
+  neutral: "bg-chatcn-fg-muted/60",
+  pending: "border border-dashed border-chatcn-fg-muted bg-transparent",
 };
 
 const BADGE_VARIANT = {

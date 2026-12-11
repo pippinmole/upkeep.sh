@@ -32,9 +32,12 @@ export function KindSummary({ counts, basePath }: { counts: FleetVulnCounts; bas
         const c = counts[it.kind];
         const Icon = it.kind === "image" ? Container : PackageIcon;
         return (
-          <div key={it.kind} className="bg-card flex flex-col gap-1 rounded-lg border px-4 py-3">
+          <div
+            key={it.kind}
+            className="bg-chatcn-card flex flex-col gap-1 rounded-lg border px-4 py-3"
+          >
             <div className="flex flex-wrap items-center gap-2 text-sm">
-              <Icon className="text-muted-foreground size-4" aria-hidden />
+              <Icon className="text-chatcn-fg-muted size-4" aria-hidden />
               <Link href={`${basePath}?kind=${it.kind}`} className="font-medium hover:underline">
                 {it.title}
               </Link>
@@ -49,18 +52,18 @@ export function KindSummary({ counts, basePath }: { counts: FleetVulnCounts; bas
             </div>
             <p className="text-sm">
               {c.vulns === 0 ? (
-                <span className="text-muted-foreground">No open vulnerabilities</span>
+                <span className="text-chatcn-fg-muted">No open vulnerabilities</span>
               ) : (
                 <>
                   <span className="font-semibold tabular-nums">
                     {c.vulns.toLocaleString("en-US")}
                   </span>{" "}
                   {c.vulns === 1 ? "vulnerability" : "vulnerabilities"}{" "}
-                  <span className="text-muted-foreground">{it.where}</span>
+                  <span className="text-chatcn-fg-muted">{it.where}</span>
                 </>
               )}
             </p>
-            <p className="text-muted-foreground text-xs">{it.fix}</p>
+            <p className="text-chatcn-fg-muted text-xs">{it.fix}</p>
           </div>
         );
       })}

@@ -39,7 +39,7 @@ export function SecretOnce({ type, secrets }: { type: string; secrets: Record<st
                 text={value}
               />
             </div>
-            {field?.help && <p className="text-muted-foreground text-xs">{field.help}</p>}
+            {field?.help && <p className="text-chatcn-fg-muted text-xs">{field.help}</p>}
           </div>
         );
       })}
