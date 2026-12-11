@@ -42,7 +42,9 @@ export function Navbar({ bootstrapping }: { bootstrapping: boolean }) {
         <div className="col-start-3 flex items-center gap-1.5 justify-self-end">
           <a
             href="https://github.com/pippinmole/upkeep.sh"
-            aria-label="upkeep.sh on GitHub"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="upkeep.sh on GitHub (opens in a new tab)"
             className={buttonVariants({ variant: "ghost", size: "icon-md" })}
           >
             <GithubIcon aria-hidden="true" />

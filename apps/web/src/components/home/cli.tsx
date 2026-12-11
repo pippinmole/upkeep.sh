@@ -16,8 +16,8 @@ const steps = [
   },
   {
     title: "Add a host",
-    body: "Agents → Register agent gives you a one-time token and a ready-to-paste docker run. The agent is read-only and opens no ports.",
-    command: "docker run -d --name upkeep-agent … ghcr.io/pippinmole/upkeep-agent:0.1.2",
+    body: "Agents → Register agent gives you a one-time token and a ready-to-paste install command. The agent runs on the host as a systemd service, is read-only and opens no ports.",
+    command: "curl -fsSL https://upkeep.sh/install | sudo sh -s -- --token …",
   },
   {
     title: "Ask Claude what to fix (soon)",
@@ -38,9 +38,9 @@ export function Cli() {
             Up and running from the terminal
           </h2>
           <p className="mt-3 chatcn-text-16 text-chatcn-fg-muted">
-            Four commands from an empty box to a ranked patch list. Everything ships as signed
-            images on GitHub Container Registry. Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> in the dashboard to
-            jump anywhere.
+            Four commands from an empty box to a ranked patch list. The platform ships as signed
+            images on GitHub Container Registry; the agent is a single binary. Press <Kbd>⌘</Kbd>{" "}
+            <Kbd>K</Kbd> in the dashboard to jump anywhere.
           </p>
         </div>
 

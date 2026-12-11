@@ -76,7 +76,7 @@ export function Hero() {
 
         <AnimatedTerminal
           script={agentScript}
-          command="docker logs -f upkeep-agent"
+          command="journalctl -fu upkeep-agent"
           cwd="root@web-01"
         />
       </section>
