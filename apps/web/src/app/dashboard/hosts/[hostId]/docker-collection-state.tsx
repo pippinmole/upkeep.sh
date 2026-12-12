@@ -9,7 +9,7 @@ import {
 } from "@/components/docker-socket-notes";
 import { EmptyState } from "@/components/empty-state";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { dockerCollection, type DockerFreshness } from "@/lib/queries-docker";
+import { dockerCollection, isHostInstall, type DockerFreshness } from "@/lib/queries-docker";
 import type { CollectorStatus } from "@/lib/queries-inventory";
 import { getHostCollectors, type HostCollector } from "@/lib/queries-remote";
 import { formatDateTime, relativeTime } from "@/lib/time";
@@ -59,7 +59,7 @@ export async function DockerCollectionState({
     ) : null;
   }
 
-  const content = describe(state, what, active);
+  const content = describe(state, what, active, isHostInstall(collectorStatus));
   const stale =
     hasRows && freshness ? (
       <p className="mt-1">
@@ -115,6 +115,7 @@ function describe(
   state: ReturnType<typeof dockerCollection>,
   what: What,
   agents: HostCollector[],
+  hostInstall: boolean,
 ): { icon: LucideIcon; title: string; body: React.ReactNode; warn?: boolean } {
   switch (state.kind) {
     case "remote": {
@@ -127,14 +128,27 @@ function describe(
           <>
             This host is collected over {mode.toUpperCase()} by{" "}
             <span className="text-chatcn-fg font-medium">{by}</span>, which can only read files.
-            Install the agent on the host itself, with Docker collection enabled, to see its
-            containers and images.
+            Install the agent on the host itself to see its containers and images. The host install
+            collects Docker automatically when Docker is installed.
           </>
         ),
       };
     }
     case "not_enabled": {
       const by = agentNames(agents, false);
+      if (hostInstall) {
+        return {
+          icon: PlugZap,
+          title: "Docker collection isn't enabled on this agent",
+          body: (
+            <p>
+              No Docker socket on this host, or the agent was installed with{" "}
+              <code>--no-docker</code>. After installing Docker, run the agent&apos;s install
+              command again.
+            </p>
+          ),
+        };
+      }
       return {
         icon: PlugZap,
         title: "Docker collection isn't enabled on this agent",
@@ -171,7 +185,10 @@ function describe(
         body: (
           <div className="flex flex-col items-center gap-2">
             <p>
-              The agent has a Docker socket mounted but couldn&apos;t use it in the latest snapshot
+              {hostInstall
+                ? "The agent has Docker access"
+                : "The agent has a Docker socket mounted"}{" "}
+              but couldn&apos;t use it in the latest snapshot
               {state.error ? ":" : "."}
             </p>
             {state.error && (
@@ -180,9 +197,16 @@ function describe(
               </pre>
             )}
             <p className="text-xs">
-              Common causes: the engine isn&apos;t running, the socket isn&apos;t owned by root (add{" "}
-              <code>--group-add</code> with the socket&apos;s group id), or the engine is older than
-              API version 1.41.
+              Common causes: the engine isn&apos;t running,{" "}
+              {hostInstall ? (
+                "Docker was installed after the agent (run the install command again)"
+              ) : (
+                <>
+                  the socket isn&apos;t owned by root (add <code>--group-add</code> with the
+                  socket&apos;s group id)
+                </>
+              )}
+              , or the engine is older than API version 1.41.
             </p>
           </div>
         ),

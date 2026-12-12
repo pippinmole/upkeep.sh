@@ -18,7 +18,7 @@ const STEPS = [
   {
     icon: Container,
     title: "Install an agent",
-    body: "A small container that reads the machine and reports read-only facts, outbound only. Nothing listens on the host.",
+    body: "A small service that reads the machine and reports read-only facts, outbound only. Nothing listens on the host.",
   },
   {
     icon: Radar,

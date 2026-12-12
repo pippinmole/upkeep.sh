@@ -19,6 +19,7 @@ import {
   DockerSocketGrant,
 } from "@/components/docker-socket-notes";
 import { HOST_MOUNTS } from "@/lib/host-mounts";
+import { agentInstallCommand } from "@/lib/install-commands";
 import {
   Dialog,
   DialogContent,
@@ -62,8 +63,9 @@ ${hostMounts}
 // (polled): waiting for the agent, enrolled and waiting for its first
 // report, connected. The panel owns its state, so unmounting it (closing
 // the dialog) drops the token: a re-open never shows a stale/reusable
-// secret. defaultWithDocker pre-ticks the Docker option (opened from a
-// host's Containers / Images tab).
+// secret. defaultWithDocker pre-ticks the container's Docker option (opened
+// from a host's Containers / Images tab); the host command collects Docker
+// on its own.
 export function EnrollAgentPanel({
   serverUrl,
   defaultWithDocker = false,
@@ -103,8 +105,8 @@ export function EnrollAgentPanel({
           </Alert>
         )}
         <p className="text-chatcn-fg-muted text-sm">
-          The agent is a small container that reads the machine and reports read-only facts to
-          upkeep, outbound only. It enrolls with a one-time token that expires in 1 hour if unused.
+          The agent is a small service that reads the machine and reports read-only facts to upkeep,
+          outbound only. It enrolls with a one-time token that expires in 1 hour if unused.
         </p>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="agent-name">Agent name (optional)</Label>
@@ -127,24 +129,44 @@ export function EnrollAgentPanel({
   }
 
   const { token, issuedAt, agentImage } = issued;
+  const hostCommand = agentInstallCommand(serverUrl, token);
   const command = dockerRunCommand(serverUrl, token, withDocker, agentImage);
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium">Run this on the machine you want to monitor</p>
-        <DockerCollectionOption checked={withDocker} onChange={setWithDocker} />
         <div className="relative">
-          <pre className="bg-chatcn-fill overflow-x-auto rounded-md border p-3 pr-12 text-xs">
-            {command}
+          <pre className="bg-chatcn-fill rounded-md border p-3 pr-12 text-xs break-all whitespace-pre-wrap">
+            {hostCommand}
           </pre>
-          <CopyButton className="absolute top-2 right-2" value={command} />
+          <CopyButton className="absolute top-2 right-2" value={hostCommand} />
         </div>
         <p className="text-chatcn-fg-muted text-xs">
-          The <code>upkeep-agent-data</code> volume keeps the agent&apos;s credentials and its SSH
-          key for remote hosts. Keep it when upgrading or re-creating the container.
+          Runs as a systemd service on Debian and Ubuntu. If Docker is installed, the agent joins
+          the <code>docker</code> group to list containers and images, which is root-equivalent
+          access. Add <code>--no-docker</code> to opt out. Run the command again to upgrade.
         </p>
       </div>
+
+      <details className="text-sm">
+        <summary className="text-chatcn-fg-muted hover:text-chatcn-fg cursor-pointer">
+          Run it as a container instead
+        </summary>
+        <div className="mt-2 flex flex-col gap-2">
+          <DockerCollectionOption checked={withDocker} onChange={setWithDocker} />
+          <div className="relative">
+            <pre className="bg-chatcn-fill overflow-x-auto rounded-md border p-3 pr-12 text-xs">
+              {command}
+            </pre>
+            <CopyButton className="absolute top-2 right-2" value={command} />
+          </div>
+          <p className="text-chatcn-fg-muted text-xs">
+            The <code>upkeep-agent-data</code> volume keeps the agent&apos;s credentials and its SSH
+            key for remote hosts. Keep it when upgrading or re-creating the container.
+          </p>
+        </div>
+      </details>
 
       <div className="border-warning/40 bg-warning/10 flex gap-3 rounded-lg border px-4 py-3 text-sm">
         <TriangleAlertIcon className="text-warning-fg mt-0.5 size-4 shrink-0" aria-hidden />

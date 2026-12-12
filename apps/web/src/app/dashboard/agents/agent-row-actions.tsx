@@ -101,7 +101,9 @@ function AgentRowActionsControl({ agent }: { agent: AgentWithHosts }) {
               hosts stop updating. This can&apos;t be undone; to monitor the machine again, register
               a new agent on it (it re-attaches to the existing host and its history).
             </p>
-            <p>Hosts and their history are kept. Stop or remove the agent container yourself.</p>
+            <p>
+              Hosts and their history are kept. Stop or uninstall the agent on the host yourself.
+            </p>
           </>
         }
         actionLabel="Revoke agent"
