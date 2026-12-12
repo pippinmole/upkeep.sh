@@ -27,7 +27,7 @@ function RadioGroupItem({
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
       className={cn(
-        "border-chatcn-border text-chatcn-primary focus-visible:border-chatcn-fg-subtle focus-visible:ring-chatcn-fg-subtle/50 aria-invalid:ring-chatcn-red/20 dark:aria-invalid:ring-chatcn-red/40 aria-invalid:border-chatcn-red dark:bg-chatcn-fill/30 aspect-square size-4 shrink-0 rounded-full border shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50",
+        "border-chatcn-border text-chatcn-primary focus-visible:border-chatcn-fg-subtle focus-visible:ring-chatcn-fg-subtle/50 aria-invalid:ring-chatcn-red/20 dark:aria-invalid:ring-chatcn-red/40 aria-invalid:border-chatcn-red dark:bg-chatcn-fill/30 aspect-square size-4 shrink-0 rounded-full border shadow-chatcn-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}

@@ -56,7 +56,7 @@ export function SegmentedLinks({
           aria-current={it.active ? "page" : undefined}
           className={cn(
             "inline-flex h-full items-center rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors",
-            it.active ? "bg-chatcn-bg text-chatcn-fg shadow-sm" : "hover:text-chatcn-fg",
+            it.active ? "bg-chatcn-bg text-chatcn-fg shadow-chatcn-sm" : "hover:text-chatcn-fg",
           )}
         >
           {it.label}

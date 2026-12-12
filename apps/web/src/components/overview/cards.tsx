@@ -88,7 +88,7 @@ export function MetricCard({
       {children && <div className="text-chatcn-fg-muted mt-1 text-sm">{children}</div>}
     </>
   );
-  const cls = "bg-chatcn-card rounded-lg border p-4 shadow-xs";
+  const cls = "bg-chatcn-card rounded-lg border p-4 shadow-chatcn-xs";
   return href ? (
     <Link href={href} className={cn(cls, "hover:bg-chatcn-fill-hover/50 transition-colors")}>
       {body}

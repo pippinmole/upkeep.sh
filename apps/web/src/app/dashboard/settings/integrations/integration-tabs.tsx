@@ -24,7 +24,7 @@ export function IntegrationTabs() {
             aria-current={active ? "page" : undefined}
             className={cn(
               "inline-flex h-full items-center rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors",
-              active ? "bg-chatcn-bg text-chatcn-fg shadow-sm" : "hover:text-chatcn-fg",
+              active ? "bg-chatcn-bg text-chatcn-fg shadow-chatcn-sm" : "hover:text-chatcn-fg",
             )}
           >
             {t.label}
