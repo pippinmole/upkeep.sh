@@ -28,6 +28,11 @@ tmp_env=
 tmp_unit=
 new_bin=
 old_bin=
+old_env=
+old_unit=
+was_active=
+was_enabled=
+report_error=
 changing=
 
 die() {
@@ -46,18 +51,29 @@ cleanup() {
   [ -z "$tmp_unit" ] || rm -f "$tmp_unit"
   [ -z "$new_bin" ] || rm -f "$new_bin"
   [ -z "$old_bin" ] || rm -f "$old_bin"
+  [ -z "$old_env" ] || rm -f "$old_env"
+  [ -z "$old_unit" ] || rm -f "$old_unit"
 }
 
-# undo: goes back to the binary that ran before. Without one that works, stops the service, so it isn't left
-# restarting unnoticed.
+# undo: puts back the binary, agent.env and unit that were there before, in the state the service was in. Without a
+# previous install that works, stops the service, so it isn't left restarting unnoticed.
 undo() {
   echo "Undoing: this takes a few seconds..." >&2
   if [ -n "$old_bin" ]; then
+    [ -z "$old_env" ] || mv "$old_env" "$ENV_FILE"
+    [ -z "$old_unit" ] || mv "$old_unit" "$UNIT"
     mv "$old_bin" "$BIN"
-    old_bin=
+    old_bin='' old_env='' old_unit=''
+    systemctl daemon-reload
+    drop_token
+    if [ -z "$was_active" ]; then
+      systemctl stop upkeep-agent 2>/dev/null
+      [ -n "$was_enabled" ] || systemctl disable --quiet upkeep-agent 2>/dev/null
+      echo "The previous version is back. It wasn't running before this, so it stays stopped." >&2
+      return
+    fi
     systemctl restart upkeep-agent
     if healthy; then
-      drop_token
       echo "The previous version is back and running." >&2
       return
     fi
@@ -291,12 +307,27 @@ UNIT
   tmp_unit=
 }
 
-# healthy: enrolled within 30 s, and up for 5 s in a row (a crash waits RestartSec=15, so it shows).
+# service_log: the journal of the service's current run only, so lines from before a restart don't count.
+service_log() {
+  _inv=$(systemctl show -P InvocationID upkeep-agent)
+  [ -z "$_inv" ] || journalctl -q -o cat --no-pager _SYSTEMD_INVOCATION_ID="$_inv" 2>/dev/null
+}
+
+# healthy [reporting]: enrolled within 30 s, and up for 5 s in a row (a crash waits RestartSec=15, so it shows).
+# With reporting, it must also have pushed a snapshot, within 60 s; a failed push or enrollment fails at once, with
+# the agent's error in report_error. An upgraded agent that is up but can't report is not healthy.
 healthy() {
   _waited=0
   _up=0
-  while [ "$_waited" -lt 30 ] || [ "$_up" -gt 0 ]; do
-    if [ -s "$CREDENTIALS" ] && systemctl is-active --quiet upkeep-agent; then
+  _limit=30
+  [ -z "${1:-}" ] || _limit=60
+  while [ "$_waited" -lt "$_limit" ] || [ "$_up" -gt 0 ]; do
+    if [ -n "${1:-}" ]; then
+      report_error=$(service_log | grep -m 1 -e '\[local\] push failed' -e 'enrollment failed')
+      [ -z "$report_error" ] || return 1
+    fi
+    if [ -s "$CREDENTIALS" ] && systemctl is-active --quiet upkeep-agent &&
+      { [ -z "${1:-}" ] || service_log | grep -q '\[local\] pushed snapshot'; }; then
       [ "$_up" -lt 5 ] || return 0
       _up=$((_up + 1))
     else
@@ -310,9 +341,20 @@ healthy() {
 
 # install_agent: everything that changes the running agent. From `changing` on, any exit goes through undo.
 install_agent() {
-  if systemctl is-active --quiet upkeep-agent && [ -f "$BIN" ]; then
+  ! systemctl is-active --quiet upkeep-agent || was_active=1
+  ! systemctl is-enabled --quiet upkeep-agent 2>/dev/null || was_enabled=1
+  # Copies of everything this run replaces, whatever state the service is in, for undo.
+  if [ -f "$BIN" ]; then
     old_bin=$BIN.old
     cp -p "$BIN" "$old_bin"
+    if [ -f "$ENV_FILE" ]; then
+      old_env=$ENV_FILE.old
+      cp -p "$ENV_FILE" "$old_env"
+    fi
+    if [ -f "$UNIT" ]; then
+      old_unit=$UNIT.old
+      cp -p "$UNIT" "$old_unit"
+    fi
   fi
   new_bin=$BIN.new
   cp "$tmp_dir/$asset" "$new_bin"
@@ -325,10 +367,12 @@ install_agent() {
   systemctl enable --quiet upkeep-agent
   mv "$new_bin" "$BIN"
   systemctl restart upkeep-agent || true # healthy decides
-  echo "Waiting for the agent to start..."
-  if ! healthy; then
+  echo "Waiting for the agent's first report..."
+  if ! healthy reporting; then
+    [ -z "$report_error" ] || die "the agent $version can't reach $server:
+  $report_error"
     journalctl -u upkeep-agent -n 20 --no-pager >&2 || true
-    die "the agent $version did not start, or could not enroll at $server (log above)"
+    die "the agent $version did not start, or did not report to $server within a minute (log above)"
   fi
   drop_token
   changing=
@@ -342,7 +386,7 @@ uninstall_agent() {
   fi
   _opted_out=
   ! opted_out || _opted_out=1
-  rm -rf "$BIN" "$BIN.old" "$BIN.new" "$ETC"
+  rm -rf "$BIN" "$BIN.old" "$BIN.new" "$UNIT.old" "$ETC"
   echo "The upkeep.sh agent is removed."
   [ -z "$_opted_out" ] || echo "Its saved --no-docker choice is gone too: pass --no-docker again if you reinstall."
   if [ -d "$STATE" ]; then

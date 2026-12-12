@@ -320,6 +320,39 @@ case_interrupted_upgrade_rolls_back() {
   check "no files left over" [ "$(find "$bin".?* "$unit".?* 2>/dev/null | wc -l)" = 0 ]
 }
 
+# An upgrade that is up but can't report goes back to everything before it: binary, agent.env and unit.
+case_unreachable_server_rolls_back() {
+  local bin_sha env_sha unit_sha
+  bin_sha=$(sha "$bin")
+  env_sha=$(sha "$etc/agent.env")
+  unit_sha=$(sha "$unit")
+  run --server http://127.0.0.1:1 --no-docker --version 1.0.0 # nothing listens there
+  exits 1
+  check "says it can't reach the server" said "error: .*can't reach http://127.0.0.1:1"
+  check "shows the agent's error" said 'push failed'
+  check "says it went back" said 'previous version is back and running'
+  check "binary restored" [ "$(sha "$bin")" = "$bin_sha" ]
+  check "agent.env restored" [ "$(sha "$etc/agent.env")" = "$env_sha" ]
+  check "unit restored" [ "$(sha "$unit")" = "$unit_sha" ]
+  check "service active" active
+  check "no files left over" [ "$(find "$bin".?* "$unit".?* "$etc"/*.old 2>/dev/null | wc -l)" = 0 ]
+}
+
+# A stopped agent is backed up too, and stays stopped when the upgrade fails.
+case_failed_upgrade_of_stopped_agent() {
+  local before
+  systemctl stop upkeep-agent
+  before=$(sha "$bin")
+  run --version 7.7.7 # its binary exits immediately
+  exits 1
+  check "binary restored" [ "$(sha "$bin")" = "$before" ]
+  check "says it stays stopped" said 'stays stopped'
+  check "still stopped" [ "$(systemctl is-active upkeep-agent)" = inactive ]
+  check "still enabled" systemctl is-enabled --quiet upkeep-agent
+  systemctl start upkeep-agent
+  wait_for 30 active || fail "didn't start again"
+}
+
 case_no_docker_persists() {
   local args
   for args in --no-docker ""; do
@@ -335,12 +368,12 @@ case_no_docker_persists() {
 }
 
 case_uninstall() {
-  touch "$bin.old" "$bin.new" # as a run killed half-way leaves them
+  touch "$bin.old" "$bin.new" "$unit.old" # as a run killed half-way leaves them
   run --uninstall
   exits 0
   check "service gone" [ "$(systemctl show -P LoadState upkeep-agent)" = not-found ]
   check "no process left" [ -z "$(pgrep -u upkeep-agent)" ]
-  check "unit, binary and settings gone" [ "$(find "$unit" "$bin" "$bin.old" "$bin.new" "$etc" 2>/dev/null | wc -l)" = 0 ]
+  check "unit, binary and settings gone" [ "$(find "$unit" "$unit.old" "$bin" "$bin.old" "$bin.new" "$etc" 2>/dev/null | wc -l)" = 0 ]
   check "credentials kept" [ -s "$state/credentials.json" ]
   check "user kept" id upkeep-agent >/dev/null
   check "says the --no-docker choice is gone" said 'saved --no-docker choice is gone'
@@ -395,7 +428,7 @@ for c in needs_server_and_token rejects_bad_values bad_checksum bad_signature wa
   failed_first_install interrupted_first_install fresh_install syscall_filter snapshot_contents \
   upgrade_keeps_credentials good_signature old_cosign_only_warns token_on_enrolled_host \
   failed_upgrade_keeps_running crashing_upgrade_rolls_back interrupted_upgrade_rolls_back \
-  no_docker_persists uninstall reinstall_after_uninstall docker_back_on; do
+  unreachable_server_rolls_back failed_upgrade_of_stopped_agent no_docker_persists uninstall reinstall_after_uninstall docker_back_on; do
   echo "== $c"
   before_fails=$fails
   "case_$c"
