@@ -1,18 +1,31 @@
 import { CopyButton } from "@upkeep/ui/components/chatcn/copy-button";
 import { Kbd } from "@upkeep/ui/components/chatcn/kbd";
 
-import { INSTALL_COMMAND } from "./hero";
+import {
+  AGENT_ACCESS_URL,
+  AGENT_INSTALL_EXAMPLE,
+  PLATFORM_INSTALL_COMMAND,
+} from "@/lib/install-commands";
 
 const steps = [
   {
     title: "Install the platform",
     body: "One box runs the dashboard, API, worker and Postgres in Docker. The script generates the secrets, asks for your public URL, then starts everything. Put your reverse proxy in front of ports 8080 and 3000.",
-    command: INSTALL_COMMAND,
+    command: PLATFORM_INSTALL_COMMAND,
   },
   {
     title: "Add a host",
-    body: "Agents → Register agent gives you a one-time token and a ready-to-paste install command. The agent runs on the host as a systemd service, is read-only and opens no ports.",
-    command: "curl -fsSL https://upkeep.sh/agent | sudo sh -s -- --token …",
+    body: (
+      <>
+        Agents → Install an agent gives you a one-time token and a ready-to-paste install command.
+        The agent runs on the host as a systemd service, only reads and opens no ports.{" "}
+        <a href={AGENT_ACCESS_URL} className="underline underline-offset-4">
+          See what it can access
+        </a>
+        .
+      </>
+    ),
+    command: AGENT_INSTALL_EXAMPLE,
   },
   {
     title: "Ask Claude what to fix (soon)",
@@ -57,11 +70,14 @@ export function Cli() {
                   <p className="mt-1 chatcn-text-14 text-chatcn-fg-muted">{step.body}</p>
                 </div>
               </div>
-              <div className="mt-auto flex items-center gap-2 rounded-chatcn-lg border border-chatcn-border bg-chatcn-surface py-1 ps-3 pe-1">
-                <span aria-hidden="true" className="font-mono chatcn-text-13 text-chatcn-fg-subtle">
+              <div className="mt-auto flex items-start gap-2 rounded-chatcn-lg border border-chatcn-border bg-chatcn-surface py-1 ps-3 pe-1">
+                <span
+                  aria-hidden="true"
+                  className="py-1.5 font-mono chatcn-text-13 text-chatcn-fg-subtle"
+                >
                   $
                 </span>
-                <code className="min-w-0 flex-1 truncate font-mono chatcn-text-13 text-chatcn-fg">
+                <code className="min-w-0 flex-1 py-1.5 font-mono chatcn-text-13 wrap-anywhere text-chatcn-fg">
                   {step.command}
                 </code>
                 <CopyButton value={step.command} label={`Copy: ${step.command}`} />

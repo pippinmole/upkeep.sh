@@ -1,5 +1,9 @@
 # One-click agent stack for Dokploy / Coolify.
 #
+# The default install is a systemd service on the host (install/agent.sh,
+# see the README). Use this file when you deploy through a panel, or have
+# no systemd.
+#
 # Copy this file into your Dokploy/Coolify compose app, set
 # SW_SERVER_URL and SW_ENROLLMENT_TOKEN (from the dashboard's
 # "Add host" page), and deploy. The agent needs no inbound ports.

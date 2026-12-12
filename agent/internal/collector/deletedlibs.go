@@ -26,10 +26,10 @@ import (
 // units (pid -> systemd service, from ProcessUnits) labels each process
 // with the service to restart; it may be nil.
 //
-// Reading another user's maps needs ptrace read access; the agent runs
-// with every capability dropped, so those processes are counted in
-// UnreadableProcesses rather than failing the collector. Processes that
-// exit mid-scan are skipped.
+// Reading another user's maps needs ptrace read access. On a host install
+// the agent has CAP_SYS_PTRACE; in the container every capability is
+// dropped, so those processes are counted in UnreadableProcesses rather
+// than failing the collector. Processes that exit mid-scan are skipped.
 func CollectDeletedLibs(procRoot string, units map[int]string) (NeedsRestart, error) {
 	if _, err := os.Stat(procRoot); err != nil {
 		return NeedsRestart{}, err

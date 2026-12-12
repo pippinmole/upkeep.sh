@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Stub of the upkeep.sh agent API for install/test/agent.sh.
+
+usage: stub-api.py PORT OUTDIR
+
+Appends each enrollment to OUTDIR/enroll.jsonl and keeps the last snapshot
+in OUTDIR/snapshot.json. Anything else is 404, which the agent treats as a
+server without remote targets.
+"""
+
+import os
+import sys
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+port, outdir = int(sys.argv[1]), sys.argv[2]
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_error(404)
+
+    def do_POST(self):
+        body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        if self.path == "/v1/enroll":
+            with open(os.path.join(outdir, "enroll.jsonl"), "ab") as f:
+                f.write(body + b"\n")
+            self.reply(200, b'{"agent_id":"a","agent_secret":"s"}')
+        elif self.path == "/v1/snapshots":
+            # Renamed into place, so the test never reads half a file.
+            tmp = os.path.join(outdir, "snapshot.tmp")
+            with open(tmp, "wb") as f:
+                f.write(body)
+            os.replace(tmp, os.path.join(outdir, "snapshot.json"))
+            self.reply(202, b"{}")
+        else:
+            self.send_error(404)
+
+    def reply(self, status, body):
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+HTTPServer(("127.0.0.1", port), Handler).serve_forever()

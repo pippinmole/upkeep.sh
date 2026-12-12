@@ -31,4 +31,6 @@ database), plus `bun run typecheck`, `lint`, `format:check`, `test` and `build` 
 
 A Turborepo + Bun workspace: the Next.js dashboard is `apps/web` (package `web`), shared JS packages go in
 `packages/`, one `bun.lock` at the root. `server/` and `agent/` are Go modules outside the JS workspace. The web
-image builds from the repo root: `docker build -f apps/web/Dockerfile .`.
+image builds from the repo root: `docker build -f apps/web/Dockerfile .`. `install/` holds the POSIX `sh` install
+scripts (`platform.sh`, `agent.sh`) and their tests in `install/test/`; keep their `DEFAULT_VERSION` pins in step with
+`scripts/check-version-pins.sh`.

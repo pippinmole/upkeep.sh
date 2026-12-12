@@ -121,8 +121,9 @@ func TestCollectReportsReachableSockets(t *testing.T) {
 	if st := snap.Collectors[collector.CollectorHostMount]; st.Status != collector.StatusOK {
 		t.Errorf("host_mount = %+v", st)
 	}
-	// Bare metal: skipped.
-	if st := testCollector().hostMountStatus(target.NewLocal("/", "/proc")); st.Status != collector.StatusSkipped {
+	// Bare metal: skipped, with the exact reason the dashboard matches.
+	if st := testCollector().hostMountStatus(target.NewLocal("/", "/proc")); st.Status != collector.StatusSkipped ||
+		st.Reason != "agent runs on the host (SW_HOST_ROOT=/)" {
 		t.Errorf("bare metal host_mount = %+v", st)
 	}
 }

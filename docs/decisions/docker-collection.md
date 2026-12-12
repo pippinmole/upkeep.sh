@@ -1,5 +1,8 @@
 # Docker collection: Engine API from the agent, opt-in socket mount
 
+**Update 2026-12-12:** the native agent rejected below is now the default install; see the README's agent security
+model.
+
 Considered (2026-09-27): (1) the Docker Engine API over
 `/var/run/docker.sock`; (2) reading Docker's on-disk state under
 `/var/lib/docker/containers/<id>/{config.v2,hostconfig}.json` through

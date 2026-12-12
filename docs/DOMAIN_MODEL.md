@@ -2150,7 +2150,9 @@ Linux/Debian-family only. Nothing else is collected today.
     Docker.** Engine API, not Docker's on-disk files, because Swarm
     service specs and containerd-store image metadata aren't readable
     from disk and the API also covers rootless Docker and Podman. The
-    socket is mounted into the agent (opt-in); the boundary is its code
+    socket is mounted into the agent (opt-in; on a host install it is
+    automatic when the `docker` group exists, since 2026-12-12); the
+    boundary is its code
     (Docker's Go SDK behind an interface with a fixed list of reads,
     since 2026-09-28) and wire types that never carry env / command
     lines. Only hosts with their own agent; remote (SSH) hosts are

@@ -5,6 +5,7 @@ import { BrandMark, type BrandMarkName } from "@/components/brand";
 import { AnimatedTerminal, type TerminalScript } from "@/components/home/animated-terminal";
 import { AgentStack } from "@/components/home/agent-stack";
 import { PixelField } from "@/components/home/pixel-field";
+import { PLATFORM_INSTALL_COMMAND } from "@/lib/install-commands";
 
 const E = "\u001b[";
 const agentScript: TerminalScript = [
@@ -23,8 +24,6 @@ const agentScript: TerminalScript = [
 // Matched against OSV: Debian and Ubuntu hosts, plus the OS and language
 // packages inside Docker images.
 const sourceMarks: BrandMarkName[] = ["ubuntu", "debian", "docker", "alpinelinux"];
-
-export const INSTALL_COMMAND = "curl -fsSL https://upkeep.sh/install | sh";
 
 export function Hero() {
   return (
@@ -67,14 +66,17 @@ export function Hero() {
               View on GitHub
             </a>
           </div>
-          <div className="flex w-full max-w-md items-center gap-2 rounded-chatcn-lg border border-chatcn-border bg-chatcn-surface py-1 ps-3 pe-1">
-            <span aria-hidden="true" className="font-mono chatcn-text-13 text-chatcn-fg-subtle">
+          <div className="flex w-full max-w-md items-start gap-2 rounded-chatcn-lg border border-chatcn-border bg-chatcn-surface py-1 ps-3 pe-1">
+            <span
+              aria-hidden="true"
+              className="py-1.5 font-mono chatcn-text-13 text-chatcn-fg-subtle"
+            >
               $
             </span>
-            <code className="min-w-0 flex-1 truncate font-mono chatcn-text-13 text-chatcn-fg">
-              {INSTALL_COMMAND}
+            <code className="min-w-0 flex-1 py-1.5 font-mono chatcn-text-13 wrap-anywhere text-chatcn-fg">
+              {PLATFORM_INSTALL_COMMAND}
             </code>
-            <CopyButton value={INSTALL_COMMAND} label="Copy the install command" />
+            <CopyButton value={PLATFORM_INSTALL_COMMAND} label="Copy the install command" />
           </div>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-2 chatcn-text-13 text-chatcn-fg-subtle">
             Checks CVEs in

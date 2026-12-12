@@ -1,11 +1,14 @@
 # Release: builds, publishes, attests and signs the three images
 #   ghcr.io/pippinmole/upkeep-agent, -server, -web
-# from a vX.Y.Z tag on main. See docs/RELEASING.md.
+# from a vX.Y.Z tag on main, then creates the GitHub release with the
+# static agent binaries and a cosign-signed SHA256SUMS. See
+# docs/RELEASING.md.
 #
 # Dry run (pull requests touching this file, a Dockerfile or the pin
 # script, and manual runs): the same multi-arch builds with SBOM and
-# provenance generated, but nothing is pushed or signed, and the job has
-# no write permissions at all.
+# provenance generated, and the binaries built and checksummed, but
+# nothing is pushed, signed or released, and the jobs have no write
+# permissions at all.
 #
 # Every action is pinned to a full commit SHA (looked up 2026-09-29 from
 # each repo's latest release); the comment is the release it resolves to.
@@ -25,6 +28,8 @@ on:
       - turbo.json
       - .dockerignore
       - scripts/check-version-pins.sh
+      - scripts/build-agent-binaries.sh
+      - install/**
   workflow_dispatch:
 
 permissions:
@@ -87,8 +92,7 @@ jobs:
             exit 1
           fi
 
-          # A stable release must match the pinned version (the dashboard's
-          # install command and the compose example). A pre-release only
+          # A stable release must match every version pin. A pre-release only
           # checks that the pins agree: main never pins a pre-release.
           if [[ "$version" == *-* ]]; then
             prerelease=true
@@ -96,7 +100,7 @@ jobs:
           else
             prerelease=false
             if ! scripts/check-version-pins.sh "$version"; then
-              echo "::error::Tag $REF_NAME doesn't match the pinned agent image version. Run scripts/check-version-pins.sh --set $version, merge that to main, and tag the merge commit."
+              echo "::error::Tag $REF_NAME doesn't match the versions pinned in the repo (see above). Run scripts/check-version-pins.sh --set $version, merge that to main, and tag the merge commit."
               exit 1
             fi
           fi
@@ -180,10 +184,11 @@ jobs:
             exit 1
           fi
 
-  # Tag pushes only. The one job with write access: push to GHCR with the
-  # workflow's GITHUB_TOKEN (no PATs, no secrets), attest, and sign with
-  # cosign keyless (GitHub OIDC). `environment: release` lets the owner
-  # require an approval before anything is published (docs/RELEASING.md).
+  # Tag pushes only. Push to GHCR with the workflow's GITHUB_TOKEN (no
+  # PATs, no secrets), attest, and sign with cosign keyless (GitHub OIDC).
+  # `environment: release` lets the owner require an approval before
+  # anything is published (docs/RELEASING.md). The `binaries` job below
+  # is the only other job with write access.
   publish:
     name: 🚀 Publish (${{ matrix.image }})
     needs: guard
@@ -302,3 +307,88 @@ jobs:
               if [ -n "$tag" ]; then echo "- \`${tag}\`"; fi
             done <<< "$TAGS"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # Pull requests and manual runs: build the agent binaries and check their
+  # checksums. No write permissions; nothing is signed or released.
+  binaries-dry-run:
+    name: 🏗️ Dry run (agent binaries)
+    needs: guard
+    if: needs.guard.outputs.publish != 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: 🚚 Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 🏗️ Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: agent/go.mod
+          cache: false
+
+      - name: 🏗️ Build the agent binaries
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+        run: scripts/build-agent-binaries.sh "$VERSION" "$RUNNER_TEMP/release"
+
+      - name: 👀 Check the checksums
+        working-directory: ${{ runner.temp }}/release
+        run: sha256sum -c SHA256SUMS
+
+  # Tag pushes only, once the images exist: build the agent binaries, sign
+  # their SHA256SUMS with cosign keyless, and create the GitHub release with
+  # the GITHUB_TOKEN (contents: write is what allows that).
+  binaries:
+    name: 🚀 Release (agent binaries)
+    needs: [guard, publish]
+    if: needs.guard.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: 🚚 Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 🏗️ Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: agent/go.mod
+          # A signed release is built from the tagged source alone.
+          cache: false
+
+      - name: 🏗️ Build the agent binaries
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+        run: scripts/build-agent-binaries.sh "$VERSION" "$RUNNER_TEMP/release"
+
+      - name: ✍️ Install Cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+        with:
+          cosign-release: v3.1.3
+
+      # Keyless, like the images: the certificate names this repo, workflow
+      # and tag. The bundle holds the signature, certificate and Rekor entry.
+      - name: ✍️ Sign SHA256SUMS with cosign (keyless)
+        working-directory: ${{ runner.temp }}/release
+        run: cosign sign-blob --yes --bundle SHA256SUMS.sigstore.json SHA256SUMS
+
+      # --verify-tag: the tag must exist (it triggered this run). The image
+      # digests are added to the notes by hand afterwards.
+      - name: 🚀 Create the GitHub release
+        working-directory: ${{ runner.temp }}/release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.guard.outputs.version }}
+          PRERELEASE: ${{ needs.guard.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          flags=(--verify-tag --generate-notes)
+          if [ "$PRERELEASE" = true ]; then flags+=(--prerelease); fi
+          gh release create "v$VERSION" "${flags[@]}" \
+            upkeep-agent_linux_amd64 upkeep-agent_linux_arm64 SHA256SUMS SHA256SUMS.sigstore.json

@@ -66,6 +66,16 @@ export function dockerCollection(
   return { kind: "skipped", reason: s.reason ?? null };
 }
 
+// The agent runs on the host (install/agent.sh), not in a container: its
+// host_mount check is skipped with this reason (agent snapshot.go). Docker
+// hints differ: there is no socket mount to add, only the docker group.
+export function isHostInstall(
+  collectorStatus: Record<string, CollectorStatus> | null | undefined,
+): boolean {
+  const m = collectorStatus?.host_mount;
+  return m?.status === "skipped" && m.reason?.startsWith("agent runs on the host") === true;
+}
+
 // When a kind was last confirmed / changed (host_fact_state), or null when
 // its collector has never reported ok for this host.
 export type DockerFreshness = { confirmedAt: string; changedAt: string } | null;

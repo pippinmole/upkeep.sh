@@ -37,7 +37,7 @@ const STEPS: Step[] = [
   {
     key: "agent",
     title: "Install an agent",
-    description: "A small container that reports read-only facts about its machine, outbound only.",
+    description: "A small service that reports read-only facts about its machine, outbound only.",
     action: { label: "Add host", href: "/dashboard/hosts" },
   },
   {

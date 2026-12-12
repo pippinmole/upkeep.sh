@@ -302,6 +302,7 @@ func (c *Collector) hostMountStatus(t target.Target) collector.CollectorStatus {
 	case !ok || t.Mode() != target.ModeLocal:
 		return collector.Skipped("only meaningful for the local host")
 	case l.BareMetal():
+		// Protocol: the dashboard matches this reason to recognize a host install (docs/PROTOCOL.md).
 		return collector.Skipped("agent runs on the host (SW_HOST_ROOT=/)")
 	}
 	if socks := l.ReachableSockets(c.DockerSocket); len(socks) > 0 {

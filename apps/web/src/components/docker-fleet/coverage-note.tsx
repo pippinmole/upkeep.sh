@@ -21,9 +21,9 @@ function explain(status: string, reason: string | null, n: number): string {
     case "remote host":
       return `${hosts}: collected over SSH, which can only read files, not the Docker socket. Docker data needs an agent on the host itself.`;
     case "docker socket not mounted":
-      return `${hosts}: Docker collection isn't enabled on the agent (the Docker socket isn't mounted into its container).`;
+      return `${hosts}: Docker isn't available to the agent (no Docker, or collection is turned off).`;
     case "docker engine unavailable":
-      return `${hosts}: the Docker socket is mounted but the engine couldn't be used (refused, permission denied or too old an API).`;
+      return `${hosts}: the agent has a Docker socket but the engine couldn't be used (refused, permission denied or too old an API).`;
     default:
       return `${hosts}: Docker collection skipped${reason ? ` (${reason})` : ""}.`;
   }

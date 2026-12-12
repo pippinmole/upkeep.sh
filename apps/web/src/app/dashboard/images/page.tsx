@@ -130,9 +130,10 @@ export default async function FleetImagesPage({
             title="No Docker images reported"
             description={
               <>
-                Docker collection is enabled per agent, on the Docker host itself: mount{" "}
-                <code className="font-mono text-xs">/var/run/docker.sock</code> into the
-                agent&apos;s container. Images appear after its next report.
+                Docker collection works per agent, on the Docker host itself. The host install
+                collects it when Docker is installed; a container agent needs{" "}
+                <code className="font-mono text-xs">/var/run/docker.sock</code> mounted. Images
+                appear after its next report.
               </>
             }
             action={
