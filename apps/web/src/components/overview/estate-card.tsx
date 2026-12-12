@@ -15,10 +15,10 @@ const STATE: Record<HostHealthState, { label: string; square: string; rank: numb
   kev: { label: "Known-exploited vulnerability", square: "bg-kev", rank: 0 },
   critical: { label: "Critical vulnerability", square: "bg-sev-critical", rank: 1 },
   reboot: { label: "Reboot required", square: "bg-warning", rank: 2 },
-  stale: { label: "Not reporting", square: "bg-muted-foreground/60", rank: 3 },
+  stale: { label: "Not reporting", square: "bg-chatcn-fg-muted/60", rank: 3 },
   waiting: {
     label: "Waiting for first report",
-    square: "border border-dashed border-muted-foreground bg-transparent",
+    square: "border border-dashed border-chatcn-fg-muted bg-transparent",
     rank: 4,
   },
   ok: { label: "OK", square: "bg-success", rank: 5 },
@@ -45,7 +45,7 @@ export function EstateCard({ estate, className }: { estate: EstateHealth; classN
         <CardAction>
           <Link
             href="/dashboard/hosts"
-            className="text-muted-foreground hover:text-foreground text-sm hover:underline"
+            className="text-chatcn-fg-muted hover:text-chatcn-fg text-sm hover:underline"
           >
             All hosts
           </Link>
@@ -54,7 +54,7 @@ export function EstateCard({ estate, className }: { estate: EstateHealth; classN
       <CardContent className="flex flex-col gap-4">
         <div>
           <p className="text-3xl font-semibold tabular-nums">{hosts.length}</p>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-chatcn-fg-muted text-sm">
             {hosts.length === 1 ? "host" : "hosts"}:{" "}
             <span className="tabular-nums">{counts.ok}</span> ok ·{" "}
             <span className="tabular-nums">{counts.stale}</span> not reporting ·{" "}
@@ -71,7 +71,7 @@ export function EstateCard({ estate, className }: { estate: EstateHealth; classN
                     href={`/dashboard/hosts/${h.id}`}
                     title={`${h.name}: ${STATE[h.state].label}`}
                     className={cn(
-                      "focus-visible:ring-ring block size-4 rounded-sm transition-opacity hover:opacity-70 focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:outline-hidden",
+                      "focus-visible:ring-chatcn-fg-subtle block size-4 rounded-sm transition-opacity hover:opacity-70 focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:outline-hidden",
                       STATE[h.state].square,
                     )}
                   >
@@ -85,14 +85,14 @@ export function EstateCard({ estate, className }: { estate: EstateHealth; classN
                 <li>
                   <Link
                     href="/dashboard/hosts"
-                    className="text-muted-foreground hover:text-foreground text-xs leading-4 tabular-nums hover:underline"
+                    className="text-chatcn-fg-muted hover:text-chatcn-fg text-xs leading-4 tabular-nums hover:underline"
                   >
                     +{more}
                   </Link>
                 </li>
               )}
             </ul>
-            <ul className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-1 text-xs">
+            <ul className="text-chatcn-fg-muted flex flex-wrap gap-x-3 gap-y-1 text-xs">
               {LEGEND.filter((s) => present.has(s)).map((s) => (
                 <li key={s} className="flex items-center gap-1.5">
                   <span aria-hidden className={cn("size-2.5 rounded-xs", STATE[s].square)} />
@@ -103,12 +103,12 @@ export function EstateCard({ estate, className }: { estate: EstateHealth; classN
           </div>
         )}
 
-        <p className="text-muted-foreground border-t pt-3 text-sm">
-          <span className="text-foreground tabular-nums">
+        <p className="text-chatcn-fg-muted border-t pt-3 text-sm">
+          <span className="text-chatcn-fg tabular-nums">
             {plural(signals.containers, "container", "containers")}
           </span>{" "}
           ·{" "}
-          <Link href="/dashboard/images" className="text-foreground tabular-nums hover:underline">
+          <Link href="/dashboard/images" className="text-chatcn-fg tabular-nums hover:underline">
             {plural(signals.images, "image", "images")}
           </Link>
         </p>

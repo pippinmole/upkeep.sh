@@ -1,6 +1,7 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
+
 import { type ComponentType, type ReactNode, useTransition } from "react";
 
 import { ChannelIcon } from "@/components/brand/channel-icon";
@@ -74,7 +75,7 @@ export function ConfirmDialog({
               })
             }
           >
-            {pending && <Loader2 className="animate-spin" />}
+            {pending && <Spinner />}
             {confirmLabel}
           </Button>
         </DialogFooter>
@@ -85,7 +86,7 @@ export function ConfirmDialog({
 
 export function FieldError({ msg, id }: { msg?: string; id?: string }) {
   return msg ? (
-    <p id={id} className="text-destructive text-xs">
+    <p id={id} className="text-chatcn-red text-xs">
       {msg}
     </p>
   ) : null;
@@ -114,7 +115,7 @@ export function CheckList<T>({
         <label key={id(t)} className="flex items-center gap-2 py-1 text-sm">
           <input
             type="checkbox"
-            className="accent-primary size-4"
+            className="accent-chatcn-primary size-4"
             checked={selected.includes(id(t))}
             onChange={() => onToggle(id(t))}
           />
@@ -143,9 +144,9 @@ export function ChannelCheckList({
       id={(c) => c.id}
       label={(c) => (
         <span className="inline-flex items-center gap-1.5">
-          <ChannelIcon type={c.type} className="text-muted-foreground size-4 shrink-0" />
+          <ChannelIcon type={c.type} className="text-chatcn-fg-muted size-4 shrink-0" />
           {c.name}
-          <span className="text-muted-foreground">
+          <span className="text-chatcn-fg-muted">
             ({channelType(c.type)?.label ?? c.type}
             {!c.enabled && ", disabled"})
           </span>

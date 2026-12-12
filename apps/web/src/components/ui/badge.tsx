@@ -3,24 +3,22 @@ import { Slot as SlotPrimitive } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
+// chatcn tones: a tinted fill, a matching border and the solid color for text.
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-medium transition-colors focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 [&>svg]:size-3 [&>svg]:shrink-0",
+  "chatcn-focus inline-flex items-center gap-1 rounded-chatcn-sm border px-1.5 py-0.5 chatcn-text-12 font-medium whitespace-nowrap [&>svg]:size-3 [&>svg]:shrink-0",
   {
     variants: {
       variant: {
-        default:
-          "border-transparent bg-primary text-primary-foreground shadow-sm hover:bg-primary/80",
-        secondary:
-          "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        destructive:
-          "border-transparent bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/80",
-        outline: "text-foreground",
-        success: "border-success/40 bg-success/10 text-success-fg",
-        warning: "border-warning/40 bg-warning/10 text-warning-fg",
-        danger: "border-danger/40 bg-danger/10 text-danger-fg",
-        info: "border-info/40 bg-info/10 text-info-fg",
-        neutral: "bg-muted text-muted-foreground",
-        dashed: "border-dashed text-muted-foreground",
+        default: "border-transparent bg-chatcn-primary text-chatcn-primary-fg",
+        secondary: "border-transparent bg-chatcn-fill text-chatcn-fg",
+        destructive: "border-chatcn-red-border bg-chatcn-red-bg text-chatcn-red",
+        outline: "border-chatcn-border text-chatcn-fg",
+        success: "border-chatcn-green-border bg-chatcn-green-bg text-chatcn-green",
+        warning: "border-chatcn-amber-border bg-chatcn-amber-bg text-chatcn-amber",
+        danger: "border-chatcn-red-border bg-chatcn-red-bg text-chatcn-red",
+        info: "border-chatcn-blue-border bg-chatcn-blue-bg text-chatcn-blue",
+        neutral: "border-transparent bg-chatcn-fill text-chatcn-fg-muted",
+        dashed: "border-dashed border-chatcn-border-strong text-chatcn-fg-muted",
       },
     },
     defaultVariants: {

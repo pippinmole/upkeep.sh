@@ -55,7 +55,7 @@ const columns = col.columns([
           {u.loginShell ? (
             <Badge variant="outline">Login</Badge>
           ) : (
-            <span className="text-muted-foreground text-xs">No login</span>
+            <span className="text-chatcn-fg-muted text-xs">No login</span>
           )}
         </span>
       );
@@ -80,7 +80,7 @@ const columns = col.columns([
     id: "shell",
     header: ({ column }) => <DataTableColumnHeader column={column} title="Shell" />,
     cell: ({ row }) => (
-      <span className="text-muted-foreground font-mono text-xs">{row.original.shell ?? "—"}</span>
+      <span className="text-chatcn-fg-muted font-mono text-xs">{row.original.shell ?? "—"}</span>
     ),
   }),
   col.accessor((u) => u.home ?? "", {
@@ -88,7 +88,7 @@ const columns = col.columns([
     header: ({ column }) => <DataTableColumnHeader column={column} title="Home" />,
     cell: ({ row }) => (
       <span
-        className="text-muted-foreground block max-w-64 truncate font-mono text-xs"
+        className="text-chatcn-fg-muted block max-w-64 truncate font-mono text-xs"
         title={row.original.home ?? undefined}
       >
         {row.original.home ?? "—"}
@@ -98,7 +98,7 @@ const columns = col.columns([
   col.accessor("since", {
     header: ({ column }) => <DataTableColumnHeader column={column} title="Unchanged since" />,
     sortFn: (a, b) => Date.parse(a.original.since) - Date.parse(b.original.since),
-    cell: ({ row }) => <TimeAgo iso={row.original.since} className="text-muted-foreground" />,
+    cell: ({ row }) => <TimeAgo iso={row.original.since} className="text-chatcn-fg-muted" />,
   }),
 ]);
 

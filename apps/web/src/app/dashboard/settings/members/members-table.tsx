@@ -65,7 +65,7 @@ function columns(currentUserId: string, isAdmin: boolean, onChanged: (id: string
         row.original.lastActiveAt ? (
           <span className="whitespace-nowrap">{relativeTime(row.original.lastActiveAt)}</span>
         ) : (
-          <span className="text-muted-foreground" title="No active session">
+          <span className="text-chatcn-fg-muted" title="No active session">
             —
           </span>
         ),

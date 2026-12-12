@@ -4,7 +4,7 @@ import { logOut } from "./actions";
 export function LogOutButton() {
   return (
     <form action={logOut}>
-      <button type="submit" className="text-foreground font-medium hover:underline">
+      <button type="submit" className="text-chatcn-fg font-medium hover:underline">
         Log out
       </button>
     </form>

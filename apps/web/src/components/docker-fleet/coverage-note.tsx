@@ -1,4 +1,4 @@
-import { Info } from "lucide-react";
+import { InfoIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import type { DockerCoverage } from "@/lib/queries-docker-fleet";
 
@@ -34,10 +34,10 @@ function explain(status: string, reason: string | null, n: number): string {
 export function DockerCoverageNote({ coverage }: { coverage: DockerCoverage }) {
   if (coverage.hosts === 0 || coverage.missing.length === 0) return null;
   return (
-    <div className="bg-muted/40 text-muted-foreground flex gap-2 rounded-lg border px-4 py-3 text-sm">
-      <Info className="mt-0.5 size-4 shrink-0" />
+    <div className="bg-chatcn-fill/40 text-chatcn-fg-muted flex gap-2 rounded-lg border px-4 py-3 text-sm">
+      <InfoIcon className="mt-0.5 size-4 shrink-0" />
       <div className="flex flex-col gap-1">
-        <p className="text-foreground">
+        <p className="text-chatcn-fg">
           Docker data from {coverage.reporting} of {hostsWord(coverage.hosts)}.
           {coverage.reporting < coverage.hosts &&
             " Hosts not reporting keep their last known data, if any."}

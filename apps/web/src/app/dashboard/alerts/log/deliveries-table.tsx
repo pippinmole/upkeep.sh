@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, RefreshCw } from "lucide-react";
+import { ChevronRightIcon, RefreshCwIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
@@ -28,12 +28,12 @@ const KIND_OPTIONS = [
 
 function Attempts({ d }: { d: DeliveryRow }) {
   if (d.attemptLog.length === 0) {
-    return <p className="text-muted-foreground px-12 py-3 text-sm">Not attempted yet.</p>;
+    return <p className="text-chatcn-fg-muted px-12 py-3 text-sm">Not attempted yet.</p>;
   }
   return (
     <div className="overflow-x-auto px-4 py-2 sm:pl-12">
       <table className="w-full text-sm">
-        <thead className="text-muted-foreground text-left text-xs">
+        <thead className="text-chatcn-fg-muted text-left text-xs">
           <tr>
             <th className="py-1.5 pr-4 font-medium">Attempt</th>
             <th className="py-1.5 pr-4 font-medium">At</th>
@@ -44,7 +44,7 @@ function Attempts({ d }: { d: DeliveryRow }) {
         </thead>
         <tbody>
           {d.attemptLog.map((a) => (
-            <tr key={a.attempt} className="border-border/60 border-t align-top">
+            <tr key={a.attempt} className="border-chatcn-border/60 border-t align-top">
               <td className="py-2 pr-4 tabular-nums">{a.attempt}</td>
               <td className="py-2 pr-4 whitespace-nowrap">{formatDateTime(a.attemptedAt)}</td>
               <td className="py-2 pr-4 tabular-nums">{a.statusCode ?? "—"}</td>
@@ -73,7 +73,7 @@ const columns = col.columns([
         aria-expanded={row.getIsExpanded()}
         aria-label={row.getIsExpanded() ? "Hide attempts" : "Show attempts"}
       >
-        <ChevronRight
+        <ChevronRightIcon
           className={cn("size-4 transition-transform", row.getIsExpanded() && "rotate-90")}
         />
       </Button>
@@ -108,10 +108,10 @@ const columns = col.columns([
           className="inline-flex max-w-64 items-center gap-1.5 whitespace-nowrap"
           title={`${d.channelName} (${type})`}
         >
-          <ChannelIcon type={d.channelType} className="text-muted-foreground size-4 shrink-0" />
+          <ChannelIcon type={d.channelType} className="text-chatcn-fg-muted size-4 shrink-0" />
           <span className="truncate">
             {d.channelName}
-            <span className="text-muted-foreground"> ({type})</span>
+            <span className="text-chatcn-fg-muted"> ({type})</span>
           </span>
         </span>
       );
@@ -126,7 +126,7 @@ const columns = col.columns([
           {getValue()}
         </span>
       ) : (
-        <span className="text-muted-foreground">—</span>
+        <span className="text-chatcn-fg-muted">—</span>
       ),
   }),
   col.accessor("summary", {
@@ -169,7 +169,7 @@ export function DeliveriesTable({ deliveries }: { deliveries: DeliveryRow[] }) {
     <div className="flex flex-col gap-3">
       <div className="flex justify-end">
         <Button variant="outline" size="sm" onClick={() => startRefresh(() => router.refresh())}>
-          <RefreshCw className={refreshing ? "animate-spin" : undefined} />
+          <RefreshCwIcon className={refreshing ? "animate-spin" : undefined} />
           Refresh
         </Button>
       </div>

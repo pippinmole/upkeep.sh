@@ -3,7 +3,12 @@
 
 import type { ReactTable } from "@tanstack/react-table";
 import type { ReactNode } from "react";
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronsLeftIcon,
+  ChevronsRightIcon,
+} from "@upkeep/ui/lib/chatcn-icons";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -30,7 +35,7 @@ export function DataTablePagination<TData extends object>({
   const pageCount = Math.max(table.getPageCount(), 1);
   if (total <= PAGE_SIZES[0] && pageIndex === 0) {
     return (
-      <p className="text-muted-foreground px-1 text-sm">
+      <p className="text-chatcn-fg-muted px-1 text-sm">
         {total} {total === 1 ? "row" : "rows"}
       </p>
     );
@@ -38,12 +43,12 @@ export function DataTablePagination<TData extends object>({
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-      <p className="text-muted-foreground text-sm">
+      <p className="text-chatcn-fg-muted text-sm">
         {total} {total === 1 ? "row" : "rows"}
       </p>
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2 text-sm">
-          <span className="text-muted-foreground hidden sm:inline">Rows per page</span>
+          <span className="text-chatcn-fg-muted hidden sm:inline">Rows per page</span>
           <Select value={String(pageSize)} onValueChange={(v) => table.setPageSize(Number(v))}>
             <SelectTrigger className="h-8 w-18" aria-label="Rows per page">
               <SelectValue />
@@ -66,28 +71,28 @@ export function DataTablePagination<TData extends object>({
             onClick={() => table.firstPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            <ChevronsLeft className="size-4" />
+            <ChevronsLeftIcon className="size-4" />
           </PageButton>
           <PageButton
             label="Previous page"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            <ChevronLeft className="size-4" />
+            <ChevronLeftIcon className="size-4" />
           </PageButton>
           <PageButton
             label="Next page"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            <ChevronRight className="size-4" />
+            <ChevronRightIcon className="size-4" />
           </PageButton>
           <PageButton
             label="Last page"
             onClick={() => table.lastPage()}
             disabled={!table.getCanLastPage()}
           >
-            <ChevronsRight className="size-4" />
+            <ChevronsRightIcon className="size-4" />
           </PageButton>
         </div>
       </div>

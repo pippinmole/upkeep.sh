@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRightIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -30,10 +30,10 @@ export function OverviewCard({
           <CardAction>
             <Link
               href={href}
-              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
+              className="text-chatcn-fg-muted hover:text-chatcn-fg inline-flex items-center gap-1 text-sm"
             >
               {linkLabel}
-              <ArrowRight className="size-3.5" aria-hidden />
+              <ArrowRightIcon className="size-3.5" aria-hidden />
             </Link>
           </CardAction>
         )}
@@ -44,5 +44,5 @@ export function OverviewCard({
 }
 
 export function Muted({ children }: { children: ReactNode }) {
-  return <p className="text-muted-foreground text-sm">{children}</p>;
+  return <p className="text-chatcn-fg-muted text-sm">{children}</p>;
 }

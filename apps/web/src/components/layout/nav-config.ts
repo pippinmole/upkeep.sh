@@ -1,15 +1,12 @@
 import {
-  BellRing,
-  Boxes,
-  Container,
-  FileChartColumn,
-  LayoutDashboard,
+  BellRingIcon,
+  LayoutGridIcon,
   type LucideIcon,
-  Package,
-  RadioTower,
-  Server,
-  ShieldAlert,
-} from "lucide-react";
+  PackageIcon,
+  ServerIcon,
+  ShieldAlertIcon,
+} from "@upkeep/ui/lib/chatcn-icons";
+import { Boxes, Container, FileChartColumn, RadioTower } from "lucide-react";
 
 import type { NavBadgeKey, NavBadgeTone, NavCounts, NavGroup } from "./types";
 
@@ -32,7 +29,7 @@ export interface NavConfigGroup {
 
 export const navConfig: NavConfigGroup[] = [
   {
-    items: [{ title: "Overview", url: "/dashboard", icon: LayoutDashboard }],
+    items: [{ title: "Overview", url: "/dashboard", icon: LayoutGridIcon }],
   },
   {
     title: "Security",
@@ -40,7 +37,7 @@ export const navConfig: NavConfigGroup[] = [
       {
         title: "Vulnerabilities",
         url: "/dashboard/vulnerabilities",
-        icon: ShieldAlert,
+        icon: ShieldAlertIcon,
         keywords: ["cve", "kev", "advisories", "findings"],
         badge: { key: "vulnsUrgent", tone: "critical" },
       },
@@ -54,7 +51,7 @@ export const navConfig: NavConfigGroup[] = [
       {
         title: "Hosts",
         url: "/dashboard/hosts",
-        icon: Server,
+        icon: ServerIcon,
         keywords: ["servers", "machines", "vps"],
         badge: { key: "staleHosts", tone: "warning" },
       },
@@ -64,7 +61,7 @@ export const navConfig: NavConfigGroup[] = [
         icon: Container,
         keywords: ["docker", "containers", "registry"],
       },
-      { title: "Packages", url: "/dashboard/packages", icon: Package },
+      { title: "Packages", url: "/dashboard/packages", icon: PackageIcon },
       // Last, so nothing jumps when it appears.
       {
         title: "Swarm",
@@ -81,7 +78,7 @@ export const navConfig: NavConfigGroup[] = [
       {
         title: "Alerts",
         url: "/dashboard/alerts",
-        icon: BellRing,
+        icon: BellRingIcon,
         keywords: ["firing", "notifications", "delivery log"],
         badge: { key: "firingAlerts", tone: "warning" },
       },

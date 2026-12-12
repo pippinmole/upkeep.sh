@@ -27,7 +27,7 @@ export default async function HostImagesPage({ params }: { params: Params }) {
         <h2 className="font-semibold">
           Images{" "}
           {rows.length > 0 && (
-            <span className="text-muted-foreground text-sm font-normal">
+            <span className="text-chatcn-fg-muted text-sm font-normal">
               {rows.length} images, {used} used by containers
             </span>
           )}

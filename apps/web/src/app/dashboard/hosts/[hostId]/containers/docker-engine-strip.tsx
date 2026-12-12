@@ -1,4 +1,4 @@
-import { Lock } from "lucide-react";
+import { LockIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { Badge } from "@/components/ui/badge";
 import type { HostDockerEngine } from "@/lib/queries-docker";
@@ -40,7 +40,7 @@ export function DockerEngineStrip({ engine }: { engine: HostDockerEngine }) {
         variant="warning"
         title="Autolock is on and this manager hasn't been unlocked: the engine reports no role or cluster until it is (last known values shown if any)."
       >
-        <Lock className="size-3" />
+        <LockIcon className="size-3" />
         Locked{engine.swarmRole ? ` ${engine.swarmRole}` : ""}
       </Badge>
     );
@@ -64,16 +64,16 @@ export function DockerEngineStrip({ engine }: { engine: HostDockerEngine }) {
   items.push({ label: "Swarm", value: swarm });
 
   return (
-    <div className="bg-card flex flex-wrap items-center gap-x-5 gap-y-1 rounded-lg border px-4 py-2 text-sm">
+    <div className="bg-chatcn-card flex flex-wrap items-center gap-x-5 gap-y-1 rounded-lg border px-4 py-2 text-sm">
       {items.map((it) => (
         <span key={it.label} className="inline-flex items-center gap-1.5" title={it.title}>
-          <span className="text-muted-foreground">{it.label}</span>
+          <span className="text-chatcn-fg-muted">{it.label}</span>
           <span className="font-medium">{it.value}</span>
         </span>
       ))}
       {engine.collectedAt && (
         <span
-          className="text-muted-foreground ml-auto text-xs"
+          className="text-chatcn-fg-muted ml-auto text-xs"
           title={formatDateTime(engine.collectedAt)}
         >
           Engine info from {relativeTime(engine.collectedAt)}

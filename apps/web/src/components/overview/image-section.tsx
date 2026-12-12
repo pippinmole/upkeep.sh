@@ -35,14 +35,14 @@ function imageName(img: OverviewImage): string {
 function MostVulnerable({ images }: { images: OverviewImage[] }) {
   if (images.length === 0) {
     return (
-      <p className="text-muted-foreground text-sm">
+      <p className="text-chatcn-fg-muted text-sm">
         No image a container uses has known vulnerabilities.
       </p>
     );
   }
   return (
     <div className="flex flex-col gap-1">
-      <h3 className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+      <h3 className="text-chatcn-fg-muted text-xs font-medium tracking-wide uppercase">
         Most vulnerable in use
       </h3>
       <ul className="divide-y">
@@ -66,7 +66,7 @@ function MostVulnerable({ images }: { images: OverviewImage[] }) {
                 >
                   {imageName(img)}
                 </Link>
-                <span className="text-muted-foreground text-xs">
+                <span className="text-chatcn-fg-muted text-xs">
                   {platformLabel(img.key)}
                   {img.tags.length > 1 && ` · +${plural(img.tags.length - 1, "tag", "tags")}`}
                 </span>
@@ -77,12 +77,12 @@ function MostVulnerable({ images }: { images: OverviewImage[] }) {
                 hasRepoDigest={img.hasRepoDigest}
                 href={href}
               />
-              <ul className="text-muted-foreground min-w-0 text-sm">
+              <ul className="text-chatcn-fg-muted min-w-0 text-sm">
                 {shownHosts.map((h) => (
                   <li key={h.hostId} className="truncate">
                     <Link
                       href={`/dashboard/hosts/${h.hostId}`}
-                      className="text-foreground hover:underline"
+                      className="text-chatcn-fg hover:underline"
                     >
                       {h.label || h.hostname}
                     </Link>
@@ -114,9 +114,9 @@ function CoverageLine({ s }: { s: ImageOverviewStats }) {
   ].filter((p): p is string => typeof p === "string");
   if (parts.length === 0) return null;
   return (
-    <p className="text-muted-foreground text-sm">
+    <p className="text-chatcn-fg-muted text-sm">
       Not scored: {parts.join(", ")}.{" "}
-      <Link href={IMAGES} className="text-foreground hover:underline">
+      <Link href={IMAGES} className="text-chatcn-fg hover:underline">
         See Images
       </Link>
     </p>
@@ -142,7 +142,7 @@ export function ContainerImagesSection({
         <CardAction>
           <Link
             href={IMAGES}
-            className="text-muted-foreground hover:text-foreground text-sm hover:underline"
+            className="text-chatcn-fg-muted hover:text-chatcn-fg text-sm hover:underline"
           >
             All images
           </Link>
@@ -167,19 +167,19 @@ export function ContainerImagesSection({
               <div className="flex flex-col gap-1">
                 <p className="text-3xl font-semibold tabular-nums">
                   {s.vulnerable}
-                  <span className="text-muted-foreground text-base font-normal">
+                  <span className="text-chatcn-fg-muted text-base font-normal">
                     {" "}
                     of {plural(s.scored, "image", "images")} vulnerable
                   </span>
                 </p>
-                <p className="text-muted-foreground text-sm">
+                <p className="text-chatcn-fg-muted text-sm">
                   <Link href={`${VULNS}?kind=image`} className="hover:underline">
                     {plural(f.open, "open finding", "open findings")}
                   </Link>{" "}
                   on {plural(f.hosts, "host", "hosts")}
                 </p>
                 {f.kev > 0 && (
-                  <p className="text-muted-foreground flex items-center gap-2 text-sm">
+                  <p className="text-chatcn-fg-muted flex items-center gap-2 text-sm">
                     <Link href={`${VULNS}?kind=image&kev=1`}>
                       <KevBadge count={f.kev} />
                     </Link>{" "}
@@ -188,7 +188,7 @@ export function ContainerImagesSection({
                 )}
               </div>
               {f.open === 0 ? (
-                <p className="text-muted-foreground text-sm">No open image findings.</p>
+                <p className="text-chatcn-fg-muted text-sm">No open image findings.</p>
               ) : (
                 <SeverityBars
                   counts={f.bySeverity}

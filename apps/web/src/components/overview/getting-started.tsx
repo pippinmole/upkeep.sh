@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckCircle2, Circle, Loader2 } from "lucide-react";
+import { CircleCheckIcon, CircleIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 
@@ -134,7 +135,7 @@ export function GettingStarted({ state }: { state: OnboardingState }) {
           aria-valuemin={0}
           aria-valuemax={STEPS.length}
           aria-valuenow={done}
-          className="bg-muted h-1.5 overflow-hidden rounded-full"
+          className="bg-chatcn-fill h-1.5 overflow-hidden rounded-full"
         >
           <div
             className="bg-success h-full rounded-full transition-[width]"
@@ -150,26 +151,23 @@ export function GettingStarted({ state }: { state: OnboardingState }) {
             return (
               <li key={s.key} className="flex items-start gap-3">
                 {isDone ? (
-                  <CheckCircle2 className="text-success mt-0.5 size-5 shrink-0" aria-hidden />
+                  <CircleCheckIcon className="text-success mt-0.5 size-5 shrink-0" aria-hidden />
                 ) : inProgress ? (
-                  <Loader2
-                    className="text-muted-foreground mt-0.5 size-5 shrink-0 animate-spin motion-reduce:animate-none"
-                    aria-hidden
-                  />
+                  <Spinner className="text-chatcn-fg-muted mt-0.5 size-5 shrink-0" />
                 ) : (
-                  <Circle className="text-muted-foreground mt-0.5 size-5 shrink-0" aria-hidden />
+                  <CircleIcon className="text-chatcn-fg-muted mt-0.5 size-5 shrink-0" aria-hidden />
                 )}
                 <div className="flex min-w-0 flex-col gap-1">
-                  <p className={cn("text-sm font-medium", isDone && "text-muted-foreground")}>
+                  <p className={cn("text-sm font-medium", isDone && "text-chatcn-fg-muted")}>
                     {s.title}
                     {s.optional && (
-                      <span className="text-muted-foreground font-normal"> (optional)</span>
+                      <span className="text-chatcn-fg-muted font-normal"> (optional)</span>
                     )}
                     <span className="sr-only">
                       {isDone ? " (done)" : inProgress ? " (waiting)" : " (to do)"}
                     </span>
                   </p>
-                  {!isDone && <p className="text-muted-foreground text-sm">{s.description}</p>}
+                  {!isDone && <p className="text-chatcn-fg-muted text-sm">{s.description}</p>}
                   {isNext && !inProgress && (
                     <Button asChild size="sm" className="mt-1 self-start">
                       <Link href={s.action.href}>{s.action.label}</Link>

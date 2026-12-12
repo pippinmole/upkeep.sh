@@ -2,17 +2,18 @@
 "use no memo";
 
 import type { ReactTable } from "@tanstack/react-table";
-import { Settings2 } from "lucide-react";
+import { Settings2Icon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuLabel,
+  MenuSeparator,
+  MenuTrigger,
+} from "@upkeep/ui/components/chatcn/menu";
 
 import type { DataTableFeatures } from "./features";
 
@@ -27,31 +28,32 @@ export function DataTableViewOptions<TData extends object>({
   if (columns.length === 0) return null;
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        {/* Icon-only below lg; the aria-label matches the visible text. */}
-        <Button variant="outline" size="sm" className="ml-auto h-9" aria-label="Columns">
-          <Settings2 className="size-4" />
-          <span className="hidden lg:inline">Columns</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-44">
-        <DropdownMenuLabel>Toggle columns</DropdownMenuLabel>
-        <DropdownMenuSeparator />
+    <Menu>
+      {/* Icon-only below lg; the aria-label matches the visible text. */}
+      <MenuTrigger
+        render={<Button variant="outline" size="sm" className="ml-auto h-9" aria-label="Columns" />}
+      >
+        <Settings2Icon className="size-4" />
+        <span className="hidden lg:inline">Columns</span>
+      </MenuTrigger>
+      <MenuContent align="end" className="w-44">
+        <MenuGroup>
+          <MenuLabel>Toggle columns</MenuLabel>
+        </MenuGroup>
+        <MenuSeparator />
         {columns.map((column) => {
           const header = column.columnDef.header;
           return (
-            <DropdownMenuCheckboxItem
+            <MenuCheckboxItem
               key={column.id}
               checked={column.getIsVisible()}
               onCheckedChange={(on) => column.toggleVisibility(on === true)}
-              onSelect={(e) => e.preventDefault()}
             >
               {typeof header === "string" ? header : column.id}
-            </DropdownMenuCheckboxItem>
+            </MenuCheckboxItem>
           );
         })}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </MenuContent>
+    </Menu>
   );
 }

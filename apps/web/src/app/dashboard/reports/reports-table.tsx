@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckCircle2, Loader2, MoreHorizontal, Plus, Send } from "lucide-react";
+import { CircleCheckIcon, EllipsisIcon, PlusIcon, SendIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 
@@ -19,12 +20,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@upkeep/ui/components/chatcn/menu";
 import type { ChannelRow } from "@/lib/queries-notifications";
 import type { ScheduleRow } from "@/lib/queries-reports";
 import { cadenceSummary, formatRunAt, NEXT_RUN_PENDING } from "@/lib/report-schedules";
@@ -63,14 +64,14 @@ function SendNowDialog({
         </DialogHeader>
         {state.pending ? (
           <p className="flex items-center gap-2 text-sm">
-            <Loader2 className="size-4 animate-spin" /> Queuing…
+            <Spinner className="size-4" /> Queuing…
           </p>
         ) : state.error ? (
-          <p className="text-destructive text-sm">{state.error}</p>
+          <p className="text-chatcn-red text-sm">{state.error}</p>
         ) : (
           <div className="flex flex-col gap-2 text-sm">
             <p className="flex items-center gap-2 font-medium">
-              <CheckCircle2 className="text-success size-4" />
+              <CircleCheckIcon className="text-success size-4" />
               Report queued; it&apos;ll appear under{" "}
               <Link
                 href={scheduleReportsHref(schedule.id)}
@@ -81,7 +82,7 @@ function SendNowDialog({
               in a few seconds.
             </p>
             {schedule.channels.length === 0 && (
-              <p className="text-muted-foreground">
+              <p className="text-chatcn-fg-muted">
                 This schedule has no channels left, so the report is stored but not sent anywhere.
               </p>
             )}
@@ -125,7 +126,7 @@ function SendNowButtonControl({ schedule }: { schedule: Pick<ScheduleRow, "id" |
   return (
     <>
       <Button variant="outline" onClick={send}>
-        <Send />
+        <SendIcon />
         Send now
       </Button>
       {dialog}
@@ -142,33 +143,35 @@ function ScheduleActionsControl({ schedule, ctx }: { schedule: ScheduleRow; ctx:
   const { send, dialog } = useSendNow(schedule);
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="size-8" aria-label="Schedule actions">
-            <MoreHorizontal className="size-4" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={send}>Send now</DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link href={scheduleReportsHref(schedule.id)}>Past reports</Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => setEditing(true)}>Edit</DropdownMenuItem>
-          <DropdownMenuItem
-            onSelect={() =>
+      <Menu>
+        <MenuTrigger
+          render={
+            <Button variant="ghost" size="icon" className="size-8" aria-label="Schedule actions" />
+          }
+        >
+          <EllipsisIcon className="size-4" />
+        </MenuTrigger>
+        <MenuContent align="end">
+          <MenuItem onClick={send}>Send now</MenuItem>
+          <MenuItem render={<Link href={scheduleReportsHref(schedule.id)} />}>
+            Past reports
+          </MenuItem>
+          <MenuItem onClick={() => setEditing(true)}>Edit</MenuItem>
+          <MenuItem
+            onClick={() =>
               startToggle(async () => {
                 await setReportScheduleEnabled(schedule.id, !schedule.enabled);
               })
             }
           >
             {schedule.enabled ? "Disable" : "Enable"}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem className="text-destructive" onSelect={() => setDeleting(true)}>
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem className="text-chatcn-red" onClick={() => setDeleting(true)}>
             Delete
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </MenuItem>
+        </MenuContent>
+      </Menu>
       {editing && (
         <ScheduleDialog
           key={schedule.id}
@@ -215,7 +218,7 @@ function makeColumns(ctx: Ctx) {
     col.accessor((s) => s.channels.map((c) => c.name).join(", "), {
       id: "channels",
       header: ({ column }) => <DataTableColumnHeader column={column} title="Channels" />,
-      cell: ({ getValue }) => getValue() || <span className="text-muted-foreground">None</span>,
+      cell: ({ getValue }) => getValue() || <span className="text-chatcn-fg-muted">None</span>,
     }),
     col.accessor("enabled", {
       header: ({ column }) => <DataTableColumnHeader column={column} title="Status" />,
@@ -226,10 +229,10 @@ function makeColumns(ctx: Ctx) {
       header: ({ column }) => <DataTableColumnHeader column={column} title="Next run" />,
       cell: ({ row }) => {
         const s = row.original;
-        if (!s.enabled) return <span className="text-muted-foreground">—</span>;
+        if (!s.enabled) return <span className="text-chatcn-fg-muted">—</span>;
         return (
           <span
-            className={s.nextRunAt ? "whitespace-nowrap" : "text-muted-foreground"}
+            className={s.nextRunAt ? "whitespace-nowrap" : "text-chatcn-fg-muted"}
             title={
               s.nextRunAt ? formatDateTime(s.nextRunAt) : "The worker works it out within a minute"
             }
@@ -244,7 +247,7 @@ function makeColumns(ctx: Ctx) {
       header: ({ column }) => <DataTableColumnHeader column={column} title="Last run" />,
       cell: ({ row }) => {
         const s = row.original;
-        if (!s.lastRunAt) return <span className="text-muted-foreground">Never</span>;
+        if (!s.lastRunAt) return <span className="text-chatcn-fg-muted">Never</span>;
         const when = relativeTime(s.lastRunAt);
         return s.latestReportId ? (
           <Link
@@ -276,7 +279,7 @@ function AddScheduleButtonControl(ctx: Ctx) {
     <>
       <span title={noChannels ? "Add a channel first" : undefined} className="inline-flex">
         <Button onClick={() => setOpen(true)} disabled={noChannels}>
-          <Plus />
+          <PlusIcon />
           New schedule
         </Button>
       </span>

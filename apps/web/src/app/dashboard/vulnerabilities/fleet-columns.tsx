@@ -22,7 +22,7 @@ import { formatDate, formatDateTime } from "@/lib/time";
 
 const col = dataTableColumnHelper<FleetVulnRow>();
 
-const dash = <span className="text-muted-foreground">—</span>;
+const dash = <span className="text-chatcn-fg-muted">—</span>;
 
 export function fleetColumns(status: "open" | "resolved") {
   const resolved = status === "resolved";
@@ -43,7 +43,7 @@ export function fleetColumns(status: "open" | "resolved") {
             </Link>
             {r.description && (
               <p
-                className="text-muted-foreground line-clamp-2 text-xs whitespace-normal"
+                className="text-chatcn-fg-muted line-clamp-2 text-xs whitespace-normal"
                 title={r.description}
               >
                 {r.description}
@@ -112,7 +112,7 @@ export function fleetColumns(status: "open" | "resolved") {
             {r.affectedHosts}
             {r.previousHosts > 0 && (
               <span
-                className="text-muted-foreground block text-xs"
+                className="text-chatcn-fg-muted block text-xs"
                 title="Hosts where this vulnerability was found and has since been resolved"
               >
                 +{r.previousHosts} {r.previousHosts === 1 ? "host" : "hosts"} resolved
@@ -130,7 +130,7 @@ export function fleetColumns(status: "open" | "resolved") {
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title={resolved ? "Resolved" : "First seen"} />
       ),
-      meta: { className: "text-muted-foreground whitespace-nowrap" },
+      meta: { className: "text-chatcn-fg-muted whitespace-nowrap" },
       cell: ({ getValue }) => {
         const at = getValue();
         return at ? <span title={formatDateTime(at)}>{formatDate(at)}</span> : dash;

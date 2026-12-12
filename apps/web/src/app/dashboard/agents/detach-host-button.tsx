@@ -18,7 +18,7 @@ function DetachHostButtonControl({ agent, host }: { agent: AgentWithHosts; host:
       <Button
         variant="ghost"
         size="sm"
-        className="text-muted-foreground h-7"
+        className="text-chatcn-fg-muted h-7"
         onClick={() => setOpen(true)}
       >
         <Unlink className="size-3.5" />

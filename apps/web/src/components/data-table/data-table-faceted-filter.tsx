@@ -2,19 +2,20 @@
 "use no memo";
 
 import type { Column } from "@tanstack/react-table";
-import { PlusCircle } from "lucide-react";
+import { CirclePlusIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuItem,
+  MenuLabel,
+  MenuSeparator,
+  MenuTrigger,
+} from "@upkeep/ui/components/chatcn/menu";
 
 import type { DataTableFeatures } from "./features";
 
@@ -43,50 +44,47 @@ export function DataTableFacetedFilter<TData extends object>({
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="h-9 border-dashed">
-          <PlusCircle className="size-4" />
-          {title}
-          {selected.size > 0 && (
-            <Badge variant="secondary" className="ml-1 rounded-sm px-1 font-normal">
-              {selected.size > 2
-                ? `${selected.size} selected`
-                : options
-                    .filter((o) => selected.has(o.value))
-                    .map((o) => o.label)
-                    .join(", ")}
-            </Badge>
-          )}
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-52">
-        <DropdownMenuLabel>{title}</DropdownMenuLabel>
-        <DropdownMenuSeparator />
+    <Menu>
+      <MenuTrigger render={<Button variant="outline" size="sm" className="h-9 border-dashed" />}>
+        <CirclePlusIcon className="size-4" />
+        {title}
+        {selected.size > 0 && (
+          <Badge variant="secondary" className="ml-1 rounded-sm px-1 font-normal">
+            {selected.size > 2
+              ? `${selected.size} selected`
+              : options
+                  .filter((o) => selected.has(o.value))
+                  .map((o) => o.label)
+                  .join(", ")}
+          </Badge>
+        )}
+      </MenuTrigger>
+      <MenuContent align="start" className="w-52">
+        <MenuGroup>
+          <MenuLabel>{title}</MenuLabel>
+        </MenuGroup>
+        <MenuSeparator />
         {options.map((o) => (
-          <DropdownMenuCheckboxItem
+          <MenuCheckboxItem
             key={o.value}
             checked={selected.has(o.value)}
             onCheckedChange={(on) => toggle(o.value, on === true)}
-            onSelect={(e) => e.preventDefault()}
           >
             <span className="flex-1">{o.label}</span>
             {counts && (
-              <span className="text-muted-foreground ml-auto font-mono text-xs">
+              <span className="text-chatcn-fg-muted ml-auto font-mono text-xs">
                 {counts.get(o.value) ?? 0}
               </span>
             )}
-          </DropdownMenuCheckboxItem>
+          </MenuCheckboxItem>
         ))}
         {selected.size > 0 && (
           <>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={() => column.setFilterValue(undefined)}>
-              Clear filter
-            </DropdownMenuItem>
+            <MenuSeparator />
+            <MenuItem onClick={() => column.setFilterValue(undefined)}>Clear filter</MenuItem>
           </>
         )}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </MenuContent>
+    </Menu>
   );
 }

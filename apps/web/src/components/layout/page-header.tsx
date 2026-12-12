@@ -81,11 +81,11 @@ export function PageHeader({
             {badges && <div className="flex flex-wrap items-center gap-1.5">{badges}</div>}
           </div>
           {meta && (
-            <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            <div className="text-chatcn-fg-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
               {meta}
             </div>
           )}
-          {description && <div className="text-muted-foreground text-sm">{description}</div>}
+          {description && <div className="text-chatcn-fg-muted text-sm">{description}</div>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2 sm:ml-auto">{actions}</div>}
       </div>
@@ -129,5 +129,5 @@ export function SectionDescription({
   children: ReactNode;
   className?: string;
 }) {
-  return <div className={cn("text-muted-foreground max-w-3xl text-sm", className)}>{children}</div>;
+  return <div className={cn("text-chatcn-fg-muted max-w-3xl text-sm", className)}>{children}</div>;
 }

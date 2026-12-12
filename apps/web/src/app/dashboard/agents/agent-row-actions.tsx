@@ -1,19 +1,20 @@
 "use client";
 
-import { Ban, KeyRound, MoreHorizontal } from "lucide-react";
+import { BanIcon, KeyRoundIcon, EllipsisIcon } from "@upkeep/ui/lib/chatcn-icons";
 import { useState } from "react";
 
 import { requestAgentRotation, revokeAgent } from "@/app/dashboard/manage-actions";
 import { ActionDialog } from "@/components/action-dialog";
 import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuContent,
+  MenuGroup,
+  MenuItem,
+  MenuLabel,
+  MenuSeparator,
+  MenuTrigger,
+} from "@upkeep/ui/components/chatcn/menu";
 import type { AgentWithHosts } from "@/lib/queries";
 import { formatDate } from "@/lib/time";
 import { adminOnly } from "@/components/viewer-context";
@@ -27,37 +28,41 @@ function AgentRowActionsControl({ agent }: { agent: AgentWithHosts }) {
 
   return (
     <>
-      <DropdownMenu modal={false}>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-7"
-            aria-label={`Actions for ${agent.name}`}
-          >
-            <MoreHorizontal className="size-4" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-52">
-          <DropdownMenuLabel className="truncate">{agent.name}</DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
+      <Menu modal={false}>
+        <MenuTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-7"
+              aria-label={`Actions for ${agent.name}`}
+            />
+          }
+        >
+          <EllipsisIcon className="size-4" />
+        </MenuTrigger>
+        <MenuContent align="end" className="w-52">
+          <MenuGroup>
+            <MenuLabel className="truncate">{agent.name}</MenuLabel>
+          </MenuGroup>
+          <MenuSeparator />
+          <MenuItem
             disabled={revoked || !!agent.rotateRequestedAt}
-            onSelect={() => setDialog("rotate")}
+            onClick={() => setDialog("rotate")}
           >
-            <KeyRound />
+            <KeyRoundIcon />
             {agent.rotateRequestedAt ? "Rotation pending" : "Rotate credentials"}
-          </DropdownMenuItem>
-          <DropdownMenuItem
+          </MenuItem>
+          <MenuItem
             disabled={revoked}
-            onSelect={() => setDialog("revoke")}
-            className="text-destructive focus:text-destructive"
+            onClick={() => setDialog("revoke")}
+            className="text-chatcn-red data-[highlighted]:text-chatcn-red [&>svg]:text-chatcn-red!"
           >
-            <Ban />
+            <BanIcon />
             Revoke agent
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </MenuItem>
+        </MenuContent>
+      </Menu>
 
       <ActionDialog
         open={dialog === "rotate"}

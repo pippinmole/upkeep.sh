@@ -2,7 +2,7 @@
 "use no memo";
 
 import type { ReactTable } from "@tanstack/react-table";
-import { Search, X } from "lucide-react";
+import { SearchIcon, XIcon } from "@upkeep/ui/lib/chatcn-icons";
 import { useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -73,7 +73,7 @@ export function DataTableToolbar<TData extends object>({
     <div className="flex flex-wrap items-center gap-2">
       {searchPlaceholder !== undefined && (
         <div className="relative w-full sm:w-64">
-          <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
+          <SearchIcon className="text-chatcn-fg-muted pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
           <Input
             type="search"
             value={text}
@@ -99,7 +99,7 @@ export function DataTableToolbar<TData extends object>({
       {filtered && (
         <Button variant="ghost" size="sm" className="h-9" onClick={reset}>
           Reset
-          <X className="size-4" />
+          <XIcon className="size-4" />
         </Button>
       )}
       <DataTableViewOptions table={table} />

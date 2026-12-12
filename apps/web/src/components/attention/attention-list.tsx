@@ -1,4 +1,4 @@
-import { CheckCircle2, ChevronRight } from "lucide-react";
+import { CircleCheckIcon, ChevronRightIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 
 import type { AttentionItem } from "@/lib/attention/types";
@@ -24,7 +24,7 @@ function AttentionRow({ item: it }: { item: AttentionItem }) {
   return (
     <Link
       href={it.href}
-      className="hover:bg-accent/50 focus-visible:ring-ring flex items-center gap-3 rounded-md px-3 py-2.5 transition-colors focus-visible:ring-2 focus-visible:outline-hidden"
+      className="hover:bg-chatcn-fill-hover/50 focus-visible:ring-chatcn-fg-subtle flex items-center gap-3 rounded-md px-3 py-2.5 transition-colors focus-visible:ring-2 focus-visible:outline-hidden"
     >
       <AttentionIcon icon={it.icon} tone={it.tone} />
       <span className="flex min-w-0 flex-1 flex-col">
@@ -34,14 +34,14 @@ function AttentionRow({ item: it }: { item: AttentionItem }) {
             {it.subject}
           </span>
         )}
-        <span className="text-muted-foreground text-xs">{it.why}</span>
+        <span className="text-chatcn-fg-muted text-xs">{it.why}</span>
       </span>
       {it.count !== null && (
         <span className="text-lg font-semibold tabular-nums">
           {it.count.toLocaleString("en-US")}
         </span>
       )}
-      <ChevronRight className="text-muted-foreground size-4 shrink-0" aria-hidden />
+      <ChevronRightIcon className="text-chatcn-fg-muted size-4 shrink-0" aria-hidden />
     </Link>
   );
 }
@@ -50,11 +50,11 @@ function AllClear() {
   return (
     <div className="flex items-center gap-3 rounded-md px-3 py-2.5">
       <span className="bg-success/10 text-success-fg flex size-8 shrink-0 items-center justify-center rounded-md">
-        <CheckCircle2 className="size-4" aria-hidden />
+        <CircleCheckIcon className="size-4" aria-hidden />
       </span>
       <div>
         <p className="text-sm font-medium">All clear</p>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-chatcn-fg-muted text-sm">
           No exploited or fixable critical vulnerabilities, silent hosts, pending reboots, failing
           collectors or end-of-life releases.
         </p>

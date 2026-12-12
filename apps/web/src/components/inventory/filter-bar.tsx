@@ -2,7 +2,7 @@
 
 import Form from "next/form";
 import Link from "next/link";
-import { Search, X } from "lucide-react";
+import { SearchIcon, XIcon } from "@upkeep/ui/lib/chatcn-icons";
 import { useRef } from "react";
 
 import { clearFiltersHref } from "@/components/inventory/no-matches";
@@ -68,7 +68,7 @@ export function FilterBar({
   return (
     <Form ref={formRef} action={action} className="flex flex-wrap items-center gap-2">
       <div className="relative w-full sm:w-64">
-        <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
+        <SearchIcon className="text-chatcn-fg-muted pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
         <Input
           name="q"
           type="search"
@@ -136,7 +136,7 @@ export function FilterBar({
         </Select>
       )}
       {at && (
-        <label className="text-muted-foreground flex items-center gap-2 text-sm">
+        <label className="text-chatcn-fg-muted flex items-center gap-2 text-sm">
           As of
           <Input
             name="at"
@@ -151,9 +151,9 @@ export function FilterBar({
         Apply
       </Button>
       {filtered && (
-        <Button asChild variant="ghost" className="text-muted-foreground">
+        <Button asChild variant="ghost" className="text-chatcn-fg-muted">
           <Link href={clearFiltersHref(action, hidden)}>
-            <X aria-hidden />
+            <XIcon aria-hidden />
             Clear
           </Link>
         </Button>

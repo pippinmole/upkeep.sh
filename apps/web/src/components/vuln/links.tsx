@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLinkIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 
 import { advisoryUrl } from "@/lib/severity";
@@ -21,13 +21,13 @@ export function AdvisoryLinks({ ids, className }: { ids: string[]; className?: s
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-0.5 underline-offset-4 hover:underline"
+            className="text-chatcn-fg-muted hover:text-chatcn-fg inline-flex items-center gap-0.5 underline-offset-4 hover:underline"
           >
             {id}
-            <ExternalLink className="size-3" />
+            <ExternalLinkIcon className="size-3" />
           </a>
         ) : (
-          <span key={id} className="text-muted-foreground">
+          <span key={id} className="text-chatcn-fg-muted">
             {id}
           </span>
         );
@@ -47,7 +47,7 @@ export function SegmentedLinks({
   return (
     <nav
       aria-label={label}
-      className="bg-muted text-muted-foreground inline-flex h-9 w-fit items-center rounded-lg p-[3px]"
+      className="bg-chatcn-fill text-chatcn-fg-muted inline-flex h-9 w-fit items-center rounded-lg p-[3px]"
     >
       {items.map((it) => (
         <Link
@@ -56,7 +56,7 @@ export function SegmentedLinks({
           aria-current={it.active ? "page" : undefined}
           className={cn(
             "inline-flex h-full items-center rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors",
-            it.active ? "bg-background text-foreground shadow-sm" : "hover:text-foreground",
+            it.active ? "bg-chatcn-bg text-chatcn-fg shadow-chatcn-sm" : "hover:text-chatcn-fg",
           )}
         >
           {it.label}

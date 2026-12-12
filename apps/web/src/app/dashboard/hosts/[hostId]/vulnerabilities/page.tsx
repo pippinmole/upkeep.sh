@@ -1,4 +1,5 @@
-import { Container, Package, ShieldCheck } from "lucide-react";
+import { PackageIcon, ShieldCheckIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Container } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -112,13 +113,13 @@ export default async function HostVulnerabilitiesPage({
       {status === "open" && !filtered && noneOpen ? (
         host.inventory.length === 0 ? (
           <EmptyState
-            icon={Package}
+            icon={PackageIcon}
             title="No package inventory yet"
             description="Vulnerabilities are matched against the host's installed packages. They appear once the agent reports its first package inventory."
           />
         ) : (
           <EmptyState
-            icon={ShieldCheck}
+            icon={ShieldCheckIcon}
             title="No open vulnerabilities"
             description="No installed package on this host, or in the images its containers run, matches a known vulnerability."
           />
@@ -164,7 +165,7 @@ function KindLine({
   status: "open" | "resolved";
   href: (set: Record<string, string | null>) => string;
 }) {
-  const Icon = kind === "image" ? Container : Package;
+  const Icon = kind === "image" ? Container : PackageIcon;
   const n = status === "open" ? summary.open : summary.resolved;
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
@@ -172,7 +173,7 @@ function KindLine({
         href={href({ kind, severity: null, kev: null })}
         className="inline-flex items-center gap-1.5 hover:underline"
       >
-        <Icon className="text-muted-foreground size-4" aria-hidden />
+        <Icon className="text-chatcn-fg-muted size-4" aria-hidden />
         <span className="font-medium">{VULN_KIND_LABEL[kind]}</span>
         <span className="tabular-nums">
           {n} {status}
@@ -196,7 +197,7 @@ function KindLine({
           )}
         </span>
       )}
-      <span className="text-muted-foreground text-xs">
+      <span className="text-chatcn-fg-muted text-xs">
         {kind === "image"
           ? "fixed by rebuilding or re-pulling the image"
           : "fixed by upgrading the host"}

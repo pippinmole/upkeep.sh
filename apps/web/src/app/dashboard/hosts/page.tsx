@@ -1,4 +1,4 @@
-import { Server } from "lucide-react";
+import { ServerIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -52,7 +52,7 @@ export default async function HostsPage() {
 
       {empty ? (
         <EmptyState
-          icon={Server}
+          icon={ServerIcon}
           size="page"
           title="No hosts yet"
           description="A host is a machine you monitor, reported by an agent. Install the agent on the machine, or let an agent you already run reach it over SSH."

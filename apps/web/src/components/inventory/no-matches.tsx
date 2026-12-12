@@ -14,9 +14,9 @@ export function clearFiltersHref(action: string, hidden?: Record<string, string 
 // inventory, which gets an EmptyState).
 export function NoMatches({ things, clearHref }: { things: string; clearHref: string }) {
   return (
-    <p className="text-muted-foreground text-sm">
+    <p className="text-chatcn-fg-muted text-sm">
       No {things} match these filters.{" "}
-      <Link href={clearHref} className="text-foreground underline underline-offset-4">
+      <Link href={clearHref} className="text-chatcn-fg underline underline-offset-4">
         Clear filters
       </Link>
     </p>

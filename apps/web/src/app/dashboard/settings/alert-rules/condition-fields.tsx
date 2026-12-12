@@ -86,7 +86,7 @@ export function ConditionFields({
           </div>
         )}
       </div>
-      {property && <p className="text-muted-foreground text-xs">{property.description}</p>}
+      {property && <p className="text-chatcn-fg-muted text-xs">{property.description}</p>}
 
       {operator && operator.value.kind !== "none" && (
         <ValueField
@@ -121,7 +121,7 @@ export function ConditionFields({
                   ))}
                 </SelectContent>
               </Select>
-              {o.help && <p className="text-muted-foreground text-xs">{o.help}</p>}
+              {o.help && <p className="text-chatcn-fg-muted text-xs">{o.help}</p>}
               <Err msg={errors[`condition.options.${o.key}`]} />
             </div>
           ))}
@@ -177,7 +177,7 @@ function ValueField({
         />
       )}
       {(v.help || hint) && (
-        <p className="text-muted-foreground text-xs">{[v.help, hint].filter(Boolean).join(" ")}</p>
+        <p className="text-chatcn-fg-muted text-xs">{[v.help, hint].filter(Boolean).join(" ")}</p>
       )}
       <Err msg={error} />
     </div>

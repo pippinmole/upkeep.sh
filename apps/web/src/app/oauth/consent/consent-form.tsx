@@ -1,6 +1,7 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
+
 import { useActionState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,7 @@ export function ConsentForm({ oauthQuery }: { oauthQuery: string }) {
     <form action={action} className="flex flex-col gap-3">
       <input type="hidden" name="oauth_query" value={oauthQuery} />
       {state.error && (
-        <p role="alert" className="text-destructive text-sm">
+        <p role="alert" className="text-chatcn-red text-sm">
           {state.error}
         </p>
       )}
@@ -31,7 +32,7 @@ export function ConsentForm({ oauthQuery }: { oauthQuery: string }) {
           Deny
         </Button>
         <Button type="submit" name="decision" value="allow" className="flex-1" disabled={pending}>
-          {pending && <Loader2 className="animate-spin" />}
+          {pending && <Spinner />}
           Allow
         </Button>
       </div>

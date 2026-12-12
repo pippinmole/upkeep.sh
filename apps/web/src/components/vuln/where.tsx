@@ -1,4 +1,5 @@
-import { Container, Package } from "lucide-react";
+import { PackageIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Container } from "lucide-react";
 import Link from "next/link";
 
 import { EcosystemIcon } from "@/components/brand";
@@ -14,9 +15,9 @@ import { NoFixBadge } from "./badges";
 // image). Server-safe: used from Server and Client Components.
 
 export function KindBadge({ kind }: { kind: VulnKind }) {
-  const Icon = kind === "image" ? Container : Package;
+  const Icon = kind === "image" ? Container : PackageIcon;
   return (
-    <Badge variant="outline" className="text-muted-foreground gap-1 font-normal whitespace-nowrap">
+    <Badge variant="outline" className="text-chatcn-fg-muted gap-1 font-normal whitespace-nowrap">
       <Icon aria-hidden />
       {kind === "image" ? "Image" : "Host package"}
     </Badge>
@@ -59,13 +60,13 @@ export function ImageWhereCell({
       >
         {imageName(image)}
       </Link>
-      <span className="text-muted-foreground text-xs">
+      <span className="text-chatcn-fg-muted text-xs">
         {platformLabel(image)}
         {more > 0 && ` · +${more} more ${more === 1 ? "tag" : "tags"}`}
       </span>
       {image.containers.length > 0 && (
         <span
-          className="text-muted-foreground line-clamp-2 text-xs whitespace-normal"
+          className="text-chatcn-fg-muted line-clamp-2 text-xs whitespace-normal"
           title={image.containers.join(", ")}
         >
           {image.containers.length === 1 ? "container" : "containers"} {image.containers.join(", ")}
@@ -104,7 +105,7 @@ export function ImageOriginLine({ origin }: { origin: ImageOrigin }) {
   const lang = LANGUAGE_NAMES[origin.ecosystem] ?? origin.ecosystem;
   const paths = distro ? [] : origin.paths;
   return (
-    <span className="text-muted-foreground flex max-w-64 items-start gap-1 text-xs">
+    <span className="text-chatcn-fg-muted flex max-w-64 items-start gap-1 text-xs">
       <EcosystemIcon ecosystem={origin.ecosystem} size={12} className="mt-0.5 shrink-0" />
       {distro ?? (
         <span className="flex min-w-0 flex-col" title={paths.join("\n") || undefined}>
@@ -145,7 +146,7 @@ export function ImageFixCell({
       )}
       {fixed.map((f) => (
         <div key={f.sourcePackage} className="flex flex-col items-start gap-0.5">
-          <span className="text-muted-foreground text-xs">
+          <span className="text-chatcn-fg-muted text-xs">
             {f.sourcePackage} fixed in <span className="font-mono">{f.fixedVersion}</span>
           </span>
           {f.origin && <ImageOriginLine origin={f.origin} />}
@@ -157,7 +158,7 @@ export function ImageFixCell({
           f.origin && (
             <div key={f.sourcePackage} className="flex flex-col items-start gap-0.5">
               {fixes.length > 1 && (
-                <span className="text-muted-foreground text-xs">{f.sourcePackage}</span>
+                <span className="text-chatcn-fg-muted text-xs">{f.sourcePackage}</span>
               )}
               <ImageOriginLine origin={f.origin} />
             </div>

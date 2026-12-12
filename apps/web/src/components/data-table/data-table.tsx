@@ -155,7 +155,7 @@ export function DataTable<TData extends object>(props: DataTableProps<TData>) {
         facets={props.facets}
         serverMode={!!server}
       />
-      <div className="border-border bg-card overflow-hidden rounded-lg border">
+      <div className="border-chatcn-border bg-chatcn-card overflow-hidden rounded-lg border">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((group) => (
@@ -176,7 +176,7 @@ export function DataTable<TData extends object>(props: DataTableProps<TData>) {
           <TableBody>
             {rows.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={colSpan} className="text-muted-foreground h-24 text-center">
+                <TableCell colSpan={colSpan} className="text-chatcn-fg-muted h-24 text-center">
                   {filtered ? (
                     <div className="flex flex-col items-center gap-2">
                       <span>No results match these filters.</span>
@@ -203,7 +203,7 @@ export function DataTable<TData extends object>(props: DataTableProps<TData>) {
                     ))}
                   </TableRow>
                   {renderSubRows && row.getIsExpanded() && (
-                    <TableRow className="bg-muted/30 hover:bg-muted/30">
+                    <TableRow className="bg-chatcn-fill/30 hover:bg-chatcn-fill/30">
                       <TableCell colSpan={colSpan} className="p-0">
                         {renderSubRows(row)}
                       </TableCell>

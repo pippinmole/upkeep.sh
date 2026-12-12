@@ -1,6 +1,6 @@
 "use client";
 
-import { BellRing, RotateCw } from "lucide-react";
+import { BellRingIcon, RotateCwIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 
 import { OsLogo } from "@/components/brand";
@@ -43,14 +43,14 @@ export const hostColumns = col.columns([
       const h = row.original;
       return (
         <div className="flex flex-wrap items-center gap-1.5">
-          <OsLogo osId={h.osId} size={16} className="text-muted-foreground" />
+          <OsLogo osId={h.osId} size={16} className="text-chatcn-fg-muted" />
           <Link href={`/dashboard/hosts/${h.id}`} className="font-medium hover:underline">
             {h.label ?? h.hostname}
           </Link>
-          {h.label && <span className="text-muted-foreground">{h.hostname}</span>}
+          {h.label && <span className="text-chatcn-fg-muted">{h.hostname}</span>}
           {h.rebootRequired && !h.archivedAt && (
             <Badge variant="warning" title="The latest snapshot reports a pending reboot">
-              <RotateCw aria-hidden />
+              <RotateCwIcon aria-hidden />
               Reboot required
             </Badge>
           )}
@@ -78,7 +78,7 @@ export const hostColumns = col.columns([
     header: ({ column }) => <DataTableColumnHeader column={column} title="OS" />,
     cell: ({ row, getValue }) => (
       <span
-        className="text-muted-foreground whitespace-nowrap"
+        className="text-chatcn-fg-muted whitespace-nowrap"
         title={row.original.osCodename ?? undefined}
       >
         {getValue() || "—"}
@@ -90,7 +90,7 @@ export const hostColumns = col.columns([
     header: ({ column }) => <DataTableColumnHeader column={column} title="Agents" />,
     cell: ({ row }) => {
       const agents = row.original.agents;
-      if (agents.length === 0) return <span className="text-muted-foreground">None</span>;
+      if (agents.length === 0) return <span className="text-chatcn-fg-muted">None</span>;
       return (
         <div className="flex flex-col gap-0.5">
           {agents.map((a) => (
@@ -101,16 +101,14 @@ export const hostColumns = col.columns([
                 title={`${a.name}: ${AGENT_STATUS_LABEL[a.status]}${a.mode !== "local" ? `, ${a.mode}` : ""}`}
               >
                 <StatusDot tone={agentStatusTone(a.status)} label={AGENT_STATUS_LABEL[a.status]} />
-                <span
-                  className={cn(a.status === "revoked" && "text-muted-foreground line-through")}
-                >
+                <span className={cn(a.status === "revoked" && "text-chatcn-fg-muted line-through")}>
                   {a.name}
                 </span>
-                {a.mode !== "local" && <span className="text-muted-foreground">via {a.mode}</span>}
+                {a.mode !== "local" && <span className="text-chatcn-fg-muted">via {a.mode}</span>}
                 {/* Online is the normal case; any other state is also spelled out
                     (the dot's sr-only label already names it for screen readers). */}
                 {a.status !== "online" && (
-                  <span aria-hidden className="text-muted-foreground">
+                  <span aria-hidden className="text-chatcn-fg-muted">
                     · {AGENT_STATUS_LABEL[a.status]}
                   </span>
                 )}
@@ -132,7 +130,7 @@ export const hostColumns = col.columns([
       severityRank(b.original.topSeverity) - severityRank(a.original.topSeverity),
     cell: ({ row }) => {
       const h = row.original;
-      if (h.openFindings === 0) return <span className="text-muted-foreground">0</span>;
+      if (h.openFindings === 0) return <span className="text-chatcn-fg-muted">0</span>;
       const pills = (
         <span className="inline-flex flex-wrap items-center justify-end gap-1">
           {h.topSeverity && <SeverityBadge severity={h.topSeverity} />}
@@ -157,14 +155,14 @@ export const hostColumns = col.columns([
     ),
     cell: ({ row }) => {
       const h = row.original;
-      if (h.firingAlerts === 0) return <span className="text-muted-foreground">0</span>;
+      if (h.firingAlerts === 0) return <span className="text-chatcn-fg-muted">0</span>;
       return (
         <Link
           href={hostAlertsHref(h.id)}
           title={`${h.firingAlerts} firing alert${h.firingAlerts === 1 ? "" : "s"}`}
         >
           <Badge variant="warning" className="tabular-nums">
-            <BellRing aria-hidden />
+            <BellRingIcon aria-hidden />
             {h.firingAlerts} firing
           </Badge>
         </Link>
@@ -174,12 +172,12 @@ export const hostColumns = col.columns([
   col.accessor("lastSeenAt", {
     header: ({ column }) => <DataTableColumnHeader column={column} title="Last seen" />,
     sortFn: (a, b) => time(a.original.lastSeenAt) - time(b.original.lastSeenAt),
-    cell: ({ row }) => <TimeAgo iso={row.original.lastSeenAt} className="text-muted-foreground" />,
+    cell: ({ row }) => <TimeAgo iso={row.original.lastSeenAt} className="text-chatcn-fg-muted" />,
   }),
   col.accessor("createdAt", {
     header: ({ column }) => <DataTableColumnHeader column={column} title="Added" />,
     sortFn: (a, b) => time(a.original.createdAt) - time(b.original.createdAt),
-    cell: ({ row }) => <TimeAgo iso={row.original.createdAt} className="text-muted-foreground" />,
+    cell: ({ row }) => <TimeAgo iso={row.original.createdAt} className="text-chatcn-fg-muted" />,
   }),
   // Facet-only column (hidden): Active / Archived.
   col.accessor((h): HostState => (h.archivedAt ? "archived" : "active"), {

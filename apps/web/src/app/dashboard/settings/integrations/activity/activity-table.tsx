@@ -42,10 +42,10 @@ function columns(isAdmin: boolean, currentUserId: string) {
             cell: ({ row }) => (
               <span className="whitespace-nowrap" title={row.original.email ?? undefined}>
                 {row.original.username ?? row.original.email ?? (
-                  <span className="text-muted-foreground">Deleted user</span>
+                  <span className="text-chatcn-fg-muted">Deleted user</span>
                 )}
                 {row.original.userId === currentUserId && (
-                  <span className="text-muted-foreground ml-1.5 text-xs">(you)</span>
+                  <span className="text-chatcn-fg-muted ml-1.5 text-xs">(you)</span>
                 )}
               </span>
             ),
@@ -59,7 +59,7 @@ function columns(isAdmin: boolean, currentUserId: string) {
       cell: ({ row }) => (
         <div className="flex flex-col whitespace-nowrap">
           <span>{row.original.clientName ?? "Unnamed client"}</span>
-          <span className="text-muted-foreground text-xs">
+          <span className="text-chatcn-fg-muted text-xs">
             {row.original.credentialKind === "oauth" ? "OAuth" : "API token"}
           </span>
         </div>
@@ -82,7 +82,7 @@ function columns(isAdmin: boolean, currentUserId: string) {
             {text}
           </code>
         ) : (
-          <span className="text-muted-foreground text-xs">none</span>
+          <span className="text-chatcn-fg-muted text-xs">none</span>
         );
       },
     }),
@@ -108,13 +108,13 @@ function columns(isAdmin: boolean, currentUserId: string) {
       cell: ({ row }) =>
         row.original.error ? (
           <span
-            className="text-destructive block max-w-xs truncate text-sm"
+            className="text-chatcn-red block max-w-xs truncate text-sm"
             title={row.original.error}
           >
             {row.original.error}
           </span>
         ) : (
-          <span className="text-muted-foreground text-sm">OK</span>
+          <span className="text-chatcn-fg-muted text-sm">OK</span>
         ),
     }),
   ]);

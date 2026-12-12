@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import { type LucideIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { cn } from "@/lib/utils";
 

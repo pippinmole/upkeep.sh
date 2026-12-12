@@ -12,7 +12,7 @@ import { RevokeAppButton } from "./revoke-app-button";
 const col = dataTableColumnHelper<ConnectedAppRow>();
 
 function Time({ iso, never }: { iso: string | null; never: string }) {
-  if (!iso) return <span className="text-muted-foreground">{never}</span>;
+  if (!iso) return <span className="text-chatcn-fg-muted">{never}</span>;
   return (
     <span className="whitespace-nowrap" title={formatDateTime(iso)}>
       {relativeTime(iso)}
@@ -32,9 +32,7 @@ function columns(isAdmin: boolean, currentUserId: string) {
         <div className="flex min-w-0 flex-col">
           <span className="truncate font-medium">{row.original.clientName}</span>
           {row.original.clientHost && (
-            <span className="text-muted-foreground truncate text-xs">
-              {row.original.clientHost}
-            </span>
+            <span className="text-chatcn-fg-muted truncate text-xs">{row.original.clientHost}</span>
           )}
         </div>
       ),
@@ -48,7 +46,7 @@ function columns(isAdmin: boolean, currentUserId: string) {
               <span className="whitespace-nowrap" title={row.original.email ?? undefined}>
                 {row.original.username ?? row.original.email ?? "—"}
                 {row.original.userId === currentUserId && (
-                  <span className="text-muted-foreground ml-1.5 text-xs">(you)</span>
+                  <span className="text-chatcn-fg-muted ml-1.5 text-xs">(you)</span>
                 )}
               </span>
             ),

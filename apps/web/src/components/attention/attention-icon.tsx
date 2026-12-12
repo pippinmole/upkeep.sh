@@ -1,39 +1,33 @@
 import {
-  BellOff,
-  BellRing,
-  Bug,
-  CalendarX,
-  Clock,
-  Container,
-  Copy,
-  Flame,
+  BellRingIcon,
+  BugIcon,
+  ClockIcon,
+  CopyIcon,
   type LucideIcon,
-  Megaphone,
-  PlugZap,
-  RotateCw,
-  ScanSearch,
-  ShieldAlert,
-  WifiOff,
-} from "lucide-react";
+  MegaphoneIcon,
+  RotateCwIcon,
+  ShieldAlertIcon,
+} from "@upkeep/ui/lib/chatcn-icons";
+import { BellOff, CalendarX, Container, Flame, PlugZap, ScanSearch, WifiOff } from "lucide-react";
 
 import type { AttentionIcon as IconKey, AttentionTone } from "@/lib/attention/types";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<IconKey, LucideIcon> = {
   kev: Flame,
-  vuln: Bug,
-  socket: ShieldAlert,
+  vuln: BugIcon,
+  socket: ShieldAlertIcon,
   image: Container,
-  alert: BellRing,
+  alert: BellRingIcon,
   stale: WifiOff,
   eol: CalendarX,
-  reboot: RotateCw,
+  reboot: RotateCwIcon,
   collector: ScanSearch,
   delivery: BellOff,
-  duplicate: Copy,
+  duplicate: CopyIcon,
   agent: PlugZap,
-  channel: Megaphone,
-  waiting: Clock,
+  channel: MegaphoneIcon,
+  waiting: ClockIcon,
 };
 
 const TONE_CLASS: Record<AttentionTone, string> = {
@@ -41,7 +35,7 @@ const TONE_CLASS: Record<AttentionTone, string> = {
   danger: "bg-sev-critical/10 text-sev-critical-fg",
   warning: "bg-warning/10 text-warning-fg",
   info: "bg-info/10 text-info-fg",
-  neutral: "bg-muted text-muted-foreground",
+  neutral: "bg-chatcn-fill text-chatcn-fg-muted",
 };
 
 // The coloured icon chip in front of a "Needs attention" row.

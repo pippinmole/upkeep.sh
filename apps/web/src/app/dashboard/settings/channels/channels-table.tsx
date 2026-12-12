@@ -1,6 +1,13 @@
 "use client";
 
-import { CheckCircle2, ChevronDown, Loader2, MoreHorizontal, Plus, XCircle } from "lucide-react";
+import {
+  CircleCheckIcon,
+  ChevronDownIcon,
+  EllipsisIcon,
+  PlusIcon,
+  CircleXIcon,
+} from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import { useState, useTransition } from "react";
 
 import { ChannelIcon } from "@/components/brand/channel-icon";
@@ -18,12 +25,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@upkeep/ui/components/chatcn/menu";
 import { CHANNEL_TYPES, channelTarget, channelType } from "@/lib/notifiers";
 import type { ChannelRow } from "@/lib/queries-notifications";
 import { relativeTime } from "@/lib/time";
@@ -70,17 +77,17 @@ function TestResultDialog({
         </DialogHeader>
         {pending ? (
           <p className="flex items-center gap-2 text-sm">
-            <Loader2 className="size-4 animate-spin" /> Sending…
+            <Spinner className="size-4" /> Sending…
           </p>
         ) : error ? (
-          <p className="text-destructive text-sm">{error}</p>
+          <p className="text-chatcn-red text-sm">{error}</p>
         ) : result ? (
           <div className="flex flex-col gap-2 text-sm">
             <p className="flex items-center gap-2 font-medium">
               {ok ? (
-                <CheckCircle2 className="text-success size-4" />
+                <CircleCheckIcon className="text-success size-4" />
               ) : (
-                <XCircle className="text-destructive size-4" />
+                <CircleXIcon className="text-chatcn-red size-4" />
               )}
               {ok
                 ? "Delivered"
@@ -88,7 +95,7 @@ function TestResultDialog({
                   ? "Failed"
                   : "Still pending (is the worker running?)"}
               {result.statusCode !== null && (
-                <span className="text-muted-foreground font-normal">HTTP {result.statusCode}</span>
+                <span className="text-chatcn-fg-muted font-normal">HTTP {result.statusCode}</span>
               )}
             </p>
             {result.error && <DeliveryError error={result.error} defaultOpen />}
@@ -124,30 +131,35 @@ function ChannelActionsControl({ channel }: { channel: ChannelRow }) {
 
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="size-8" aria-label="Channel actions">
-            <MoreHorizontal className="size-4" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={runTest}>Send test</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => setEditing(true)}>Edit</DropdownMenuItem>
-          <DropdownMenuItem
-            onSelect={() =>
+      <Menu>
+        <MenuTrigger
+          render={
+            <Button variant="ghost" size="icon" className="size-8" aria-label="Channel actions" />
+          }
+        >
+          <EllipsisIcon className="size-4" />
+        </MenuTrigger>
+        <MenuContent align="end">
+          <MenuItem onClick={runTest}>Send test</MenuItem>
+          <MenuItem onClick={() => setEditing(true)}>Edit</MenuItem>
+          <MenuItem
+            onClick={() =>
               startToggle(async () => {
                 await setChannelEnabled(channel.id, !channel.enabled);
               })
             }
           >
             {channel.enabled ? "Disable" : "Enable"}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(true)}>
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem
+            className="text-chatcn-red data-[highlighted]:text-chatcn-red [&>svg]:text-chatcn-red!"
+            onClick={() => setDeleting(true)}
+          >
             Delete
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </MenuItem>
+        </MenuContent>
+      </Menu>
       {editing && (
         <ChannelDialog
           key={channel.id}
@@ -194,7 +206,7 @@ const columns = col.columns([
     filterFn: "arrHas",
     cell: ({ row }) => (
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-        <ChannelIcon type={row.original.type} className="text-muted-foreground size-4 shrink-0" />
+        <ChannelIcon type={row.original.type} className="text-chatcn-fg-muted size-4 shrink-0" />
         {channelType(row.original.type)?.label ?? row.original.type}
       </span>
     ),
@@ -223,10 +235,10 @@ const columns = col.columns([
       row.original.lastStatus ? (
         <span className="inline-flex items-center gap-2 whitespace-nowrap">
           <DeliveryStatusBadge status={row.original.lastStatus as TestResult["status"]} />
-          <span className="text-muted-foreground">{relativeTime(row.original.lastDeliveryAt)}</span>
+          <span className="text-chatcn-fg-muted">{relativeTime(row.original.lastDeliveryAt)}</span>
         </span>
       ) : (
-        <span className="text-muted-foreground">Never</span>
+        <span className="text-chatcn-fg-muted">Never</span>
       ),
   }),
   col.display({
@@ -243,26 +255,24 @@ function AddChannelButtonControl() {
   const [type, setType] = useState<string | null>(null);
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button>
-            <Plus />
-            Add channel
-            <ChevronDown />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
+      <Menu>
+        <MenuTrigger render={<Button />}>
+          <PlusIcon />
+          Add channel
+          <ChevronDownIcon />
+        </MenuTrigger>
+        <MenuContent align="end">
           {CHANNEL_TYPES.map((t) => {
             const Icon = channelTypeIcon(t.type);
             return (
-              <DropdownMenuItem key={t.type} onSelect={() => setType(t.type)}>
+              <MenuItem key={t.type} onClick={() => setType(t.type)}>
                 <Icon />
                 {t.label}
-              </DropdownMenuItem>
+              </MenuItem>
             );
           })}
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </MenuContent>
+      </Menu>
       {type && (
         <ChannelDialog key={type} open onOpenChange={(o) => !o && setType(null)} type={type} />
       )}

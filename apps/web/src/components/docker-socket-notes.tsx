@@ -21,8 +21,8 @@ export function DockerSocketGrant() {
 
 export function DockerSocketAlternatives() {
   return (
-    <details className="text-muted-foreground text-xs">
-      <summary className="hover:text-foreground cursor-pointer select-none">
+    <details className="text-chatcn-fg-muted text-xs">
+      <summary className="hover:text-chatcn-fg cursor-pointer select-none">
         Rootless Docker or Podman?
       </summary>
       <div className="mt-1 flex flex-col gap-1 text-left leading-relaxed">

@@ -70,13 +70,13 @@ function makeColumns(ctx: RuleCtx) {
               <ChannelIcon
                 key={c.id}
                 type={c.type}
-                className="text-muted-foreground size-4 shrink-0"
+                className="text-chatcn-fg-muted size-4 shrink-0"
               />
             ))}
             <span className="truncate">{getValue()}</span>
           </Link>
         ) : (
-          <span className="text-muted-foreground">Dashboard only</span>
+          <span className="text-chatcn-fg-muted">Dashboard only</span>
         ),
     }),
     col.accessor(
@@ -87,7 +87,7 @@ function makeColumns(ctx: RuleCtx) {
         cell: ({ getValue, row }) => (
           <span className="whitespace-nowrap">
             {getValue()}
-            <span className="text-muted-foreground block text-xs">
+            <span className="text-chatcn-fg-muted block text-xs">
               {row.original.notifyOnResolve ? "firing and resolved" : "firing only"}
             </span>
           </span>
@@ -105,7 +105,7 @@ function makeColumns(ctx: RuleCtx) {
             {row.original.firing}
           </Link>
         ) : (
-          <span className="text-muted-foreground">0</span>
+          <span className="text-chatcn-fg-muted">0</span>
         ),
     }),
     col.accessor("enabled", {

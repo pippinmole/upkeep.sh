@@ -1,10 +1,12 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, KeyRound, Loader2 } from "lucide-react";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
+
+import { TriangleAlertIcon, CircleCheckIcon, KeyRoundIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
 
-import { CopyButton } from "@/components/copy-button";
+import { CopyButton } from "@upkeep/ui/components/chatcn/copy-button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import type { RemoteTarget } from "@/lib/queries-remote";
@@ -53,10 +55,10 @@ const ERROR_TITLE: Record<string, string> = {
 function CodeBlock({ text }: { text: string }) {
   return (
     <div className="relative">
-      <pre className="bg-muted overflow-x-auto rounded-md border p-3 pr-12 text-xs whitespace-pre">
+      <pre className="bg-chatcn-fill overflow-x-auto rounded-md border p-3 pr-12 text-xs whitespace-pre">
         {text}
       </pre>
-      <CopyButton className="absolute top-2 right-2 h-7 w-7" text={text} />
+      <CopyButton className="absolute top-2 right-2" value={text} />
     </div>
   );
 }
@@ -96,13 +98,13 @@ export function RemoteTargetPanel({
 
   if (!loaded) {
     return (
-      <div className="text-muted-foreground flex items-center gap-2 text-sm">
-        <Loader2 className="size-4 animate-spin" /> Loading…
+      <div className="text-chatcn-fg-muted flex items-center gap-2 text-sm">
+        <Spinner className="size-4" /> Loading…
       </div>
     );
   }
   if (!target) {
-    return <p className="text-muted-foreground text-sm">This remote host no longer exists.</p>;
+    return <p className="text-chatcn-fg-muted text-sm">This remote host no longer exists.</p>;
   }
 
   const t = target;
@@ -125,9 +127,9 @@ export function RemoteTargetPanel({
 
   return (
     <div className="flex flex-col gap-5 text-sm">
-      <p className="text-muted-foreground">
-        <span className="text-foreground font-medium">{t.agentName}</span> reads{" "}
-        <span className="text-foreground font-mono">
+      <p className="text-chatcn-fg-muted">
+        <span className="text-chatcn-fg font-medium">{t.agentName}</span> reads{" "}
+        <span className="text-chatcn-fg font-mono">
           {t.username}@{t.address}:{t.port}
         </span>{" "}
         over read-only SFTP.
@@ -142,7 +144,7 @@ export function RemoteTargetPanel({
 
       {connected && (
         <Alert>
-          <CheckCircle2 className="h-4 w-4" />
+          <CircleCheckIcon className="h-4 w-4" />
           <AlertTitle>Connected</AlertTitle>
           <AlertDescription>
             Last snapshot {relativeTime(t.lastCollectedAt)}.{" "}
@@ -158,7 +160,7 @@ export function RemoteTargetPanel({
           <h3 className="font-medium">1. Authorize the agent on the host</h3>
           {t.agentPublicKey ? (
             <>
-              <p className="text-muted-foreground">
+              <p className="text-chatcn-fg-muted">
                 Run this on <span className="font-mono">{t.address}</span>. It creates a{" "}
                 <span className="font-mono">{t.username}</span> user if there isn&apos;t one (for an
                 existing user, adjust the home directory) and lets the agent&apos;s key in, limited
@@ -166,13 +168,13 @@ export function RemoteTargetPanel({
                 host.
               </p>
               <CodeBlock text={setupCommands(t.username, t.agentPublicKey)} />
-              <p className="text-muted-foreground text-xs">
+              <p className="text-chatcn-fg-muted text-xs">
                 On RHEL, Fedora and derivatives the SFTP server is{" "}
                 <span className="font-mono">/usr/libexec/openssh/sftp-server</span>.
               </p>
             </>
           ) : (
-            <p className="text-muted-foreground">Waiting for the agent to report its SSH key…</p>
+            <p className="text-chatcn-fg-muted">Waiting for the agent to report its SSH key…</p>
           )}
         </section>
       )}
@@ -180,12 +182,12 @@ export function RemoteTargetPanel({
       {needsKey && t.pendingKey && (
         <section className="flex flex-col gap-2">
           <h3 className="flex items-center gap-1.5 font-medium">
-            <KeyRound className="size-4" />
+            <KeyRoundIcon className="size-4" />
             {mismatch ? "The host key changed" : "2. Confirm the host key"}
           </h3>
           {mismatch && (
             <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4" />
+              <TriangleAlertIcon className="h-4 w-4" />
               <AlertTitle>Collection is paused</AlertTitle>
               <AlertDescription>
                 The host presented a different key than the one you confirmed
@@ -200,20 +202,20 @@ export function RemoteTargetPanel({
               </AlertDescription>
             </Alert>
           )}
-          <p className="text-muted-foreground">
+          <p className="text-chatcn-fg-muted">
             The agent reached the host, which presented this key. Check it on the host before
             confirming:
           </p>
           <CodeBlock
             text={`ssh-keygen -lf /etc/ssh/${HOST_KEY_FILE[t.pendingKeyType ?? ""] ?? "ssh_host_ed25519_key.pub"}`}
           />
-          <div className="bg-muted/50 rounded-md border p-3 font-mono text-xs break-all">
+          <div className="bg-chatcn-fill/50 rounded-md border p-3 font-mono text-xs break-all">
             {t.pendingFingerprint}
           </div>
-          {confirmError && <p className="text-destructive">{confirmError}</p>}
+          {confirmError && <p className="text-chatcn-red">{confirmError}</p>}
           <div>
             <Button onClick={() => handleConfirm(t.pendingKey!)} disabled={pending}>
-              {pending && <Loader2 className="animate-spin" />}
+              {pending && <Spinner />}
               {mismatch ? "Accept the new key" : "The fingerprint matches"}
             </Button>
           </div>
@@ -229,7 +231,7 @@ function StatusLine({ target: t }: { target: RemoteTarget }) {
   if (t.errorCode && ERROR_TITLE[t.errorCode]) {
     return (
       <Alert variant="destructive">
-        <AlertTriangle className="h-4 w-4" />
+        <TriangleAlertIcon className="h-4 w-4" />
         <AlertTitle>{ERROR_TITLE[t.errorCode]}</AlertTitle>
         <AlertDescription>
           {t.error && <span className="font-mono text-xs break-all">{t.error}</span>}
@@ -242,8 +244,8 @@ function StatusLine({ target: t }: { target: RemoteTarget }) {
     );
   }
   return (
-    <div className="text-muted-foreground flex items-center gap-2">
-      <Loader2 className="size-4 animate-spin" />
+    <div className="text-chatcn-fg-muted flex items-center gap-2">
+      <Spinner className="size-4" />
       {t.hostKey
         ? "Host key confirmed. Waiting for the agent to connect and send the first snapshot…"
         : "Waiting for the agent to pick up the new host (it checks about once a minute)…"}

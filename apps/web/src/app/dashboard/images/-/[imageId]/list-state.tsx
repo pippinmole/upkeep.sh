@@ -1,4 +1,5 @@
-import { AlertTriangle, Clock, Info, PackageX } from "lucide-react";
+import { TriangleAlertIcon, ClockIcon, InfoIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { PackageX } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
@@ -41,7 +42,7 @@ export function ImageListStateNote({ overview }: { overview: ImageOverview }) {
       </Alert>
     ) : (
       <Alert>
-        <Clock className="size-4" />
+        <ClockIcon className="size-4" />
         <AlertTitle>No package list yet</AlertTitle>
         <AlertDescription>
           The server hasn&apos;t fetched this image&apos;s package list from its registry yet.
@@ -61,7 +62,7 @@ export function ImageListStateNote({ overview }: { overview: ImageOverview }) {
         </AlertTitle>
         <AlertDescription className="flex flex-col gap-1">
           <p>
-            Reason: <span className="text-foreground font-medium">{list.reason}</span>
+            Reason: <span className="text-chatcn-fg font-medium">{list.reason}</span>
           </p>
           {agent && (
             <p>
@@ -78,7 +79,7 @@ export function ImageListStateNote({ overview }: { overview: ImageOverview }) {
   if (list.status === "error") {
     return (
       <Alert variant="destructive">
-        <AlertTriangle className="size-4" />
+        <TriangleAlertIcon className="size-4" />
         <AlertTitle>Fetching the package list failed</AlertTitle>
         <AlertDescription className="flex flex-col gap-1">
           <p>{list.reason}</p>
@@ -101,7 +102,7 @@ export function ImageListStateNote({ overview }: { overview: ImageOverview }) {
     const label = releaseName(list.distro, list.distroVersion, list.release, list.distroName);
     return (
       <Alert>
-        <Info className="size-4" />
+        <InfoIcon className="size-4" />
         <AlertTitle>{RELEASE_NOT_ASSESSED_LABEL[why]}, not assessed</AlertTitle>
         <AlertDescription>
           {releaseNotAssessedText(why, label, list.releaseEol, formatDate)} No vulnerabilities
@@ -113,7 +114,7 @@ export function ImageListStateNote({ overview }: { overview: ImageOverview }) {
   if (score && !score.scored) {
     return (
       <Alert>
-        <Clock className="size-4" />
+        <ClockIcon className="size-4" />
         <AlertTitle>Matching in progress</AlertTitle>
         <AlertDescription>
           The package list is being matched against advisories; the score and vulnerabilities appear

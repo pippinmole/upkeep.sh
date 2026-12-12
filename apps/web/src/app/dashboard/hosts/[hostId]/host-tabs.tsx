@@ -70,14 +70,14 @@ export function HostTabs({
               className={cn(
                 "inline-flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors",
                 active
-                  ? "border-primary text-foreground"
-                  : "text-muted-foreground hover:border-border hover:text-foreground border-transparent",
+                  ? "border-chatcn-primary text-chatcn-fg"
+                  : "text-chatcn-fg-muted hover:border-chatcn-border hover:text-chatcn-fg border-transparent",
               )}
             >
               {t.label}
               {t.count != null && t.count > 0 && (
                 <span
-                  className="bg-muted text-muted-foreground rounded px-1.5 text-xs tabular-nums"
+                  className="bg-chatcn-fill text-chatcn-fg-muted rounded px-1.5 text-xs tabular-nums"
                   title={t.imageCount !== undefined ? "Open in host packages" : undefined}
                 >
                   {t.count.toLocaleString("en-GB")}
@@ -85,7 +85,7 @@ export function HostTabs({
               )}
               {t.imageCount !== undefined && t.imageCount > 0 && (
                 <span
-                  className="bg-muted text-muted-foreground inline-flex items-center gap-0.5 rounded px-1.5 text-xs tabular-nums"
+                  className="bg-chatcn-fill text-chatcn-fg-muted inline-flex items-center gap-0.5 rounded px-1.5 text-xs tabular-nums"
                   title="Open in container images"
                 >
                   <Container className="size-3" aria-label="Container images" />

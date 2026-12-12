@@ -1,8 +1,8 @@
 "use client";
 
-import { ShieldCheck } from "lucide-react";
 import * as React from "react";
 
+import { UpkeepMark } from "@/components/brand";
 import { NavGroup } from "@/components/layout/nav-group";
 import { NavSettings } from "@/components/layout/nav-settings";
 import { NavUser } from "@/components/layout/nav-user";
@@ -29,12 +29,10 @@ export function AppSidebar({ user, counts, ...props }: Props) {
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
         <div className="flex items-center gap-2 px-2 py-1.5">
-          <div className="border-muted-foreground/25 flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg border bg-transparent">
-            <ShieldCheck className="size-4" />
-          </div>
+          <UpkeepMark className="size-8 shrink-0" />
           <div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
             <span className="truncate font-semibold">upkeep.sh</span>
-            <span className="text-muted-foreground truncate text-xs">Estate security</span>
+            <span className="text-chatcn-fg-muted truncate text-xs">Estate security</span>
           </div>
         </div>
       </SidebarHeader>

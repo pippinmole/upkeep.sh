@@ -1,6 +1,7 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
+
 import { useActionState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -44,12 +45,12 @@ export function LoginForm({ oauthQuery }: { oauthQuery?: string | null }) {
         />
       </div>
       {state.error && (
-        <p id="login-error" role="alert" className="text-destructive text-sm">
+        <p id="login-error" role="alert" className="text-chatcn-red text-sm">
           {state.error}
         </p>
       )}
       <Button type="submit" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />}
+        {pending && <Spinner />}
         Sign in
       </Button>
     </form>

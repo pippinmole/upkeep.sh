@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertTriangle, Loader2 } from "lucide-react";
+import { TriangleAlertIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import { type ReactNode, useState, useTransition } from "react";
 
 import type { ActionResult } from "@/app/dashboard/manage-actions";
@@ -103,7 +104,7 @@ export function ActionDialog({
         )}
         {error && (
           <Alert variant="destructive">
-            <AlertTriangle className="h-4 w-4" />
+            <TriangleAlertIcon className="h-4 w-4" />
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         )}
@@ -114,7 +115,7 @@ export function ActionDialog({
             disabled={pending || blocked}
             onClick={confirm}
           >
-            {pending && <Loader2 className="animate-spin" />}
+            {pending && <Spinner />}
             {actionLabel}
           </Button>
         </AlertDialogFooter>

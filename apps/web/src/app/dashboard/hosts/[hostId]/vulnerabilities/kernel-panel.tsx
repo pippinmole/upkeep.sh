@@ -1,4 +1,4 @@
-import { Cpu, Info } from "lucide-react";
+import { CpuIcon, InfoIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -31,7 +31,7 @@ export function KernelPanel({
 
   return (
     <Alert>
-      {unknown ? <Info className="size-4" /> : <Cpu className="size-4" />}
+      {unknown ? <InfoIcon className="size-4" /> : <CpuIcon className="size-4" />}
       <AlertTitle>
         {unknown ? (
           "Running kernel unknown"
@@ -55,7 +55,7 @@ export function KernelPanel({
               const fixable = Math.max(...pkgs.map((p) => p.fixableCount));
               return (
                 <li key={rel} className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="text-foreground font-mono text-xs">{rel}</span>
+                  <span className="text-chatcn-fg font-mono text-xs">{rel}</span>
                   {running === true && <Badge variant="info">running</Badge>}
                   {running === false && <Badge variant="neutral">not running · info only</Badge>}
                   {running === null && <Badge variant="dashed">running state unknown</Badge>}

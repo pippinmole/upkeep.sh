@@ -2,7 +2,7 @@
 "use no memo";
 
 import type { Column } from "@tanstack/react-table";
-import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, ChevronsUpDownIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,8 @@ export function DataTableColumnHeader<TData extends object, TValue>({
   if (!column.getCanSort()) return <div className={className}>{title}</div>;
 
   const sorted = column.getIsSorted();
-  const Icon = sorted === "asc" ? ArrowUp : sorted === "desc" ? ArrowDown : ChevronsUpDown;
+  const Icon =
+    sorted === "asc" ? ArrowUpIcon : sorted === "desc" ? ArrowDownIcon : ChevronsUpDownIcon;
   return (
     <Button
       variant="ghost"
@@ -33,7 +34,7 @@ export function DataTableColumnHeader<TData extends object, TValue>({
       onClick={column.getToggleSortingHandler()}
     >
       {title}
-      <Icon className={cn("size-3.5", !sorted && "text-muted-foreground/60")} aria-hidden />
+      <Icon className={cn("size-3.5", !sorted && "text-chatcn-fg-muted/60")} aria-hidden />
     </Button>
   );
 }

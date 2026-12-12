@@ -40,7 +40,7 @@ export default async function LoginPage({
         bootstrapping ? (
           <p>
             New install?{" "}
-            <Link href="/signup" className="text-foreground font-medium hover:underline">
+            <Link href="/signup" className="text-chatcn-fg font-medium hover:underline">
               Create the first account
             </Link>
           </p>

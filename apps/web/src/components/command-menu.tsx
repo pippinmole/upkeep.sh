@@ -2,17 +2,17 @@
 
 import { defaultFilter } from "cmdk";
 import {
-  ArrowRight,
-  BellPlus,
-  CalendarPlus,
-  Keyboard,
-  Laptop,
-  Moon,
-  PanelLeft,
-  Plus,
-  Send,
-  Sun,
-} from "lucide-react";
+  ArrowRightIcon,
+  CalendarPlusIcon,
+  KeyboardIcon,
+  LaptopIcon,
+  MoonIcon,
+  PanelLeftIcon,
+  PlusIcon,
+  SendIcon,
+  SunIcon,
+} from "@upkeep/ui/lib/chatcn-icons";
+import { BellPlus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import * as React from "react";
@@ -50,10 +50,15 @@ const ACTIONS = [
   {
     title: "Add host",
     url: "/dashboard/hosts",
-    icon: Plus,
+    icon: PlusIcon,
     keywords: ["enroll", "agent", "install"],
   },
-  { title: "Add channel", url: NOTIFICATION_SETTINGS_URL, icon: Send, keywords: ["notifications"] },
+  {
+    title: "Add channel",
+    url: NOTIFICATION_SETTINGS_URL,
+    icon: SendIcon,
+    keywords: ["notifications"],
+  },
   {
     title: "New alert rule",
     url: "/dashboard/settings/alert-rules",
@@ -63,7 +68,7 @@ const ACTIONS = [
   {
     title: "New report schedule",
     url: "/dashboard/reports",
-    icon: CalendarPlus,
+    icon: CalendarPlusIcon,
     keywords: ["weekly"],
   },
 ];
@@ -122,22 +127,22 @@ export function CommandMenu({ hasSwarm }: { hasSwarm: boolean }) {
     .filter((g) => g.items.length > 0);
   const actions = (isAdmin ? ACTIONS : []).filter((a) => matches(a, q));
   const themes = [
-    { title: "Light", keywords: ["theme"], icon: Sun, value: "light" },
-    { title: "Dark", keywords: ["theme"], icon: Moon, value: "dark" },
-    { title: "System", keywords: ["theme"], icon: Laptop, value: "system" },
+    { title: "Light", keywords: ["theme"], icon: SunIcon, value: "light" },
+    { title: "Dark", keywords: ["theme"], icon: MoonIcon, value: "dark" },
+    { title: "System", keywords: ["theme"], icon: LaptopIcon, value: "system" },
   ].filter((t) => matches(t, q));
   const shortcuts = [
     {
       title: "Toggle sidebar",
       keywords: ["shortcut"],
-      icon: PanelLeft,
+      icon: PanelLeftIcon,
       key: "B",
       run: toggleSidebar,
     },
     {
       title: "Open this menu",
       keywords: ["shortcut", "search", "command"],
-      icon: Keyboard,
+      icon: KeyboardIcon,
       key: "K",
       run: () => undefined,
     },
@@ -175,7 +180,7 @@ export function CommandMenu({ hasSwarm }: { hasSwarm: boolean }) {
                   onSelect={() => go(item.url)}
                 >
                   <div className="mr-2 flex h-4 w-4 items-center justify-center">
-                    <ArrowRight className="text-muted-foreground/80 size-2" />
+                    <ArrowRightIcon className="text-chatcn-fg-muted/80 size-2" />
                   </div>
                   {item.title}
                 </CommandItem>

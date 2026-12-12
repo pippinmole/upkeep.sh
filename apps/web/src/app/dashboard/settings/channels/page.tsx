@@ -1,4 +1,4 @@
-import { Send } from "lucide-react";
+import { SendIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -12,7 +12,7 @@ import { AddChannelButton, ChannelsTable } from "./channels-table";
 
 export const metadata: Metadata = { title: "Channels" };
 
-const linkClass = "text-foreground font-medium underline underline-offset-4";
+const linkClass = "text-chatcn-fg font-medium underline underline-offset-4";
 
 export default async function ChannelsPage() {
   const { workspaceId } = await requireViewer();
@@ -41,7 +41,7 @@ export default async function ChannelsPage() {
       </SectionHeading>
       {channels.length === 0 ? (
         <EmptyState
-          icon={Send}
+          icon={SendIcon}
           title="No channels yet"
           description="A channel is somewhere to send notifications: an email address, an ntfy topic or a webhook. Alert rules and scheduled reports both deliver to channels, so add one first."
           action={<AddChannelButton />}

@@ -1,4 +1,5 @@
-import { CheckCircle2, Loader2, type LucideIcon } from "lucide-react";
+import { CircleCheckIcon, type LucideIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -10,7 +11,7 @@ import { cn } from "@/lib/utils";
 export type EmptyStateStep = { label: ReactNode; done: boolean };
 
 const ICON_TONE = {
-  default: "bg-muted text-muted-foreground",
+  default: "bg-chatcn-fill text-chatcn-fg-muted",
   warning: "bg-warning/10 text-warning-fg",
   info: "bg-info/10 text-info-fg",
 };
@@ -66,32 +67,28 @@ export function EmptyState({
             s.icon,
           )}
         >
-          {loading ? (
-            <Loader2 className="animate-spin" aria-hidden />
-          ) : (
-            Icon && <Icon aria-hidden />
-          )}
+          {loading ? <Spinner /> : Icon && <Icon aria-hidden />}
         </div>
       )}
       <div className="flex max-w-md flex-col gap-1">
         <p className={cn("font-semibold", s.title)}>{title}</p>
-        {description && <div className="text-muted-foreground text-sm">{description}</div>}
+        {description && <div className="text-chatcn-fg-muted text-sm">{description}</div>}
       </div>
       {steps && steps.length > 0 && (
         <ol className="flex flex-col gap-1.5 text-left text-sm">
           {steps.map((step, i) => (
             <li key={i} className="flex items-center gap-2">
               {step.done ? (
-                <CheckCircle2 className="text-success size-4 shrink-0" aria-hidden />
+                <CircleCheckIcon className="text-success size-4 shrink-0" aria-hidden />
               ) : (
                 <span
                   aria-hidden
-                  className="text-muted-foreground flex size-4 shrink-0 items-center justify-center rounded-full border text-[10px] tabular-nums"
+                  className="text-chatcn-fg-muted flex size-4 shrink-0 items-center justify-center rounded-full border text-[10px] tabular-nums"
                 >
                   {i + 1}
                 </span>
               )}
-              <span className={cn(step.done && "text-muted-foreground line-through")}>
+              <span className={cn(step.done && "text-chatcn-fg-muted line-through")}>
                 {step.label}
               </span>
               {step.done && <span className="sr-only">(done)</span>}

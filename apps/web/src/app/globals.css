@@ -1,42 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@upkeep/ui/styles/chatcn.css";
+@source "../../../../packages/ui/src";
 
 @custom-variant dark (&:is(.dark *));
 
+/* Dashboard semantics on top of the chatcn theme. Surfaces, text, borders and radii come straight
+   from the chatcn utilities (bg-chatcn-*, text-chatcn-*, rounded-chatcn-*). Tones: a solid for
+   dots, bars and borders, and an -fg for text on a /10 tint of that solid. The severity scale
+   keeps its own five steps (chatcn has no orange). */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.205 0 0);
-
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --radius: 0.625rem;
-
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-
-  /* Semantic colours: a solid for dots, bars and borders, and an -fg for
-     text on a /10 tint of that solid. */
   --sev-critical: oklch(0.577 0.245 27.3);
   --sev-critical-fg: oklch(0.444 0.177 26.9);
   --sev-high: oklch(0.646 0.222 41.1);
@@ -49,54 +22,34 @@
   --sev-unknown-fg: oklch(0.372 0.044 257.3);
   --kev: oklch(0.505 0.213 27.5);
   --kev-fg: oklch(0.985 0 0);
-  --success: oklch(0.596 0.145 163.2);
-  --success-fg: oklch(0.432 0.095 166.9);
-  --warning: var(--sev-medium);
-  --warning-fg: var(--sev-medium-fg);
-  --danger: var(--destructive);
-  --danger-fg: oklch(0.444 0.177 26.9);
-  --info: var(--sev-low);
-  --info-fg: var(--sev-low-fg);
-  --accent-pro: oklch(0.541 0.281 293);
-  --accent-pro-fg: oklch(0.432 0.232 292.8);
+}
+
+.dark {
+  --sev-critical: oklch(0.704 0.191 22.2);
+  --sev-critical-fg: oklch(0.885 0.062 18.3);
+  --sev-high: oklch(0.75 0.183 55.9);
+  --sev-high-fg: oklch(0.901 0.076 70.7);
+  --sev-medium: oklch(0.828 0.189 84.4);
+  --sev-medium-fg: oklch(0.924 0.12 95.7);
+  --sev-low: oklch(0.746 0.16 232.7);
+  --sev-low-fg: oklch(0.901 0.058 230.9);
+  --sev-unknown: oklch(0.704 0.04 256.8);
+  --sev-unknown-fg: oklch(0.929 0.013 255.5);
+  --kev: oklch(0.577 0.245 27.3);
+  --kev-fg: oklch(0.985 0 0);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  /* Tailwind's rounded-* scale follows chatcn's radii. */
+  --radius-xs: var(--chatcn-radius-xs);
+  --radius-sm: var(--chatcn-radius-sm);
+  --radius-md: var(--chatcn-radius-md);
+  --radius-lg: var(--chatcn-radius-lg);
+  --radius-xl: var(--chatcn-radius-xl);
+  --radius-2xl: var(--chatcn-radius-2xl);
 
   --color-sev-critical: var(--sev-critical);
   --color-sev-critical-fg: var(--sev-critical-fg);
@@ -110,72 +63,16 @@
   --color-sev-unknown-fg: var(--sev-unknown-fg);
   --color-kev: var(--kev);
   --color-kev-fg: var(--kev-fg);
-  --color-success: var(--success);
-  --color-success-fg: var(--success-fg);
-  --color-warning: var(--warning);
-  --color-warning-fg: var(--warning-fg);
-  --color-danger: var(--danger);
-  --color-danger-fg: var(--danger-fg);
-  --color-info: var(--info);
-  --color-info-fg: var(--info-fg);
-  --color-accent-pro: var(--accent-pro);
-  --color-accent-pro-fg: var(--accent-pro-fg);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.946 0 0);
-
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.922 0 0);
-  --sidebar-primary-foreground: oklch(0.205 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-
-  --sev-critical: oklch(0.704 0.191 22.2);
-  --sev-critical-fg: oklch(0.885 0.062 18.3);
-  --sev-high: oklch(0.75 0.183 55.9);
-  --sev-high-fg: oklch(0.901 0.076 70.7);
-  --sev-medium: oklch(0.828 0.189 84.4);
-  --sev-medium-fg: oklch(0.924 0.12 95.7);
-  --sev-low: oklch(0.746 0.16 232.7);
-  --sev-low-fg: oklch(0.901 0.058 230.9);
-  --sev-unknown: oklch(0.704 0.04 256.8);
-  --sev-unknown-fg: oklch(0.929 0.013 255.5);
-  --kev: oklch(0.577 0.245 27.3);
-  --kev-fg: oklch(0.985 0 0);
-  --success: oklch(0.765 0.177 163.2);
-  --success-fg: oklch(0.905 0.093 164.2);
-  /* Aliases repeated so they resolve against .dark on any element. */
-  --warning: var(--sev-medium);
-  --warning-fg: var(--sev-medium-fg);
-  --danger: var(--destructive);
-  --danger-fg: oklch(0.885 0.062 18.3);
-  --info: var(--sev-low);
-  --info-fg: var(--sev-low-fg);
-  --accent-pro: oklch(0.702 0.183 293.5);
-  --accent-pro-fg: oklch(0.894 0.057 293.3);
+  --color-success: var(--chatcn-green);
+  --color-success-fg: var(--chatcn-green);
+  --color-warning: var(--chatcn-amber);
+  --color-warning-fg: var(--chatcn-amber);
+  --color-danger: var(--chatcn-red);
+  --color-danger-fg: var(--chatcn-red);
+  --color-info: var(--chatcn-blue);
+  --color-info-fg: var(--chatcn-blue);
+  --color-accent-pro: var(--chatcn-purple);
+  --color-accent-pro-fg: var(--chatcn-purple);
 }
 
 @layer base {
@@ -184,9 +81,9 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    @apply border-border outline-ring/50;
+    @apply border-chatcn-border outline-chatcn-fg-subtle/50;
     scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
+    scrollbar-color: var(--chatcn-scrollbar) transparent;
   }
 
   html {
@@ -194,7 +91,12 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-chatcn-bg text-chatcn-fg font-sans;
+  }
+
+  /* The few icons chatcn lacks still come from lucide; match chatcn's 1.5 stroke. */
+  svg.lucide {
+    stroke-width: 1.5;
   }
 
   button:not(:disabled),
@@ -235,37 +137,23 @@
   }
 }
 
-/* highlight.js tokens for response bodies (components/response-body.tsx). */
-:root {
-  --code-tag: oklch(0.5 0.15 255);
-  --code-attr: oklch(0.52 0.14 300);
-  --code-string: oklch(0.5 0.13 150);
-  --code-number: oklch(0.55 0.15 45);
-}
-
-.dark {
-  --code-tag: oklch(0.75 0.12 255);
-  --code-attr: oklch(0.76 0.11 300);
-  --code-string: oklch(0.78 0.12 150);
-  --code-number: oklch(0.8 0.12 60);
-}
-
+/* highlight.js tokens for response bodies (components/response-body.tsx), on chatcn syntax colors. */
 .hljs-tag,
 .hljs-name {
-  color: var(--code-tag);
+  color: var(--chatcn-syntax-tag);
 }
 .hljs-attr,
 .hljs-attribute {
-  color: var(--code-attr);
+  color: var(--chatcn-syntax-attribute);
 }
 .hljs-string {
-  color: var(--code-string);
+  color: var(--chatcn-syntax-string);
 }
 .hljs-number,
 .hljs-literal {
-  color: var(--code-number);
+  color: var(--chatcn-syntax-constant);
 }
 .hljs-comment,
 .hljs-meta {
-  color: var(--muted-foreground);
+  color: var(--chatcn-syntax-comment);
 }

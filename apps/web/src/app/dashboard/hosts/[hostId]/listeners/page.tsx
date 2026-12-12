@@ -1,4 +1,4 @@
-import { Network } from "lucide-react";
+import { NetworkIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 
 import { hostTitle, requireHost } from "@/lib/host-page";
@@ -35,14 +35,14 @@ export default async function HostListenersPage({ params }: { params: Params }) 
         <h2 className="font-semibold">
           Listening ports{" "}
           {rows.length > 0 && (
-            <span className="text-muted-foreground text-sm font-normal">
+            <span className="text-chatcn-fg-muted text-sm font-normal">
               {rows.length} sockets, {exposed} on all interfaces
             </span>
           )}
         </h2>
         <FactFreshnessNote label="listeners" freshness={latest} />
         {freshness.tcp && !freshness.udp && (
-          <p className="text-muted-foreground text-xs">
+          <p className="text-chatcn-fg-muted text-xs">
             UDP listeners haven&apos;t been reported yet (older agent).
           </p>
         )}
@@ -52,7 +52,7 @@ export default async function HostListenersPage({ params }: { params: Params }) 
       ) : (
         latest && (
           <FactEmptyState
-            icon={Network}
+            icon={NetworkIcon}
             title="No listening ports"
             description="The agent found no TCP sockets in LISTEN state and no bound UDP sockets on this host."
             collectors={["tcp_listeners", "udp_listeners"]}

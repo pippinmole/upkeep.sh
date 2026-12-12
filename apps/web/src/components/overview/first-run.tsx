@@ -1,4 +1,5 @@
-import { Container, Radar, ShieldCheck } from "lucide-react";
+import { ShieldCheckIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Container, Radar } from "lucide-react";
 import Link from "next/link";
 
 import { AddHostDialog } from "@/app/dashboard/hosts/add-host-dialog";
@@ -25,7 +26,7 @@ const STEPS = [
     body: "The agent sends its first snapshot within a minute of starting.",
   },
   {
-    icon: ShieldCheck,
+    icon: ShieldCheckIcon,
     title: "See what needs fixing",
     body: "Vulnerabilities, open ports and pending reboots show up here, most urgent first.",
   },
@@ -50,15 +51,15 @@ export function FirstRunHero({
         <ol className="grid gap-6 md:grid-cols-3">
           {STEPS.map((s, i) => (
             <li key={s.title} className="flex gap-3">
-              <span className="bg-primary text-primary-foreground flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold tabular-nums">
+              <span className="bg-chatcn-primary text-chatcn-primary-fg flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold tabular-nums">
                 {i + 1}
               </span>
               <div className="flex flex-col gap-1">
                 <p className="flex items-center gap-2 font-medium">
-                  <s.icon className="text-muted-foreground size-4" aria-hidden />
+                  <s.icon className="text-chatcn-fg-muted size-4" aria-hidden />
                   {s.title}
                 </p>
-                <p className="text-muted-foreground text-sm">{s.body}</p>
+                <p className="text-chatcn-fg-muted text-sm">{s.body}</p>
               </div>
             </li>
           ))}

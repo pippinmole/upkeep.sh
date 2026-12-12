@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
+import { ChevronRightIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { DataTableColumnHeader } from "@/components/data-table/data-table-column-header";
 import { dataTableColumnHelper } from "@/components/data-table/features";
@@ -54,7 +54,7 @@ export const agentColumns = col.columns([
         aria-expanded={row.getIsExpanded()}
         aria-label={row.getIsExpanded() ? "Hide hosts" : "Show hosts"}
       >
-        <ChevronRight
+        <ChevronRightIcon
           className={cn("size-4 transition-transform", row.getIsExpanded() && "rotate-90")}
         />
       </Button>
@@ -103,7 +103,7 @@ export const agentColumns = col.columns([
     ),
     cell: ({ row }) => {
       const v = vulnSummary(row.original);
-      if (v.open === 0) return <span className="text-muted-foreground">0</span>;
+      if (v.open === 0) return <span className="text-chatcn-fg-muted">0</span>;
       return (
         <span className="inline-flex flex-wrap items-center justify-end gap-1">
           {v.top && <SeverityBadge severity={v.top} />}
@@ -124,12 +124,12 @@ export const agentColumns = col.columns([
   col.accessor("lastSeenAt", {
     header: ({ column }) => <DataTableColumnHeader column={column} title="Last seen" />,
     sortFn: (a, b) => time(a.original.lastSeenAt) - time(b.original.lastSeenAt),
-    cell: ({ row }) => <TimeAgo iso={row.original.lastSeenAt} className="text-muted-foreground" />,
+    cell: ({ row }) => <TimeAgo iso={row.original.lastSeenAt} className="text-chatcn-fg-muted" />,
   }),
   col.accessor("createdAt", {
     header: ({ column }) => <DataTableColumnHeader column={column} title="Created" />,
     sortFn: (a, b) => time(a.original.createdAt) - time(b.original.createdAt),
-    cell: ({ row }) => <TimeAgo iso={row.original.createdAt} className="text-muted-foreground" />,
+    cell: ({ row }) => <TimeAgo iso={row.original.createdAt} className="text-chatcn-fg-muted" />,
   }),
   col.display({
     id: "actions",

@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { DownloadIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { Button } from "@/components/ui/button";
 
@@ -24,7 +24,7 @@ export function ExportButton({
     <Button asChild variant="outline">
       {/* A plain <a>: a route handler download, not a client navigation. */}
       <a href={href} download title={title} aria-label={title}>
-        <Download aria-hidden />
+        <DownloadIcon aria-hidden />
         {filtered ? `Export filtered (${total})` : `Export all (${total})`}
       </a>
     </Button>

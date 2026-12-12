@@ -12,7 +12,7 @@ import { RevokeTokenButton } from "./revoke-token-button";
 const col = dataTableColumnHelper<ApiTokenRow>();
 
 function Time({ iso, never }: { iso: string | null; never: string }) {
-  if (!iso) return <span className="text-muted-foreground">{never}</span>;
+  if (!iso) return <span className="text-chatcn-fg-muted">{never}</span>;
   return (
     <span className="whitespace-nowrap" title={formatDateTime(iso)}>
       {relativeTime(iso)}
@@ -23,7 +23,7 @@ function Time({ iso, never }: { iso: string | null; never: string }) {
 // The expiry date, with a badge from 7 days before. The state comes from
 // the server, so it doesn't depend on the browser's clock.
 function Expires({ token }: { token: ApiTokenRow }) {
-  if (!token.expiresAt) return <span className="text-muted-foreground">Never</span>;
+  if (!token.expiresAt) return <span className="text-chatcn-fg-muted">Never</span>;
   return (
     <span
       className="flex items-center gap-2 whitespace-nowrap"
@@ -51,7 +51,7 @@ function columns(isAdmin: boolean, currentUserId: string) {
         <div className="flex min-w-0 flex-col">
           <span className="truncate font-medium">{row.original.name}</span>
           {row.original.start && (
-            <code className="text-muted-foreground truncate text-xs">{row.original.start}…</code>
+            <code className="text-chatcn-fg-muted truncate text-xs">{row.original.start}…</code>
           )}
         </div>
       ),
@@ -65,7 +65,7 @@ function columns(isAdmin: boolean, currentUserId: string) {
               <span className="whitespace-nowrap" title={row.original.email ?? undefined}>
                 {row.original.username ?? row.original.email ?? "—"}
                 {row.original.userId === currentUserId && (
-                  <span className="text-muted-foreground ml-1.5 text-xs">(you)</span>
+                  <span className="text-chatcn-fg-muted ml-1.5 text-xs">(you)</span>
                 )}
               </span>
             ),

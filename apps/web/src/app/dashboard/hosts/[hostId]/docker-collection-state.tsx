@@ -1,4 +1,5 @@
-import { AlertTriangle, Boxes, Network, PlugZap, type LucideIcon } from "lucide-react";
+import { TriangleAlertIcon, NetworkIcon, type LucideIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Boxes, PlugZap } from "lucide-react";
 
 import { RegisterAgentDialog } from "@/app/dashboard/agents/register-agent-dialog";
 import {
@@ -51,7 +52,7 @@ export async function DockerCollectionState({
   );
   if (state.kind === "ok" && hasRows) {
     return state.truncated ? (
-      <p className="text-muted-foreground text-xs">
+      <p className="text-chatcn-fg-muted text-xs">
         The agent hit a size cap in the latest snapshot, so this list may be incomplete (entries are
         only added, not removed, until a complete list arrives).
       </p>
@@ -75,7 +76,7 @@ export async function DockerCollectionState({
       <Alert>
         <content.icon className={cn(content.warn && "text-warning-fg!", "size-4")} />
         <AlertTitle>{content.title}</AlertTitle>
-        <AlertDescription className="text-muted-foreground">
+        <AlertDescription className="text-chatcn-fg-muted">
           {content.body}
           {stale}
         </AlertDescription>
@@ -120,12 +121,12 @@ function describe(
       const by = agentNames(agents, true) ?? "another agent";
       const mode = agents.find((a) => a.mode !== "local")?.mode ?? "ssh";
       return {
-        icon: Network,
+        icon: NetworkIcon,
         title: "Docker data needs an agent on this host",
         body: (
           <>
             This host is collected over {mode.toUpperCase()} by{" "}
-            <span className="text-foreground font-medium">{by}</span>, which can only read files.
+            <span className="text-chatcn-fg font-medium">{by}</span>, which can only read files.
             Install the agent on the host itself, with Docker collection enabled, to see its
             containers and images.
           </>
@@ -142,7 +143,7 @@ function describe(
             <p>
               {by ? (
                 <>
-                  <span className="text-foreground font-medium">{by}</span> has
+                  <span className="text-chatcn-fg font-medium">{by}</span> has
                 </>
               ) : (
                 "The agent has"
@@ -150,7 +151,7 @@ function describe(
               no Docker socket mounted. To collect containers and images, add this mount to the
               agent&apos;s container and re-create it:
             </p>
-            <pre className="bg-muted text-foreground w-fit max-w-full overflow-x-auto rounded-md border px-3 py-2 text-left text-xs">
+            <pre className="bg-chatcn-fill text-chatcn-fg w-fit max-w-full overflow-x-auto rounded-md border px-3 py-2 text-left text-xs">
               {DOCKER_SOCKET_MOUNT}
             </pre>
             <p className="text-xs">
@@ -164,7 +165,7 @@ function describe(
     }
     case "engine_unavailable":
       return {
-        icon: AlertTriangle,
+        icon: TriangleAlertIcon,
         warn: true,
         title: "The Docker engine isn't reachable",
         body: (
@@ -174,7 +175,7 @@ function describe(
               {state.error ? ":" : "."}
             </p>
             {state.error && (
-              <pre className="bg-muted text-foreground w-fit max-w-full overflow-x-auto rounded-md border px-3 py-2 text-left text-xs whitespace-pre-wrap">
+              <pre className="bg-chatcn-fill text-chatcn-fg w-fit max-w-full overflow-x-auto rounded-md border px-3 py-2 text-left text-xs whitespace-pre-wrap">
                 {state.error}
               </pre>
             )}
@@ -188,7 +189,7 @@ function describe(
       };
     case "error":
       return {
-        icon: AlertTriangle,
+        icon: TriangleAlertIcon,
         warn: true,
         title: `Couldn't collect ${what} in the latest snapshot`,
         body: (

@@ -1,18 +1,18 @@
 "use client";
 
-import { MoreHorizontal, Plus } from "lucide-react";
+import { EllipsisIcon, PlusIcon } from "@upkeep/ui/lib/chatcn-icons";
 import { useState, useTransition } from "react";
 
 import { ConfirmDialog } from "@/components/notifications/shared";
 import { adminOnly } from "@/components/viewer-context";
 import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@upkeep/ui/components/chatcn/menu";
 import type { AlertRuleRow } from "@/lib/queries-alerts";
 import type { ChannelRow, ScopeHost } from "@/lib/queries-notifications";
 
@@ -28,34 +28,36 @@ function RuleActionsControl({ rule, ctx }: { rule: AlertRuleRow; ctx: RuleCtx })
   const [, startToggle] = useTransition();
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-8"
-            aria-label={`Actions for ${rule.name}`}
-          >
-            <MoreHorizontal className="size-4" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={() => setEditing(true)}>Edit</DropdownMenuItem>
-          <DropdownMenuItem
-            onSelect={() =>
+      <Menu>
+        <MenuTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-8"
+              aria-label={`Actions for ${rule.name}`}
+            />
+          }
+        >
+          <EllipsisIcon className="size-4" />
+        </MenuTrigger>
+        <MenuContent align="end">
+          <MenuItem onClick={() => setEditing(true)}>Edit</MenuItem>
+          <MenuItem
+            onClick={() =>
               startToggle(async () => {
                 await setAlertRuleEnabled(rule.id, !rule.enabled);
               })
             }
           >
             {rule.enabled ? "Disable" : "Enable"}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem className="text-destructive" onSelect={() => setDeleting(true)}>
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem className="text-chatcn-red" onClick={() => setDeleting(true)}>
             Delete
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </MenuItem>
+        </MenuContent>
+      </Menu>
       {editing && (
         <RuleDialog
           key={rule.id}
@@ -85,7 +87,7 @@ function AddRuleButtonControl(ctx: RuleCtx) {
   return (
     <>
       <Button onClick={() => setOpen(true)}>
-        <Plus />
+        <PlusIcon />
         New rule
       </Button>
       {open && <RuleDialog open={open} onOpenChange={setOpen} {...ctx} />}

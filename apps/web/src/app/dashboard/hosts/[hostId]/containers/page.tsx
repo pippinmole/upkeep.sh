@@ -32,7 +32,7 @@ export default async function HostContainersPage({ params }: { params: Params })
         <h2 className="font-semibold">
           Containers{" "}
           {rows.length > 0 && (
-            <span className="text-muted-foreground text-sm font-normal">
+            <span className="text-chatcn-fg-muted text-sm font-normal">
               {running} running of {rows.length}
             </span>
           )}

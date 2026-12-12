@@ -1,14 +1,12 @@
 "use client";
 
 import {
-  Boxes,
-  Container,
   type LucideIcon,
-  Package,
-  RadioTower,
-  Server,
-  ShieldAlert,
-} from "lucide-react";
+  PackageIcon,
+  ServerIcon,
+  ShieldAlertIcon,
+} from "@upkeep/ui/lib/chatcn-icons";
+import { Boxes, Container, RadioTower } from "lucide-react";
 
 import { CommandGroup, CommandItem } from "@/components/ui/command";
 import type { SearchResponse, SearchResult } from "@/lib/search/map";
@@ -17,9 +15,9 @@ import { cn } from "@/lib/utils";
 
 // Display order and headings of the server's result groups.
 const GROUPS: { key: SearchGroup; heading: string; icon: LucideIcon }[] = [
-  { key: "vulnerabilities", heading: "Vulnerabilities", icon: ShieldAlert },
-  { key: "hosts", heading: "Hosts", icon: Server },
-  { key: "packages", heading: "Packages", icon: Package },
+  { key: "vulnerabilities", heading: "Vulnerabilities", icon: ShieldAlertIcon },
+  { key: "hosts", heading: "Hosts", icon: ServerIcon },
+  { key: "packages", heading: "Packages", icon: PackageIcon },
   { key: "images", heading: "Images", icon: Boxes },
   { key: "containers", heading: "Containers", icon: Container },
   { key: "agents", heading: "Agents", icon: RadioTower },
@@ -55,13 +53,13 @@ function ResultItem({
 }) {
   return (
     <CommandItem value={itemValue(group, result)} onSelect={() => onSelect(result.href)}>
-      <Icon className="text-muted-foreground" />
+      <Icon className="text-chatcn-fg-muted" />
       <div className="flex min-w-0 flex-1 flex-col">
         <span className={cn("truncate", group === "vulnerabilities" && "font-mono")}>
           {result.title}
         </span>
         {result.subtitle && (
-          <span className="text-muted-foreground truncate text-xs">{result.subtitle}</span>
+          <span className="text-chatcn-fg-muted truncate text-xs">{result.subtitle}</span>
         )}
       </div>
       {result.badge && (
@@ -69,8 +67,8 @@ function ResultItem({
           className={cn(
             "ml-auto shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-medium uppercase",
             result.badge === "KEV"
-              ? "border-destructive/40 text-destructive"
-              : "text-muted-foreground",
+              ? "border-chatcn-red/40 text-chatcn-red"
+              : "text-chatcn-fg-muted",
           )}
         >
           {result.badge}

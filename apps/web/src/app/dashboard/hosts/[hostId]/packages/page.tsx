@@ -1,4 +1,4 @@
-import { History, Info, Package } from "lucide-react";
+import { HistoryIcon, InfoIcon, PackageIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -76,7 +76,7 @@ function columns(opts: {
           </Link>
           {r.sourceName && r.sourceName !== r.name && (
             <span
-              className="text-muted-foreground text-xs"
+              className="text-chatcn-fg-muted text-xs"
               title={
                 r.sourceVersion && r.sourceVersion !== r.version
                   ? `Source ${r.sourceName} ${r.sourceVersion}`
@@ -101,7 +101,7 @@ function columns(opts: {
     {
       key: "arch",
       header: "Arch",
-      className: "text-muted-foreground",
+      className: "text-chatcn-fg-muted",
       cell: (r) => <span className="font-mono text-xs">{r.arch || "—"}</span>,
     },
     {
@@ -142,7 +142,7 @@ function columns(opts: {
               {r.maxFixedVersion}
             </span>
           ) : (
-            <span className="text-muted-foreground text-xs">no standard fix</span>
+            <span className="text-chatcn-fg-muted text-xs">no standard fix</span>
           )
         ) : null,
     },
@@ -151,7 +151,7 @@ function columns(opts: {
       header: "Ecosystem",
       cell: (r) => (
         <Badge variant="outline" className="font-normal">
-          <EcosystemIcon ecosystem={r.ecosystem} size={12} className="text-muted-foreground" />
+          <EcosystemIcon ecosystem={r.ecosystem} size={12} className="text-chatcn-fg-muted" />
           {r.ecosystem}
         </Badge>
       ),
@@ -159,7 +159,7 @@ function columns(opts: {
     {
       key: "since",
       header: "Installed since",
-      className: "text-muted-foreground whitespace-nowrap",
+      className: "text-chatcn-fg-muted whitespace-nowrap",
       cell: (r) => <span title={formatDateTime(r.firstSeenAt)}>{formatDate(r.firstSeenAt)}</span>,
     },
     ...(opts.pointInTime
@@ -167,7 +167,7 @@ function columns(opts: {
           {
             key: "removed",
             header: "Removed",
-            className: "text-muted-foreground whitespace-nowrap",
+            className: "text-chatcn-fg-muted whitespace-nowrap",
             cell: (r: HostPackageRow) =>
               r.removedAt ? (
                 <span title={formatDateTime(r.removedAt)}>{formatDate(r.removedAt)}</span>
@@ -219,7 +219,7 @@ export default async function HostPackagesPage({
   if (host.inventory.length === 0) {
     return (
       <EmptyState
-        icon={Package}
+        icon={PackageIcon}
         title="No package inventory yet"
         description="Installed packages appear here once the agent reports its first inventory. If it has reported, check the collector notes above for a failed package source."
       />
@@ -266,7 +266,7 @@ export default async function HostPackagesPage({
       )}
       {at && (
         <Alert>
-          <History className="size-4" />
+          <HistoryIcon className="size-4" />
           <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
             <span>
               Inventory as of <strong>{formatDateTime(at)}</strong>: packages installed at that
@@ -283,7 +283,7 @@ export default async function HostPackagesPage({
         </Alert>
       )}
 
-      <div className="bg-card rounded-lg border">
+      <div className="bg-chatcn-card rounded-lg border">
         <Table>
           <TableHeader>
             <TableRow>
@@ -295,7 +295,7 @@ export default async function HostPackagesPage({
           <TableBody>
             {rows.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={cols.length} className="text-muted-foreground h-24 text-center">
+                <TableCell colSpan={cols.length} className="text-chatcn-fg-muted h-24 text-center">
                   {filters.status
                     ? "No packages match this vulnerability filter."
                     : at
@@ -367,7 +367,7 @@ function StatusCell({
       <div className="flex flex-col">
         {link(<span className="font-medium whitespace-nowrap">Vulnerable ({r.vuln.open})</span>)}
         {details.length > 0 && (
-          <span className="text-muted-foreground text-xs whitespace-nowrap">
+          <span className="text-chatcn-fg-muted text-xs whitespace-nowrap">
             {details.join(" · ")}
           </span>
         )}
@@ -385,13 +385,13 @@ function StatusCell({
         ? `Not the running kernel (${r.known.total})`
         : `${r.known.total} matched, no open finding`;
     return link(
-      <span className="text-muted-foreground text-xs whitespace-nowrap">{label}</span>,
+      <span className="text-chatcn-fg-muted text-xs whitespace-nowrap">{label}</span>,
       otherKernel && !pointInTime
         ? "Informational: kernel vulnerabilities are raised only for the running kernel"
         : undefined,
     );
   }
-  return <span className="text-muted-foreground text-xs">—</span>;
+  return <span className="text-chatcn-fg-muted text-xs">—</span>;
 }
 
 function PackageSheet({
@@ -439,7 +439,7 @@ function PackageSheet({
       <div className="flex flex-col gap-3 text-sm">
         {kernelNote && (
           <Alert>
-            <Info className="size-4" />
+            <InfoIcon className="size-4" />
             <AlertDescription>{kernelNote}</AlertDescription>
           </Alert>
         )}
@@ -450,7 +450,7 @@ function PackageSheet({
           </p>
         )}
         {pkg.matchSource === null && vulns.length === 0 && (
-          <p className="text-muted-foreground">
+          <p className="text-chatcn-fg-muted">
             This package isn&apos;t matched against advisories (not a deb from a supported release,
             or a kernel metapackage/header package).
           </p>
@@ -467,7 +467,7 @@ function PackageSheet({
                 ) : (
                   <Badge
                     variant="outline"
-                    className="text-muted-foreground font-normal"
+                    className="text-chatcn-fg-muted font-normal"
                     title={
                       otherKernel
                         ? "Not the running kernel: informational, no finding raised"
@@ -480,7 +480,7 @@ function PackageSheet({
                 {v.isKev && <KevBadge />}
               </div>
               {v.description && (
-                <p className="text-muted-foreground line-clamp-3 text-xs">{v.description}</p>
+                <p className="text-chatcn-fg-muted line-clamp-3 text-xs">{v.description}</p>
               )}
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <ScoreLine
@@ -490,7 +490,7 @@ function PackageSheet({
                 />
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="text-muted-foreground">Fixed in</span>
+                <span className="text-chatcn-fg-muted">Fixed in</span>
                 <FixCell fixedVersion={v.fixedVersion} fixChannel={v.fixChannel} />
               </div>
               <AdvisoryLinks ids={v.advisoryIds} />

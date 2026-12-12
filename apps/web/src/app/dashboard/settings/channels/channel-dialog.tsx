@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertTriangle, Loader2 } from "lucide-react";
+import { TriangleAlertIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import { useState, useTransition } from "react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -122,13 +123,13 @@ export function ChannelDialog({
           <form onSubmit={submit} className="flex flex-col gap-4">
             {error && (
               <Alert variant="destructive">
-                <AlertTriangle className="h-4 w-4" />
+                <TriangleAlertIcon className="h-4 w-4" />
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="channel-name">
-                Name<span className="text-destructive">*</span>
+                Name<span className="text-chatcn-red">*</span>
               </Label>
               <Input
                 id="channel-name"
@@ -138,7 +139,7 @@ export function ChannelDialog({
                 aria-invalid={!!errors.name}
                 onChange={(e) => setName(e.target.value)}
               />
-              {errors.name && <p className="text-destructive text-xs">{errors.name}</p>}
+              {errors.name && <p className="text-chatcn-red text-xs">{errors.name}</p>}
             </div>
             {spec ? (
               <ChannelFields
@@ -152,7 +153,7 @@ export function ChannelDialog({
                 rotating={rotating}
               />
             ) : (
-              <p className="text-muted-foreground text-sm">
+              <p className="text-chatcn-fg-muted text-sm">
                 This channel type ({type}) is not supported by this version.
               </p>
             )}
@@ -161,7 +162,7 @@ export function ChannelDialog({
                 Cancel
               </Button>
               <Button type="submit" disabled={pending || !spec}>
-                {pending && <Loader2 className="animate-spin" />}
+                {pending && <Spinner />}
                 {mode === "create" ? "Add channel" : "Save"}
               </Button>
             </DialogFooter>

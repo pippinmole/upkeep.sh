@@ -22,20 +22,20 @@ export function StatCard({
 }) {
   const body = (
     <>
-      <p className="text-muted-foreground text-sm font-medium">{title}</p>
+      <p className="text-chatcn-fg-muted text-sm font-medium">{title}</p>
       <p className="mt-1 text-3xl font-semibold tabular-nums">{value}</p>
-      {children && <div className="text-muted-foreground mt-2 text-sm">{children}</div>}
+      {children && <div className="text-chatcn-fg-muted mt-2 text-sm">{children}</div>}
     </>
   );
   return href ? (
     <Link
       href={href}
-      className="bg-card hover:bg-accent/50 rounded-lg border p-4 transition-colors"
+      className="bg-chatcn-card hover:bg-chatcn-fill-hover/50 rounded-lg border p-4 transition-colors"
     >
       {body}
     </Link>
   ) : (
-    <div className="bg-card rounded-lg border p-4">{body}</div>
+    <div className="bg-chatcn-card rounded-lg border p-4">{body}</div>
   );
 }
 
@@ -47,7 +47,7 @@ const METRIC_TONE: Record<MetricTone, { chip: string; value: string }> = {
   kev: { chip: "bg-kev/10 text-kev", value: "text-kev" },
   critical: { chip: "bg-sev-critical/10 text-sev-critical-fg", value: "text-sev-critical-fg" },
   warning: { chip: "bg-warning/10 text-warning-fg", value: "text-warning-fg" },
-  neutral: { chip: "bg-muted text-muted-foreground", value: "" },
+  neutral: { chip: "bg-chatcn-fill text-chatcn-fg-muted", value: "" },
 };
 
 // The Overview's coloured stat row: one number, an icon in its tone, and a
@@ -71,7 +71,7 @@ export function MetricCard({
   const body = (
     <>
       <div className="flex items-center justify-between gap-2">
-        <p className="text-muted-foreground text-sm font-medium">{title}</p>
+        <p className="text-chatcn-fg-muted text-sm font-medium">{title}</p>
         <span
           aria-hidden
           className={cn(
@@ -85,12 +85,12 @@ export function MetricCard({
       <p className={cn("mt-1 text-3xl font-semibold tabular-nums", value > 0 && t.value)}>
         {value.toLocaleString("en-US")}
       </p>
-      {children && <div className="text-muted-foreground mt-1 text-sm">{children}</div>}
+      {children && <div className="text-chatcn-fg-muted mt-1 text-sm">{children}</div>}
     </>
   );
-  const cls = "bg-card rounded-lg border p-4 shadow-xs";
+  const cls = "bg-chatcn-card rounded-lg border p-4 shadow-chatcn-xs";
   return href ? (
-    <Link href={href} className={cn(cls, "hover:bg-accent/50 transition-colors")}>
+    <Link href={href} className={cn(cls, "hover:bg-chatcn-fill-hover/50 transition-colors")}>
       {body}
     </Link>
   ) : (
@@ -104,7 +104,7 @@ export function MetricCard({
 export function CardTitle({ scope, children }: { scope: string; children: React.ReactNode }) {
   return (
     <h2 className="font-semibold">
-      <span className="text-muted-foreground block text-xs font-medium tracking-wide uppercase">
+      <span className="text-chatcn-fg-muted block text-xs font-medium tracking-wide uppercase">
         {scope}
       </span>
       {children}
@@ -136,7 +136,7 @@ export function SeverityBars({
               <SeverityBadge severity={s} />
             </span>
           )}
-          <div className="bg-muted h-2 flex-1 overflow-hidden rounded-full">
+          <div className="bg-chatcn-fill h-2 flex-1 overflow-hidden rounded-full">
             <div
               className="h-full rounded-full"
               style={{

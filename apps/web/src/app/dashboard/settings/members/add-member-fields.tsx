@@ -73,7 +73,7 @@ export function AddMemberFields({
               onChange={(e) => onChange(f.key, e.target.value)}
             />
             {f.hint && (
-              <p id={`${id}-hint`} className="text-muted-foreground text-xs">
+              <p id={`${id}-hint`} className="text-chatcn-fg-muted text-xs">
                 {f.hint}
               </p>
             )}

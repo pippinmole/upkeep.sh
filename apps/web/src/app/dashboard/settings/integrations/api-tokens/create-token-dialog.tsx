@@ -1,9 +1,10 @@
 "use client";
 
-import { AlertTriangle, Loader2, Plus } from "lucide-react";
+import { TriangleAlertIcon, PlusIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import { useState, useTransition } from "react";
 
-import { CopyButton } from "@/components/copy-button";
+import { CopyButton } from "@upkeep/ui/components/chatcn/copy-button";
 import { FieldError } from "@/components/notifications/shared";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -50,11 +51,7 @@ function CopyField({ id, label, value }: { id: string; label: string; value: str
           className="pr-10 font-mono text-xs"
           onFocus={(e) => e.currentTarget.select()}
         />
-        <CopyButton
-          variant="ghost"
-          className="absolute top-1/2 right-1 size-7 -translate-y-1/2"
-          text={value}
-        />
+        <CopyButton className="absolute top-1/2 right-1 -translate-y-1/2" value={value} />
       </div>
     </div>
   );
@@ -106,7 +103,7 @@ export function CreateTokenButton({ mcpUrl }: { mcpUrl: string }) {
   return (
     <>
       <Button onClick={() => change(true)}>
-        <Plus />
+        <PlusIcon />
         Create token
       </Button>
       <Dialog open={open} onOpenChange={change}>
@@ -123,7 +120,7 @@ export function CreateTokenButton({ mcpUrl }: { mcpUrl: string }) {
                 </DialogDescription>
               </DialogHeader>
               <Alert className="border-warning/40 bg-warning/10 text-warning-fg [&>svg]:text-warning-fg">
-                <AlertTriangle className="h-4 w-4" />
+                <TriangleAlertIcon className="h-4 w-4" />
                 <AlertTitle>Copy the token now</AlertTitle>
                 <AlertDescription>
                   It isn&rsquo;t shown again. If it&rsquo;s lost, revoke it and create a new one.
@@ -181,14 +178,14 @@ export function CreateTokenButton({ mcpUrl }: { mcpUrl: string }) {
                   </SelectContent>
                 </Select>
                 {expiry === "never" && (
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-chatcn-fg-muted text-xs">
                     It works until it&rsquo;s revoked. Check its last use now and then.
                   </p>
                 )}
               </div>
               {error && (
                 <Alert variant="destructive">
-                  <AlertTriangle className="h-4 w-4" />
+                  <TriangleAlertIcon className="h-4 w-4" />
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
               )}
@@ -202,7 +199,7 @@ export function CreateTokenButton({ mcpUrl }: { mcpUrl: string }) {
                   Cancel
                 </Button>
                 <Button type="submit" disabled={pending}>
-                  {pending && <Loader2 className="animate-spin" />}
+                  {pending && <Spinner />}
                   {pending ? "Creating…" : "Create token"}
                 </Button>
               </DialogFooter>

@@ -1,4 +1,4 @@
-import { AlertTriangle, Hourglass, type LucideIcon } from "lucide-react";
+import { TriangleAlertIcon, HourglassIcon, type LucideIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { EmptyState } from "@/components/empty-state";
 import { collectorLabel } from "@/lib/host-page";
@@ -19,7 +19,7 @@ export function FactFreshnessNote({
   if (!freshness) {
     return (
       <EmptyState
-        icon={Hourglass}
+        icon={HourglassIcon}
         className="mt-3"
         title={`No ${label} reported yet`}
         description="This needs an agent version with this collector, and the collector must succeed (see the collector notes above)."
@@ -27,7 +27,7 @@ export function FactFreshnessNote({
     );
   }
   return (
-    <p className="text-muted-foreground text-sm">
+    <p className="text-chatcn-fg-muted text-sm">
       {label[0].toUpperCase() + label.slice(1)} confirmed{" "}
       <span title={formatDateTime(freshness.confirmedAt)}>
         {relativeTime(freshness.confirmedAt)}
@@ -79,7 +79,7 @@ export function FactEmptyState({
 
   return (
     <EmptyState
-      icon={failed.length > 0 ? AlertTriangle : icon}
+      icon={failed.length > 0 ? TriangleAlertIcon : icon}
       title={heading}
       description={body}
       variant={variant}

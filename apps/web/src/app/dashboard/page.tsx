@@ -1,4 +1,5 @@
-import { Bug, Flame, SearchX, TriangleAlert } from "lucide-react";
+import { BugIcon, SearchXIcon, TriangleAlertIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Flame } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -105,7 +106,7 @@ export default async function DashboardPage() {
             title="Open vulnerabilities"
             value={v.open}
             tone="neutral"
-            icon={<Bug />}
+            icon={<BugIcon />}
             href={`${VULNS}?kind=package`}
           >
             {plural(stats.distinctOpenVulns, "distinct vulnerability", "distinct vulnerabilities")}{" "}
@@ -126,7 +127,7 @@ export default async function DashboardPage() {
             title="Critical + High"
             value={critHigh}
             tone="critical"
-            icon={<TriangleAlert />}
+            icon={<TriangleAlertIcon />}
             href={
               v.bySeverity.critical > 0
                 ? `${VULNS}?kind=package&severity=critical`
@@ -142,13 +143,13 @@ export default async function DashboardPage() {
             title="No fix yet"
             value={v.unfixed}
             tone="neutral"
-            icon={<SearchX />}
+            icon={<SearchXIcon />}
             href={v.unfixed > 0 ? `${VULNS}?kind=package&fix=none` : undefined}
           >
             No fixed version published yet
           </MetricCard>
         </div>
-        <p className="text-muted-foreground text-xs">
+        <p className="text-chatcn-fg-muted text-xs">
           Host packages only: container images are counted separately below.
         </p>
       </section>
@@ -207,7 +208,7 @@ function HostSeverityCard({
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
         {v.open === 0 ? (
-          <p className="text-muted-foreground text-sm">No open host package findings.</p>
+          <p className="text-chatcn-fg-muted text-sm">No open host package findings.</p>
         ) : (
           <>
             <SeverityBars
@@ -224,7 +225,7 @@ function HostSeverityCard({
                       <Link href={r.href} className="hover:underline">
                         {r.label}
                       </Link>
-                      <span className="text-muted-foreground block text-xs">{r.help}</span>
+                      <span className="text-chatcn-fg-muted block text-xs">{r.help}</span>
                     </dt>
                     <dd className="text-right text-lg font-semibold tabular-nums">{r.value}</dd>
                   </div>

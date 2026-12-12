@@ -1,4 +1,4 @@
-import { Ban } from "lucide-react";
+import { BanIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { Badge } from "@/components/ui/badge";
 import type { MemberRow } from "@/lib/queries-members";
@@ -19,7 +19,7 @@ export function MemberStatusBadge({ status }: { status: MemberStatus }) {
   if (status === "disabled") {
     return (
       <Badge variant="neutral" className="whitespace-nowrap">
-        <Ban />
+        <BanIcon />
         Disabled
       </Badge>
     );

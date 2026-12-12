@@ -1,4 +1,4 @@
-import { History } from "lucide-react";
+import { HistoryIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -97,7 +97,7 @@ const KIND_BADGE = {
 // matches (software_vulnerabilities) between the two versions.
 function EffectCell({ effect }: { effect: ChangeEffect | undefined }) {
   if (!effect || (effect.fixed === 0 && effect.introduced === 0)) {
-    return <span className="text-muted-foreground">—</span>;
+    return <span className="text-chatcn-fg-muted">—</span>;
   }
   return (
     <div className="flex flex-col text-xs">
@@ -127,7 +127,7 @@ function PackageCell({ e }: { e: RangeEvent }) {
         {e.name}
       </Link>
       {e.sourceName && e.sourceName !== e.name && (
-        <span className="text-muted-foreground font-mono text-xs">src: {e.sourceName}</span>
+        <span className="text-chatcn-fg-muted font-mono text-xs">src: {e.sourceName}</span>
       )}
     </div>
   );
@@ -168,7 +168,7 @@ export default async function HostHistoryPage({
   if (ats.length === 0) {
     return (
       <EmptyState
-        icon={History}
+        icon={HistoryIcon}
         title={before ? "No older changes" : "No changes yet"}
         description={
           before
@@ -227,7 +227,7 @@ export default async function HostHistoryPage({
   const days = ats.map((at) => formatDate(at));
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-muted-foreground text-sm">
+      <p className="text-chatcn-fg-muted text-sm">
         Package, container and image changes per applied snapshot, newest first. Times are the
         snapshot&apos;s collection time. Security effect compares the two package versions against
         today&apos;s advisory data, not what was known at the time.
@@ -248,11 +248,11 @@ export default async function HostHistoryPage({
         return (
           <section key={at} className="flex flex-col gap-2">
             {showDay && <h2 className="mt-2 text-sm font-semibold">{day}</h2>}
-            <div className="bg-card rounded-lg border">
+            <div className="bg-chatcn-card rounded-lg border">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                   <span className="font-medium">{formatDateTime(at)}</span>
-                  <span className="text-muted-foreground">
+                  <span className="text-chatcn-fg-muted">
                     {[
                       ...[...baselineCount].map(
                         ([eco, n]) => `initial ${eco} inventory: ${n} packages`,
@@ -275,7 +275,7 @@ export default async function HostHistoryPage({
                 {pb.hasPackages && (
                   <Link
                     href={`${base}/packages?at=${encodeURIComponent(at)}`}
-                    className="text-muted-foreground hover:text-foreground text-xs hover:underline"
+                    className="text-chatcn-fg-muted hover:text-chatcn-fg text-xs hover:underline"
                   >
                     Inventory after this change
                   </Link>
@@ -307,24 +307,24 @@ export default async function HostHistoryPage({
                           <TableCell className="font-mono text-xs">
                             {isPair(c) ? (
                               <>
-                                <span className="text-muted-foreground">{c.from.version}</span>
+                                <span className="text-chatcn-fg-muted">{c.from.version}</span>
                                 {" → "}
                                 {c.to.version}
                               </>
                             ) : c.kind === "removed" ? (
-                              <span className="text-muted-foreground line-through">
+                              <span className="text-chatcn-fg-muted line-through">
                                 {c.e.version}
                               </span>
                             ) : (
                               c.e.version
                             )}
                           </TableCell>
-                          <TableCell className="text-muted-foreground">{e.arch || "—"}</TableCell>
+                          <TableCell className="text-chatcn-fg-muted">{e.arch || "—"}</TableCell>
                           <TableCell>
                             {isPair(c) ? (
                               <EffectCell effect={effects.get(pairKey(c.from, c.to))} />
                             ) : (
-                              <span className="text-muted-foreground">—</span>
+                              <span className="text-chatcn-fg-muted">—</span>
                             )}
                           </TableCell>
                         </TableRow>

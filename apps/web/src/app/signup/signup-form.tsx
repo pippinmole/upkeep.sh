@@ -1,6 +1,7 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
+
 import { useActionState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,7 @@ export function SignupForm() {
           required
           aria-describedby="username-help"
         />
-        <p id="username-help" className="text-muted-foreground text-xs">
+        <p id="username-help" className="text-chatcn-fg-muted text-xs">
           3 to 30 characters: letters, numbers, underscores and dots
         </p>
       </div>
@@ -58,17 +59,17 @@ export function SignupForm() {
           required
           aria-describedby="password-help"
         />
-        <p id="password-help" className="text-muted-foreground text-xs">
+        <p id="password-help" className="text-chatcn-fg-muted text-xs">
           At least 8 characters
         </p>
       </div>
       {state.error && (
-        <p role="alert" className="text-destructive text-sm">
+        <p role="alert" className="text-chatcn-red text-sm">
           {state.error}
         </p>
       )}
       <Button type="submit" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />}
+        {pending && <Spinner />}
         Create account
       </Button>
     </form>

@@ -1,4 +1,5 @@
-import { Box, Container, type LucideIcon } from "lucide-react";
+import { BoxIcon, type LucideIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Container } from "lucide-react";
 
 import { registryOf } from "@/lib/image-key";
 import { cn } from "@/lib/utils";
@@ -40,7 +41,7 @@ export function RegistryLogo({
   className?: string;
 }) {
   const host = repo && repo !== "_untagged" ? registryOf(repo) : "";
-  const info: RegistryInfo = host ? registryInfo(host) : { name: "Untagged image", icon: Box };
+  const info: RegistryInfo = host ? registryInfo(host) : { name: "Untagged image", icon: BoxIcon };
   const labelled = showHost && host !== "";
   const icon = (
     <MarkOrIcon
@@ -49,7 +50,7 @@ export function RegistryLogo({
       size={size}
       colored={colored}
       title={labelled ? "" : info.name}
-      className={cn(!host && "text-muted-foreground", !labelled && className)}
+      className={cn(!host && "text-chatcn-fg-muted", !labelled && className)}
     />
   );
   if (!labelled) return icon;

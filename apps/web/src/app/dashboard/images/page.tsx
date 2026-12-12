@@ -1,4 +1,5 @@
-import { Container, Plus } from "lucide-react";
+import { PlusIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Container } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -46,10 +47,7 @@ const MAX_TAGS = 6;
 function RepoScoreCell({ sc }: { sc: RepoScore | undefined }) {
   if (!sc) {
     return (
-      <span
-        className="text-muted-foreground text-xs"
-        title="No host has inspected these images yet"
-      >
+      <span className="text-chatcn-fg-muted text-xs" title="No host has inspected these images yet">
         Not inspected
       </span>
     );
@@ -63,7 +61,7 @@ function RepoScoreCell({ sc }: { sc: RepoScore | undefined }) {
         href={imageHref(sc.key.imageId, { platform: sc.key })}
       />
       {sc.keys > 1 && (
-        <span className="text-muted-foreground text-xs">worst of {sc.keys} images</span>
+        <span className="text-chatcn-fg-muted text-xs">worst of {sc.keys} images</span>
       )}
     </div>
   );
@@ -119,7 +117,7 @@ export default async function FleetImagesPage({
             action={
               <Button asChild>
                 <Link href="/dashboard/hosts">
-                  <Plus aria-hidden />
+                  <PlusIcon aria-hidden />
                   Add a host
                 </Link>
               </Button>
@@ -168,7 +166,7 @@ export default async function FleetImagesPage({
         }}
       />
 
-      <div className="bg-card rounded-lg border">
+      <div className="bg-chatcn-card rounded-lg border">
         <Table>
           <TableHeader>
             <TableRow>
@@ -183,7 +181,7 @@ export default async function FleetImagesPage({
           <TableBody>
             {rows.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-muted-foreground h-24 text-center">
+                <TableCell colSpan={6} className="text-chatcn-fg-muted h-24 text-center">
                   {filters.q ? (
                     <NoMatches things="images" clearHref={clearFiltersHref(BASE_PATH)} />
                   ) : (
@@ -198,12 +196,12 @@ export default async function FleetImagesPage({
                   <TableRow key={r.repo || "(untagged)"}>
                     <TableCell className="max-w-sm align-top">
                       <span className="flex min-w-0 items-center gap-2">
-                        <RegistryLogo repo={r.repo} className="text-muted-foreground shrink-0" />
+                        <RegistryLogo repo={r.repo} className="text-chatcn-fg-muted shrink-0" />
                         <Link
                           href={repoHref(r.repo)}
                           className={cn(
                             "truncate font-medium hover:underline",
-                            r.repo ? "font-mono text-sm" : "text-muted-foreground italic",
+                            r.repo ? "font-mono text-sm" : "text-chatcn-fg-muted italic",
                           )}
                           title={r.repo || undefined}
                         >
@@ -213,7 +211,7 @@ export default async function FleetImagesPage({
                     </TableCell>
                     <TableCell className="align-top">
                       {r.repo === "" ? (
-                        <span className="text-muted-foreground text-xs">
+                        <span className="text-chatcn-fg-muted text-xs">
                           No tag or digest (dangling or build cache)
                         </span>
                       ) : (
@@ -234,7 +232,7 @@ export default async function FleetImagesPage({
                                   variant={drift ? "warning" : "outline"}
                                   className={cn(
                                     "font-mono text-xs font-normal",
-                                    t.tag === null && "text-muted-foreground italic",
+                                    t.tag === null && "text-chatcn-fg-muted italic",
                                   )}
                                 >
                                   {t.tag ?? "<none>"}
@@ -244,7 +242,7 @@ export default async function FleetImagesPage({
                             );
                           })}
                           {r.tags.length > shown.length && (
-                            <span className="text-muted-foreground self-center text-xs">
+                            <span className="text-chatcn-fg-muted self-center text-xs">
                               +{r.tags.length - shown.length} more
                             </span>
                           )}

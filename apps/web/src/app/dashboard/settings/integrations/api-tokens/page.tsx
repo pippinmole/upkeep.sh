@@ -1,4 +1,4 @@
-import { KeyRound } from "lucide-react";
+import { KeyRoundIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 
 import { EmptyState } from "@/components/empty-state";
@@ -34,7 +34,7 @@ export default async function ApiTokensPage() {
       </div>
       {tokens.length === 0 ? (
         <EmptyState
-          icon={KeyRound}
+          icon={KeyRoundIcon}
           size="section"
           title="No API tokens"
           description={

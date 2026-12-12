@@ -69,7 +69,7 @@ export const alertColumns = col.columns([
         <div className="flex max-w-md min-w-0 flex-col">
           <span className="font-medium">{r.title}</span>
           {detail && (
-            <span className="text-muted-foreground truncate text-xs" title={detail}>
+            <span className="text-chatcn-fg-muted truncate text-xs" title={detail}>
               {detail}
             </span>
           )}
@@ -90,7 +90,7 @@ export const alertColumns = col.columns([
     id: "rule",
     header: ({ column }) => <DataTableColumnHeader column={column} title="Rule" />,
     cell: ({ row }) => (
-      <span className={row.original.ruleId ? "" : "text-muted-foreground"}>
+      <span className={row.original.ruleId ? "" : "text-chatcn-fg-muted"}>
         {row.original.ruleName}
         {!row.original.ruleId && " (deleted)"}
       </span>
@@ -112,7 +112,7 @@ export const alertColumns = col.columns([
       const r = row.original;
       if (!r.resolvedAt) {
         return (
-          <span className="text-muted-foreground whitespace-nowrap text-xs">
+          <span className="text-chatcn-fg-muted whitespace-nowrap text-xs">
             firing for {duration(r.firedAt, null)}
           </span>
         );
@@ -120,7 +120,7 @@ export const alertColumns = col.columns([
       return (
         <div className="flex flex-col whitespace-nowrap">
           <span title={formatDateTime(r.resolvedAt)}>{relativeTime(r.resolvedAt)}</span>
-          <span className="text-muted-foreground text-xs">
+          <span className="text-chatcn-fg-muted text-xs">
             {RESOLVED_REASON_LABEL[r.resolvedReason ?? ""] ?? r.resolvedReason} · after{" "}
             {duration(r.firedAt, r.resolvedAt)}
           </span>

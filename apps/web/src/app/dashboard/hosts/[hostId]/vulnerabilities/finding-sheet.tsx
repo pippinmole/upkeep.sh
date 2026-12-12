@@ -71,7 +71,7 @@ function FindingItem({ f, hostId }: { f: FindingRow; hostId: string }) {
       <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
         {f.image && (
           <>
-            <dt className="text-muted-foreground">Image</dt>
+            <dt className="text-chatcn-fg-muted">Image</dt>
             <dd>
               <Link
                 href={imageVulnHref(f.image, f.vulnKey, hostId)}
@@ -79,17 +79,17 @@ function FindingItem({ f, hostId }: { f: FindingRow; hostId: string }) {
               >
                 {imageName(f.image)}
               </Link>
-              <span className="text-muted-foreground text-xs"> {platformLabel(f.image)}</span>
+              <span className="text-chatcn-fg-muted text-xs"> {platformLabel(f.image)}</span>
             </dd>
-            <dt className="text-muted-foreground">Containers</dt>
+            <dt className="text-chatcn-fg-muted">Containers</dt>
             <dd className="text-xs">{f.image.containers.join(", ") || "—"}</dd>
           </>
         )}
-        <dt className="text-muted-foreground">Binaries</dt>
+        <dt className="text-chatcn-fg-muted">Binaries</dt>
         <dd className="font-mono text-xs">{f.packages.join(", ") || "—"}</dd>
-        <dt className="text-muted-foreground">Installed</dt>
+        <dt className="text-chatcn-fg-muted">Installed</dt>
         <dd className="font-mono text-xs">{f.installedVersion ?? "—"}</dd>
-        <dt className="text-muted-foreground">{f.image ? "Fix" : "Fixed in"}</dt>
+        <dt className="text-chatcn-fg-muted">{f.image ? "Fix" : "Fixed in"}</dt>
         <dd>
           {f.image ? (
             <ImageFixCell fixes={[{ ...f, origin: f.imageOrigin }]} />
@@ -98,11 +98,11 @@ function FindingItem({ f, hostId }: { f: FindingRow; hostId: string }) {
           )}
           {f.fixAdvisoryId && <AdvisoryLinks ids={[f.fixAdvisoryId]} className="mt-1" />}
         </dd>
-        <dt className="text-muted-foreground">Detected</dt>
+        <dt className="text-chatcn-fg-muted">Detected</dt>
         <dd>
           {formatDateTime(f.firstSeenAt)}
           {f.reopenedAt && (
-            <span className="text-muted-foreground">
+            <span className="text-chatcn-fg-muted">
               {" "}
               · reopened {formatDate(f.reopenedAt)}
               {f.reopenCount > 1 && ` (${f.reopenCount}×)`}
@@ -111,11 +111,11 @@ function FindingItem({ f, hostId }: { f: FindingRow; hostId: string }) {
         </dd>
         {f.kernelRelease && (
           <>
-            <dt className="text-muted-foreground">Kernel</dt>
+            <dt className="text-chatcn-fg-muted">Kernel</dt>
             <dd className="font-mono text-xs">
               {f.kernelRelease}
               {f.runningKernelUnknown && (
-                <span className="text-muted-foreground font-sans"> (running kernel unknown)</span>
+                <span className="text-chatcn-fg-muted font-sans"> (running kernel unknown)</span>
               )}
             </dd>
           </>

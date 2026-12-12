@@ -1,4 +1,4 @@
-import { FileText } from "lucide-react";
+import { FileTextIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 
 import { EmptyState } from "@/components/empty-state";
@@ -42,7 +42,7 @@ export function LatestReportCard({
         <CardAction>
           <Link
             href="/dashboard/reports"
-            className="text-muted-foreground hover:text-foreground text-sm hover:underline"
+            className="text-chatcn-fg-muted hover:text-chatcn-fg text-sm hover:underline"
           >
             All reports
           </Link>
@@ -65,7 +65,7 @@ export function LatestReportCard({
         ) : (
           <EmptyState
             size="inline"
-            icon={FileText}
+            icon={FileTextIcon}
             title="No reports yet"
             description="Schedule a weekly or monthly summary of what to patch first."
             action={
@@ -83,7 +83,7 @@ export function LatestReportCard({
 function Metric({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex flex-col">
-      <dt className="text-muted-foreground text-xs">{label}</dt>
+      <dt className="text-chatcn-fg-muted text-xs">{label}</dt>
       <dd className="text-lg font-semibold tabular-nums">{value.toLocaleString("en-US")}</dd>
     </div>
   );

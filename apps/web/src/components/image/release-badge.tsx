@@ -23,7 +23,7 @@ export function ReleaseNotAssessedBadge({ st }: { st: State }) {
       <Badge variant="dashed" className="font-normal whitespace-nowrap">
         {RELEASE_NOT_ASSESSED_LABEL[st.why]}
       </Badge>
-      <span className="text-muted-foreground text-xs whitespace-nowrap">
+      <span className="text-chatcn-fg-muted text-xs whitespace-nowrap">
         {st.label}
         {st.eol ? ` · EOL ${formatDate(st.eol)}` : " · not assessed"}
       </span>

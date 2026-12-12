@@ -1,6 +1,6 @@
 "use client";
 
-import { Search as SearchIcon } from "lucide-react";
+import { SearchIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { CommandGroup, CommandItem } from "@/components/ui/command";
 import { listHref } from "@/lib/search/links";
@@ -28,7 +28,7 @@ export function ShowAllGroup({
           value={`all:${list}`}
           onSelect={() => onSelect(listHref(list, query))}
         >
-          <SearchIcon className="text-muted-foreground" />
+          <SearchIcon className="text-chatcn-fg-muted" />
           <span>
             All {label} matching <span className="font-medium">“{query}”</span>
           </span>

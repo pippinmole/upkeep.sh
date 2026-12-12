@@ -1,4 +1,4 @@
-import { BellRing, Plug, Send, Users } from "lucide-react";
+import { BellRingIcon, PlugIcon, SendIcon, UsersIcon } from "@upkeep/ui/lib/chatcn-icons";
 
 import { INTEGRATIONS_URL } from "@/app/dashboard/settings/integrations/links";
 import { ALERT_RULES_URL, NOTIFICATION_SETTINGS_URL } from "@/components/notifications/links";
@@ -12,25 +12,25 @@ export const settingsSections = [
   {
     title: "Alert rules",
     url: ALERT_RULES_URL,
-    icon: BellRing,
+    icon: BellRingIcon,
     keywords: ["alerts", "rules", "ports", "ssh", "conditions"],
   },
   {
     title: "Channels",
     url: NOTIFICATION_SETTINGS_URL,
-    icon: Send,
+    icon: SendIcon,
     keywords: ["notifications", "email", "slack", "discord", "ntfy", "webhook"],
   },
   {
     title: "Members",
     url: `${SETTINGS_URL}/members`,
-    icon: Users,
+    icon: UsersIcon,
     keywords: ["users", "team", "roles", "administrator", "invite", "accounts", "password"],
   },
   {
     title: "Integrations",
     url: INTEGRATIONS_URL,
-    icon: Plug,
+    icon: PlugIcon,
     keywords: ["mcp", "claude", "ai", "oauth", "tokens", "api"],
   },
 ];

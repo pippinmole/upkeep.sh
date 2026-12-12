@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertTriangle, Loader2 } from "lucide-react";
+import { TriangleAlertIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import { useState, useTransition } from "react";
 
 import { NotificationSettingsLink } from "@/components/notifications/links";
@@ -100,7 +101,7 @@ export function ScheduleDialog({
         <form onSubmit={submit} className="flex flex-col gap-4">
           {error && (
             <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4" />
+              <TriangleAlertIcon className="h-4 w-4" />
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
@@ -189,7 +190,7 @@ export function ScheduleDialog({
               <FieldError msg={errors.hour} />
             </div>
             {v.cadence === "monthly" && (
-              <p className="text-muted-foreground text-xs sm:col-span-3">
+              <p className="text-chatcn-fg-muted text-xs sm:col-span-3">
                 Days 1 to {MAX_DAY_OF_MONTH} only, so every month has the day.
               </p>
             )}
@@ -212,7 +213,7 @@ export function ScheduleDialog({
               ))}
             </datalist>
             <FieldError msg={errors.timezone} />
-            <p className="text-muted-foreground text-xs">
+            <p className="text-chatcn-fg-muted text-xs">
               The hour is local time there, so the report follows daylight saving time.
             </p>
           </div>
@@ -220,7 +221,7 @@ export function ScheduleDialog({
           <div className="flex flex-col gap-1.5">
             <Label>Send to</Label>
             {channels.length === 0 ? (
-              <p className="text-muted-foreground text-sm">
+              <p className="text-chatcn-fg-muted text-sm">
                 No channels yet: add one in <NotificationSettingsLink /> first.
               </p>
             ) : (
@@ -236,7 +237,7 @@ export function ScheduleDialog({
           <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
-              className="accent-primary size-4"
+              className="accent-chatcn-primary size-4"
               checked={v.enabled}
               onChange={(e) => set("enabled", e.target.checked)}
             />
@@ -248,7 +249,7 @@ export function ScheduleDialog({
               Cancel
             </Button>
             <Button type="submit" disabled={pending}>
-              {pending && <Loader2 className="animate-spin" />}
+              {pending && <Spinner />}
               {schedule ? "Save" : "Create schedule"}
             </Button>
           </DialogFooter>

@@ -1,4 +1,4 @@
-import { FileText } from "lucide-react";
+import { FileTextIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -53,7 +53,7 @@ export default async function PastReportsPage({
       />
       {reports.length === 0 ? (
         <EmptyState
-          icon={FileText}
+          icon={FileTextIcon}
           title="No reports yet"
           description="The first one is generated at the next scheduled time, or use “Send now” to get one straight away."
           action={<SendNowButton schedule={schedule} />}

@@ -1,4 +1,4 @@
-import { BellRing, RotateCw, ShieldCheck } from "lucide-react";
+import { BellRingIcon, RotateCwIcon, ShieldCheckIcon } from "@upkeep/ui/lib/chatcn-icons";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 
@@ -103,11 +103,11 @@ export default async function HostLayout({
         }
         badges={
           <>
-            {host.label && <span className="text-muted-foreground text-sm">{host.hostname}</span>}
+            {host.label && <span className="text-chatcn-fg-muted text-sm">{host.hostname}</span>}
             {firing > 0 && (
               <Link href={hostAlertsHref(host.id)} title="Alerts firing on this host">
                 <Badge variant="warning">
-                  <BellRing aria-hidden />
+                  <BellRingIcon aria-hidden />
                   {firing} {firing === 1 ? "alert" : "alerts"} firing
                 </Badge>
               </Link>
@@ -121,7 +121,7 @@ export default async function HostLayout({
                     : undefined
                 }
               >
-                <RotateCw aria-hidden />
+                <RotateCwIcon aria-hidden />
                 Reboot required
               </Badge>
             )}
@@ -139,7 +139,7 @@ export default async function HostLayout({
               host.inventory.length > 0 &&
               imageVulns.open === 0 && (
                 <Badge variant="success">
-                  <ShieldCheck aria-hidden />
+                  <ShieldCheckIcon aria-hidden />
                   No open vulnerabilities
                 </Badge>
               )
@@ -151,7 +151,7 @@ export default async function HostLayout({
 
       <CollectorFailures errors={errors} />
       {skipped.length > 0 && (
-        <p className="text-muted-foreground text-xs">
+        <p className="text-chatcn-fg-muted text-xs">
           Not collected on this host:{" "}
           {skipped
             .map(([name, s]) => `${collectorLabel(name)}${s.reason ? ` (${s.reason})` : ""}`)
@@ -177,7 +177,7 @@ function MetaLine({ items }: { items: ReactNode[] }) {
       {items.map((item, i) => (
         <Fragment key={i}>
           {i > 0 && (
-            <span aria-hidden className="text-muted-foreground/60 -mx-1.5">
+            <span aria-hidden className="text-chatcn-fg-muted/60 -mx-1.5">
               ·
             </span>
           )}

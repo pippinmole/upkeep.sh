@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowLeft, Loader2, Minus, Network, Server } from "lucide-react";
+import { ArrowLeftIcon, MinusIcon, NetworkIcon, ServerIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { Spinner } from "@upkeep/ui/components/chatcn/spinner";
 import { useId, useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -86,7 +87,7 @@ function AddHostFlow({ serverUrl, agents }: { serverUrl: string; agents: Collect
               title="Back"
               onClick={() => setStep({ kind: "choose" })}
             >
-              <ArrowLeft />
+              <ArrowLeftIcon />
             </Button>
           )}
           <DialogTitle>{title}</DialogTitle>
@@ -97,13 +98,13 @@ function AddHostFlow({ serverUrl, agents }: { serverUrl: string; agents: Collect
       {step.kind === "choose" && (
         <div className="grid gap-3 sm:grid-cols-2">
           <ChoiceCard
-            icon={<Server className="size-5" />}
+            icon={<ServerIcon className="size-5" />}
             title="Install the agent on it"
             body="Run the agent on the machine. It reports everything, including live ports, processes and (optionally) Docker."
             onClick={() => setStep({ kind: "local" })}
           />
           <ChoiceCard
-            icon={<Network className="size-5" />}
+            icon={<NetworkIcon className="size-5" />}
             title="Reach it from an existing agent"
             body="For machines you'd rather not install on. An agent on the same network reads it over SSH."
             onClick={() => setStep({ kind: "remote" })}
@@ -154,11 +155,11 @@ function ChoiceCard({
       onClick={onClick}
       disabled={disabled}
       aria-describedby={disabled ? noteId : undefined}
-      className="hover:bg-accent focus-visible:ring-ring flex flex-col items-start gap-2 rounded-lg border p-4 text-left transition-colors focus-visible:ring-2 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent"
+      className="hover:bg-chatcn-fill-hover focus-visible:ring-chatcn-fg-subtle flex flex-col items-start gap-2 rounded-lg border p-4 text-left transition-colors focus-visible:ring-2 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent"
     >
-      <span className="text-muted-foreground">{icon}</span>
+      <span className="text-chatcn-fg-muted">{icon}</span>
       <span className="font-medium">{title}</span>
-      <span className="text-muted-foreground text-sm">{body}</span>
+      <span className="text-chatcn-fg-muted text-sm">{body}</span>
       {disabledNote && (
         <span id={noteId} className="text-warning-fg text-sm font-medium">
           {disabledNote}
@@ -185,12 +186,12 @@ const REMOTE_NOT_COLLECTED = [
 
 function RemoteLimits() {
   return (
-    <span className="text-muted-foreground flex flex-col gap-1 text-xs">
+    <span className="text-chatcn-fg-muted flex flex-col gap-1 text-xs">
       <span>Not collected over SSH:</span>
       <span className="flex flex-col gap-0.5">
         {REMOTE_NOT_COLLECTED.map((item) => (
           <span key={item} className="flex items-start gap-1.5">
-            <Minus className="mt-0.5 size-3 shrink-0" />
+            <MinusIcon className="mt-0.5 size-3 shrink-0" />
             {item}
           </span>
         ))}
@@ -217,7 +218,7 @@ function RemoteHostForm({
 
   if (agents.length === 0) {
     return (
-      <p className="text-muted-foreground text-sm">
+      <p className="text-chatcn-fg-muted text-sm">
         You don&apos;t have an agent yet. Install one on a machine on the same network as the host
         (&quot;Install the agent on it&quot;), then come back here.
       </p>
@@ -253,13 +254,13 @@ function RemoteHostForm({
               <SelectItem key={a.id} value={a.id}>
                 {a.name}
                 {a.status !== "online" && (
-                  <span className="text-muted-foreground"> ({a.status})</span>
+                  <span className="text-chatcn-fg-muted"> ({a.status})</span>
                 )}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
-        <p className="text-muted-foreground text-xs">
+        <p className="text-chatcn-fg-muted text-xs">
           It must be able to reach the host&apos;s SSH port.
         </p>
       </div>
@@ -315,11 +316,11 @@ function RemoteHostForm({
         </div>
       </div>
 
-      {error && <p className="text-destructive text-sm">{error}</p>}
+      {error && <p className="text-chatcn-red text-sm">{error}</p>}
 
       <div className="flex justify-end">
         <Button type="submit" disabled={pending || !agentId || !address.trim()}>
-          {pending && <Loader2 className="animate-spin" />}
+          {pending && <Spinner />}
           Add host
         </Button>
       </div>

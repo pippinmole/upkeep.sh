@@ -1,4 +1,4 @@
-import { AlertTriangle } from "lucide-react";
+import { TriangleAlertIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -45,13 +45,13 @@ function Deliveries({ report }: { report: ReportDetail }) {
   return (
     <section
       aria-labelledby="deliveries-heading"
-      className="border-border bg-card rounded-lg border p-4"
+      className="border-chatcn-border bg-chatcn-card rounded-lg border p-4"
     >
       <h2 id="deliveries-heading" className="text-lg font-semibold">
         Deliveries
       </h2>
       {report.deliveries.length === 0 ? (
-        <p className="text-muted-foreground text-sm">
+        <p className="text-chatcn-fg-muted text-sm">
           Not sent to any channel (the schedule had none, or the delivery log has been pruned).
         </p>
       ) : (
@@ -60,16 +60,16 @@ function Deliveries({ report }: { report: ReportDetail }) {
             {report.deliveries.map((d) => (
               <li key={d.id} className="flex flex-wrap items-center gap-2 text-sm">
                 <DeliveryStatusBadge status={d.status} />
-                <ChannelIcon type={d.channelType} className="text-muted-foreground size-4" />
+                <ChannelIcon type={d.channelType} className="text-chatcn-fg-muted size-4" />
                 <span>
                   {d.channelName}
-                  <span className="text-muted-foreground">
+                  <span className="text-chatcn-fg-muted">
                     {" "}
                     ({channelType(d.channelType)?.label ?? d.channelType}
                     {d.channelId === null && ", deleted"})
                   </span>
                 </span>
-                <span className="text-muted-foreground text-xs">
+                <span className="text-chatcn-fg-muted text-xs">
                   {d.attempts} {d.attempts === 1 ? "attempt" : "attempts"}
                 </span>
               </li>
@@ -80,7 +80,7 @@ function Deliveries({ report }: { report: ReportDetail }) {
               <Link
                 key={n}
                 href={deliveryLogHref(n)}
-                className="text-foreground font-medium underline underline-offset-4"
+                className="text-chatcn-fg font-medium underline underline-offset-4"
               >
                 Open in the delivery log
               </Link>
@@ -123,13 +123,13 @@ export default async function ReportPage({ params }: { params: Params }) {
           </span>
         }
         description={
-          supported && <span className="text-foreground font-medium">{reportSummary(s)}</span>
+          supported && <span className="text-chatcn-fg font-medium">{reportSummary(s)}</span>
         }
       />
 
       {!model ? (
         <Alert>
-          <AlertTriangle className="h-4 w-4" />
+          <TriangleAlertIcon className="h-4 w-4" />
           <AlertTitle>This report can&apos;t be shown</AlertTitle>
           <AlertDescription>
             It was stored in report format version {String(s?.schema_version ?? "unknown")}, and
@@ -141,18 +141,18 @@ export default async function ReportPage({ params }: { params: Params }) {
         <>
           <HeadlineGrid model={model} />
           {model.changeNotes.length > 0 ? (
-            <div className="text-muted-foreground flex flex-col gap-1 text-sm">
+            <div className="text-chatcn-fg-muted flex flex-col gap-1 text-sm">
               {model.changeNotes.map((n) => (
                 <p key={n}>{n}</p>
               ))}
             </div>
           ) : (
-            <p className="text-muted-foreground text-sm">
+            <p className="text-chatcn-fg-muted text-sm">
               There is no previous report of this schedule to compare with.
             </p>
           )}
           <ReportSections model={model} s={s} />
-          <p className="text-muted-foreground text-sm">Estate: {model.estate}</p>
+          <p className="text-chatcn-fg-muted text-sm">Estate: {model.estate}</p>
         </>
       )}
 

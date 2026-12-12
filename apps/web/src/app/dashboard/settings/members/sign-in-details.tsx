@@ -1,9 +1,9 @@
 "use client";
 
-import { AlertTriangle, Check, Copy } from "lucide-react";
+import { TriangleAlertIcon, CheckIcon, CopyIcon } from "@upkeep/ui/lib/chatcn-icons";
 import { useState } from "react";
 
-import { CopyButton } from "@/components/copy-button";
+import { CopyButton } from "@upkeep/ui/components/chatcn/copy-button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,7 +48,7 @@ export function SignInDetails({
   return (
     <div className="flex flex-col gap-4">
       <Alert className="border-warning/40 bg-warning/10 text-warning-fg [&>svg]:text-warning-fg">
-        <AlertTriangle className="h-4 w-4" />
+        <TriangleAlertIcon className="h-4 w-4" />
         <AlertTitle>Copy these sign-in details now</AlertTitle>
         <AlertDescription>
           The temporary password isn&rsquo;t shown again. If it&rsquo;s lost, reset it from the
@@ -66,16 +66,12 @@ export function SignInDetails({
               className="pr-10 font-mono text-xs"
               onFocus={(e) => e.currentTarget.select()}
             />
-            <CopyButton
-              variant="ghost"
-              className="absolute top-1/2 right-1 size-7 -translate-y-1/2"
-              text={f.value}
-            />
+            <CopyButton className="absolute top-1/2 right-1 -translate-y-1/2" value={f.value} />
           </div>
         </div>
       ))}
       <Button type="button" variant="outline" className="self-start" onClick={copyAll} autoFocus>
-        {copied ? <Check className="text-success" /> : <Copy />}
+        {copied ? <CheckIcon className="text-success" /> : <CopyIcon />}
         {copied ? "Copied" : "Copy sign-in details"}
       </Button>
     </div>

@@ -1,4 +1,4 @@
-import { Package, Plus } from "lucide-react";
+import { PackageIcon, PlusIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -66,13 +66,13 @@ export default async function FleetPackagesPage({
         {header}
         <EmptyState
           size="page"
-          icon={Package}
+          icon={PackageIcon}
           title="No package inventory yet"
           description="Each host's agent reports its installed packages with every snapshot. Add a host to see them here."
           action={
             <Button asChild>
               <Link href="/dashboard/hosts">
-                <Plus aria-hidden />
+                <PlusIcon aria-hidden />
                 Add a host
               </Link>
             </Button>
@@ -100,7 +100,7 @@ export default async function FleetPackagesPage({
         }}
       />
 
-      <div className="bg-card rounded-lg border">
+      <div className="bg-chatcn-card rounded-lg border">
         <Table>
           <TableHeader>
             <TableRow>
@@ -114,7 +114,7 @@ export default async function FleetPackagesPage({
           <TableBody>
             {rows.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={4} className="text-muted-foreground h-24 text-center">
+                <TableCell colSpan={4} className="text-chatcn-fg-muted h-24 text-center">
                   {filters.q || filters.ecosystem ? (
                     <NoMatches things="packages" clearHref={clearFiltersHref(BASE_PATH)} />
                   ) : (
@@ -142,7 +142,7 @@ export default async function FleetPackagesPage({
                   <TableCell className="font-mono text-xs">
                     {r.sampleVersions.join(", ")}
                     {r.versions > r.sampleVersions.length && (
-                      <span className="text-muted-foreground font-sans">
+                      <span className="text-chatcn-fg-muted font-sans">
                         {" "}
                         +{r.versions - r.sampleVersions.length} more
                       </span>
