@@ -25,6 +25,7 @@ on:
       - turbo.json
       - .dockerignore
       - scripts/check-version-pins.sh
+      - install/**
   workflow_dispatch:
 
 permissions:

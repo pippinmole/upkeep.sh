@@ -31,15 +31,16 @@ The pipeline is [`.github/workflows/release.yml`](../.github/workflows/release.y
 - Image tags for a stable release `v0.1.0`: `0.1.0`, `0.1`,
   `sha-<short>` and `latest`. A pre-release `v0.2.0-rc.1` gets only
   `0.2.0-rc.1` and `sha-<short>`; it never moves `0.2` or `latest`.
-- The version users get by default is pinned in two places, which must
-  agree: `apps/web/src/lib/agent-image.ts` (the dashboard's install command)
-  and `agent/docker-compose.example.yml`. `scripts/check-version-pins.sh`
-  checks and bumps both, and the release refuses a stable tag that
-  doesn't match them.
-- `deploy/docker-compose.yml` defaults `UPKEEP_VERSION` (the server and
-  web tag) to the current release too. The script doesn't cover it, so
-  bump its four `:-X.Y.Z` defaults and the `deploy/.env.example`
-  comment by hand in the same PR.
+- The version users get by default is pinned in several places, which
+  must all agree: the agent image in `apps/web/src/lib/agent-image.ts`
+  (the dashboard's install command), `agent/docker-compose.example.yml`
+  and `README.md`; the server and web tag in `deploy/docker-compose.yml`
+  (four `${UPKEEP_VERSION:-X.Y.Z}` defaults) and `deploy/.env.example`;
+  and `DEFAULT_VERSION` in `install/platform.sh`.
+  `scripts/check-version-pins.sh` checks and bumps all of them, and the
+  release refuses a stable tag that doesn't match. It also checks that
+  `install/platform.sh` writes every `${NAME:?}` variable that
+  `deploy/docker-compose.yml` requires.
 
 Self-hosters who mirror the agent image into their own registry set
 `SW_AGENT_IMAGE` on the web container (`apps/web/.env.example`); it's read at
@@ -54,7 +55,7 @@ runtime, no rebuild needed.
    git switch -c release-0.2.0 origin/main
    scripts/check-version-pins.sh --set 0.2.0
    scripts/check-version-pins.sh 0.2.0      # ok: agent image pins agree with 0.2.0
-   (cd web && bun test src/lib/agent-image.test.ts)
+   (cd apps/web && bun test src/lib/agent-image.test.ts)
    git commit -am "Release 0.2.0: pin the agent image"
    ```
 
