@@ -25,12 +25,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@upkeep/ui/components/chatcn/menu";
 import { CHANNEL_TYPES, channelTarget, channelType } from "@/lib/notifiers";
 import type { ChannelRow } from "@/lib/queries-notifications";
 import { relativeTime } from "@/lib/time";
@@ -131,30 +131,35 @@ function ChannelActionsControl({ channel }: { channel: ChannelRow }) {
 
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="size-8" aria-label="Channel actions">
-            <EllipsisIcon className="size-4" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={runTest}>Send test</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => setEditing(true)}>Edit</DropdownMenuItem>
-          <DropdownMenuItem
-            onSelect={() =>
+      <Menu>
+        <MenuTrigger
+          render={
+            <Button variant="ghost" size="icon" className="size-8" aria-label="Channel actions" />
+          }
+        >
+          <EllipsisIcon className="size-4" />
+        </MenuTrigger>
+        <MenuContent align="end">
+          <MenuItem onClick={runTest}>Send test</MenuItem>
+          <MenuItem onClick={() => setEditing(true)}>Edit</MenuItem>
+          <MenuItem
+            onClick={() =>
               startToggle(async () => {
                 await setChannelEnabled(channel.id, !channel.enabled);
               })
             }
           >
             {channel.enabled ? "Disable" : "Enable"}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(true)}>
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem
+            className="text-chatcn-red data-[highlighted]:text-chatcn-red [&>svg]:text-chatcn-red!"
+            onClick={() => setDeleting(true)}
+          >
             Delete
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </MenuItem>
+        </MenuContent>
+      </Menu>
       {editing && (
         <ChannelDialog
           key={channel.id}
@@ -250,26 +255,24 @@ function AddChannelButtonControl() {
   const [type, setType] = useState<string | null>(null);
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button>
-            <PlusIcon />
-            Add channel
-            <ChevronDownIcon />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
+      <Menu>
+        <MenuTrigger render={<Button />}>
+          <PlusIcon />
+          Add channel
+          <ChevronDownIcon />
+        </MenuTrigger>
+        <MenuContent align="end">
           {CHANNEL_TYPES.map((t) => {
             const Icon = channelTypeIcon(t.type);
             return (
-              <DropdownMenuItem key={t.type} onSelect={() => setType(t.type)}>
+              <MenuItem key={t.type} onClick={() => setType(t.type)}>
                 <Icon />
                 {t.label}
-              </DropdownMenuItem>
+              </MenuItem>
             );
           })}
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </MenuContent>
+      </Menu>
       {type && (
         <ChannelDialog key={type} open onOpenChange={(o) => !o && setType(null)} type={type} />
       )}

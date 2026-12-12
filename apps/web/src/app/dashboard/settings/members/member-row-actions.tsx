@@ -7,12 +7,12 @@ import { useState } from "react";
 import { ActionDialog } from "@/components/action-dialog";
 import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@upkeep/ui/components/chatcn/menu";
 import type { MemberRow } from "@/lib/queries-members";
 import { ROLE_LABELS } from "@/lib/roles";
 
@@ -21,13 +21,13 @@ import { ResetPasswordDialog } from "./reset-password-dialog";
 
 type Dialog = "role" | "reset" | "disable" | "remove" | null;
 
-function MenuTrigger({ label }: { label: string }) {
+function RowMenuTrigger({ label }: { label: string }) {
   return (
-    <DropdownMenuTrigger asChild>
-      <Button variant="ghost" size="icon" className="size-8" aria-label={label}>
-        <EllipsisIcon className="size-4" />
-      </Button>
-    </DropdownMenuTrigger>
+    <MenuTrigger
+      render={<Button variant="ghost" size="icon" className="size-8" aria-label={label} />}
+    >
+      <EllipsisIcon className="size-4" />
+    </MenuTrigger>
   );
 }
 
@@ -35,14 +35,12 @@ function MenuTrigger({ label }: { label: string }) {
 // the only thing on offer is changing your password (as in the user menu).
 export function OwnRowActions() {
   return (
-    <DropdownMenu>
-      <MenuTrigger label="Actions for your account" />
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem asChild>
-          <Link href="/change-password">Change your password</Link>
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Menu>
+      <RowMenuTrigger label="Actions for your account" />
+      <MenuContent align="end">
+        <MenuItem render={<Link href="/change-password" />}>Change your password</MenuItem>
+      </MenuContent>
+    </Menu>
   );
 }
 
@@ -68,22 +66,25 @@ export function MemberRowActions({
 
   return (
     <>
-      <DropdownMenu>
-        <MenuTrigger label={`Actions for ${who}`} />
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={() => setDialog("role")}>
+      <Menu>
+        <RowMenuTrigger label={`Actions for ${who}`} />
+        <MenuContent align="end">
+          <MenuItem onClick={() => setDialog("role")}>
             Make {ROLE_LABELS[nextRole].toLowerCase()}…
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => setDialog("reset")}>Reset password…</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => setDialog("disable")}>
+          </MenuItem>
+          <MenuItem onClick={() => setDialog("reset")}>Reset password…</MenuItem>
+          <MenuItem onClick={() => setDialog("disable")}>
             {member.disabled ? "Enable…" : "Disable…"}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onSelect={() => setDialog("remove")}>
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem
+            className="text-chatcn-red data-[highlighted]:text-chatcn-red [&>svg]:text-chatcn-red!"
+            onClick={() => setDialog("remove")}
+          >
             Remove member…
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </MenuItem>
+        </MenuContent>
+      </Menu>
 
       <ActionDialog
         open={dialog === "role"}

@@ -20,12 +20,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@upkeep/ui/components/chatcn/menu";
 import type { ChannelRow } from "@/lib/queries-notifications";
 import type { ScheduleRow } from "@/lib/queries-reports";
 import { cadenceSummary, formatRunAt, NEXT_RUN_PENDING } from "@/lib/report-schedules";
@@ -143,33 +143,35 @@ function ScheduleActionsControl({ schedule, ctx }: { schedule: ScheduleRow; ctx:
   const { send, dialog } = useSendNow(schedule);
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="size-8" aria-label="Schedule actions">
-            <EllipsisIcon className="size-4" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={send}>Send now</DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link href={scheduleReportsHref(schedule.id)}>Past reports</Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => setEditing(true)}>Edit</DropdownMenuItem>
-          <DropdownMenuItem
-            onSelect={() =>
+      <Menu>
+        <MenuTrigger
+          render={
+            <Button variant="ghost" size="icon" className="size-8" aria-label="Schedule actions" />
+          }
+        >
+          <EllipsisIcon className="size-4" />
+        </MenuTrigger>
+        <MenuContent align="end">
+          <MenuItem onClick={send}>Send now</MenuItem>
+          <MenuItem render={<Link href={scheduleReportsHref(schedule.id)} />}>
+            Past reports
+          </MenuItem>
+          <MenuItem onClick={() => setEditing(true)}>Edit</MenuItem>
+          <MenuItem
+            onClick={() =>
               startToggle(async () => {
                 await setReportScheduleEnabled(schedule.id, !schedule.enabled);
               })
             }
           >
             {schedule.enabled ? "Disable" : "Enable"}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem className="text-chatcn-red" onSelect={() => setDeleting(true)}>
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem className="text-chatcn-red" onClick={() => setDeleting(true)}>
             Delete
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </MenuItem>
+        </MenuContent>
+      </Menu>
       {editing && (
         <ScheduleDialog
           key={schedule.id}

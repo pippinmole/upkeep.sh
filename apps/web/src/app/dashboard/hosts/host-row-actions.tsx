@@ -31,13 +31,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuContent,
+  MenuGroup,
+  MenuItem,
+  MenuLabel,
+  MenuSeparator,
+  MenuTrigger,
+} from "@upkeep/ui/components/chatcn/menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { HostListRow } from "@/lib/queries";
@@ -59,59 +60,63 @@ function HostRowActionsControl({ host }: { host: HostListRow }) {
 
   return (
     <>
-      <DropdownMenu modal={false}>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-7"
-            aria-label={`Actions for ${host.hostname}`}
-          >
-            <EllipsisIcon className="size-4" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-56">
-          <DropdownMenuLabel className="truncate">{display(host)}</DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={() => setDialog("rename")}>
+      <Menu modal={false}>
+        <MenuTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-7"
+              aria-label={`Actions for ${host.hostname}`}
+            />
+          }
+        >
+          <EllipsisIcon className="size-4" />
+        </MenuTrigger>
+        <MenuContent align="end" className="w-56">
+          <MenuGroup>
+            <MenuLabel className="truncate">{display(host)}</MenuLabel>
+          </MenuGroup>
+          <MenuSeparator />
+          <MenuItem onClick={() => setDialog("rename")}>
             <PencilIcon />
             Rename
-          </DropdownMenuItem>
+          </MenuItem>
           {host.duplicateOf && !archived && (
             <>
-              <DropdownMenuItem onSelect={() => setDialog("merge")}>
+              <MenuItem onClick={() => setDialog("merge")}>
                 <Combine />
                 Merge into {host.duplicateOf.hostname}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => setDialog("dismiss")}>
+              </MenuItem>
+              <MenuItem onClick={() => setDialog("dismiss")}>
                 <Columns2Icon />
                 Not a duplicate
-              </DropdownMenuItem>
+              </MenuItem>
             </>
           )}
           {archived ? (
             !host.mergedInto && (
-              <DropdownMenuItem onSelect={() => setDialog("unarchive")}>
+              <MenuItem onClick={() => setDialog("unarchive")}>
                 <ArchiveRestore />
                 Unarchive
-              </DropdownMenuItem>
+              </MenuItem>
             )
           ) : (
-            <DropdownMenuItem onSelect={() => setDialog("archive")}>
+            <MenuItem onClick={() => setDialog("archive")}>
               <ArchiveIcon />
               Archive
-            </DropdownMenuItem>
+            </MenuItem>
           )}
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onSelect={() => setDialog("delete")}
-            className="text-chatcn-red focus:text-chatcn-red"
+          <MenuSeparator />
+          <MenuItem
+            onClick={() => setDialog("delete")}
+            className="text-chatcn-red data-[highlighted]:text-chatcn-red [&>svg]:text-chatcn-red!"
           >
             <Trash2Icon />
             Delete
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </MenuItem>
+        </MenuContent>
+      </Menu>
 
       <RenameDialog host={host} open={dialog === "rename"} onOpenChange={set("rename")} />
 

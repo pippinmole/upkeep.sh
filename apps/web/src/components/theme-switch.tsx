@@ -1,16 +1,17 @@
 "use client";
 
-import { CheckIcon, MoonIcon, SunIcon } from "@upkeep/ui/lib/chatcn-icons";
+import { MoonIcon, SunIcon } from "@upkeep/ui/lib/chatcn-icons";
 import { useTheme } from "next-themes";
 import * as React from "react";
 
 import { Button, type ButtonProps } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuContent,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuTrigger,
+} from "@upkeep/ui/components/chatcn/menu";
 import { cn } from "@/lib/utils";
 
 interface ThemeSwitchProps {
@@ -33,33 +34,29 @@ export function ThemeSwitch({
   const { theme, setTheme } = useTheme();
 
   return (
-    <DropdownMenu modal={false}>
-      <DropdownMenuTrigger asChild>
-        <Button
-          {...(triggerId ? { id: triggerId } : {})}
-          variant={triggerVariant}
-          size={triggerSize}
-          className={cn("relative scale-95 rounded-full", triggerClassName)}
-          aria-label="Toggle theme"
-        >
-          <SunIcon className="size-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-          <MoonIcon className="absolute size-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-          <span className="sr-only">Toggle theme</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align={align} className={contentClassName}>
-        <DropdownMenuItem onClick={() => setTheme("light")}>
-          Light <CheckIcon size={14} className={cn("ml-auto", theme !== "light" && "hidden")} />
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>
-          Dark
-          <CheckIcon size={14} className={cn("ml-auto", theme !== "dark" && "hidden")} />
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
-          System
-          <CheckIcon size={14} className={cn("ml-auto", theme !== "system" && "hidden")} />
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Menu modal={false}>
+      <MenuTrigger
+        render={
+          <Button
+            {...(triggerId ? { id: triggerId } : {})}
+            variant={triggerVariant}
+            size={triggerSize}
+            className={cn("relative scale-95 rounded-full", triggerClassName)}
+            aria-label="Toggle theme"
+          />
+        }
+      >
+        <SunIcon className="size-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+        <MoonIcon className="absolute size-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+        <span className="sr-only">Toggle theme</span>
+      </MenuTrigger>
+      <MenuContent align={align} className={contentClassName}>
+        <MenuRadioGroup value={theme} onValueChange={setTheme}>
+          <MenuRadioItem value="light">Light</MenuRadioItem>
+          <MenuRadioItem value="dark">Dark</MenuRadioItem>
+          <MenuRadioItem value="system">System</MenuRadioItem>
+        </MenuRadioGroup>
+      </MenuContent>
+    </Menu>
   );
 }
