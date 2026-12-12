@@ -299,9 +299,9 @@ The other protections are the same as for the container:
   installed. The checksum catches a damaged download, not a tampered
   release; only the signature does. Neither covers the install script
   itself: download and read it first if you want to be sure what runs as
-  root. Nothing updates by itself. The command names no version, though:
-  each time you run it, it installs the one pinned on `main`, unless you
-  pass `--version X.Y.Z`.
+  root. Nothing updates by itself. The dashboard's command pins the
+  dashboard's release; the one above names no version, so it installs the
+  one pinned on `main` unless you pass `--version X.Y.Z`.
 - **A short-lived token.** While the install runs, `--token` is visible to
   other users in the process list, and sudo may log it. It works once and
   expires after an hour, and the script removes it from the agent's config

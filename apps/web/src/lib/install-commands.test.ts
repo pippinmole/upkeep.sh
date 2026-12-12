@@ -8,6 +8,7 @@ import {
   AGENT_ACCESS_URL,
   AGENT_INSTALL_EXAMPLE,
   agentInstallCommand,
+  shellQuote,
   PLATFORM_INSTALL_COMMAND,
 } from "./install-commands";
 
@@ -18,9 +19,18 @@ describe("install commands", () => {
     expect(PLATFORM_INSTALL_COMMAND).toBe(`curl -fsSL ${RAW}/platform.sh | sudo sh`);
   });
   test("agent command", () => {
-    expect(agentInstallCommand("https://api.example.com", "-tok_1")).toBe(
-      `curl -fsSL ${RAW}/agent.sh | sudo sh -s -- \\\n  --server https://api.example.com \\\n  --token -tok_1`,
+    expect(agentInstallCommand("https://api.example.com", "-tok_1", "1.2.3")).toBe(
+      `curl -fsSL ${RAW}/agent.sh | sudo sh -s -- \\\n  --server https://api.example.com \\\n  --token -tok_1 \\\n  --version 1.2.3`,
     );
+  });
+  test("agent command pins the dashboard's release by default", () => {
+    expect(agentInstallCommand("https://a.example", "t")).toMatch(/--version \d+\.\d+\.\d+\S*$/);
+  });
+  test("shellQuote", () => {
+    expect(shellQuote("https://api.example.com:8443/x")).toBe("https://api.example.com:8443/x");
+    expect(shellQuote("https://a.example/?a=1&b=$(id)")).toBe("'https://a.example/?a=1&b=$(id)'");
+    expect(shellQuote("it's")).toBe(`'it'\\''s'`);
+    expect(shellQuote("")).toBe("''");
   });
   test("agent example ends in the token placeholder", () => {
     expect(AGENT_INSTALL_EXAMPLE).toBe(

@@ -6,6 +6,9 @@
 // release doesn't reach hosts that didn't choose it.
 export const DEFAULT_AGENT_IMAGE = "ghcr.io/pippinmole/upkeep-agent:0.1.2";
 
+// The release this dashboard belongs to; the host install command pins it.
+export const AGENT_VERSION = DEFAULT_AGENT_IMAGE.slice(DEFAULT_AGENT_IMAGE.lastIndexOf(":") + 1);
+
 // SW_AGENT_IMAGE overrides it for self-hosters who mirror images into
 // their own registry. Read on the server at request time (the install
 // command comes from the issueEnrollmentToken server action), so it's a

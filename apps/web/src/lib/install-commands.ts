@@ -1,3 +1,5 @@
+import { AGENT_VERSION } from "./agent-image";
+
 // GitHub raw on main until the domain is registered; install/ in the repo
 // holds the scripts these commands download.
 export const INSTALL_BASE_URL =
@@ -12,6 +14,23 @@ export const PLATFORM_INSTALL_COMMAND = `curl -fsSL ${INSTALL_BASE_URL}/platform
 
 export const AGENT_INSTALL_EXAMPLE = `${PIPE_AGENT} --server URL --token …`;
 
-export function agentInstallCommand(serverUrl: string, token: string): string {
-  return `${PIPE_AGENT} \\\n  --server ${serverUrl} \\\n  --token ${token}`;
+// shellQuote leaves plain values as they are and single-quotes anything else,
+// so a pasted command can't run more than the installer.
+export function shellQuote(value: string): string {
+  return /^[\w@%+=:,./-]+$/.test(value) ? value : `'${value.replaceAll("'", `'\\''`)}'`;
+}
+
+// Pins this dashboard's release, so the host gets the agent version the
+// server runs, not whatever main has moved on to.
+export function agentInstallCommand(
+  serverUrl: string,
+  token: string,
+  version: string = AGENT_VERSION,
+): string {
+  return [
+    PIPE_AGENT,
+    `  --server ${shellQuote(serverUrl)}`,
+    `  --token ${shellQuote(token)}`,
+    `  --version ${shellQuote(version)}`,
+  ].join(" \\\n");
 }
