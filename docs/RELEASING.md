@@ -1,7 +1,8 @@
 # Releasing
 
 Releases publish three images to GitHub Container Registry, all from the
-same tagged commit:
+same tagged commit, and a GitHub release carrying the static agent binaries
+(see [Verifying an agent binary](#verifying-an-agent-binary)):
 
 - `ghcr.io/pippinmole/upkeep-agent`
 - `ghcr.io/pippinmole/upkeep-server` (the `api`, `worker` and `migrate`
@@ -13,7 +14,7 @@ the host, and the realistic way it gets compromised is a bad release
 ([Docker collection](decisions/docker-collection.md)). So images are
 only built in CI, only from a `vX.Y.Z` tag on a commit that is on
 `main`, and every published image is signed and carries an SBOM and
-build provenance. Users pin an exact version, never `:latest`, so a bad
+build provenance, and the binaries' checksums are signed. Users pin an exact version, never `:latest`, so a bad
 release doesn't reach hosts on its own.
 
 The pipeline is [`.github/workflows/release.yml`](../.github/workflows/release.yml).
@@ -70,15 +71,22 @@ runtime, no rebuild needed.
    git push origin v0.2.0
    ```
 
+   Push the tag right away. Merging the version bump makes the scripts on
+   `main` point at a version that isn't published yet, so installs fail
+   (with a "try again" message) until the run finishes and the release
+   exists.
+
 4. **Watch the run**: `gh run watch` (or the Actions tab). The `guard`
    job fails if the tag isn't `vX.Y.Z[-pre]`, isn't reachable from
    `origin/main`, or doesn't match the pins. If the `release`
-   environment requires a reviewer, approve the `publish` jobs there.
+   environment requires a reviewer, approve the `publish` jobs and the
+   `binaries` job there (`binaries` waits for the images).
 5. **Check the result** with the commands in
-   [Verifying an image](#verifying-an-image), against the new version.
-6. Write the GitHub release notes for the tag (`gh release create v0.2.0
-   --verify-tag --generate-notes`), including the three image digests
-   from the run summary.
+   [Verifying an image](#verifying-an-image) and
+   [Verifying an agent binary](#verifying-an-agent-binary), against the
+   new version.
+6. Check the generated GitHub release (the `binaries` job creates it),
+   then add the three image digests from the run summary to its notes.
 
 If the guard fails because the pins weren't bumped, delete the tag
 (`git push origin :refs/tags/v0.2.0`; the tag ruleset below means only
@@ -87,7 +95,8 @@ an admin can), do steps 1 to 3, and tag again.
 ## Pre-releases: a real-pipeline dry run
 
 `vX.Y.Z-rc.N` tags go through the whole pipeline: the guard, multi-arch
-builds, push to GHCR, attestation and signing. Use one to try a pipeline
+builds, push to GHCR, attestation and signing, and a pre-release on
+GitHub with the signed agent binaries. Use one to try a pipeline
 change or a risky release for real before the stable tag:
 
 ```sh
@@ -102,9 +111,11 @@ pins a pre-release.
 Cheaper checks, without publishing anything:
 
 - **Pull requests** that change `release.yml`, a Dockerfile or
-  `scripts/check-version-pins.sh` run the release workflow in dry-run
+  `scripts/check-version-pins.sh` or `scripts/build-agent-binaries.sh`
+  run the release workflow in dry-run
   mode: the same multi-arch builds with SBOM and provenance, checked in
-  a local OCI layout, but no push, no signing and no write permissions.
+  a local OCI layout, plus the agent binaries and their checksums, but no
+  push, no signing, no release and no write permissions.
 - **Manual run** (Actions, `release`, "Run workflow"): the same dry run
   on any branch. This only appears once `release.yml` is on `main`.
 - **Locally**, e.g. the agent for both platforms (needs a
@@ -166,6 +177,29 @@ docker buildx imagetools inspect ghcr.io/pippinmole/upkeep-agent:0.1.0 --format 
 # image: ghcr.io/pippinmole/upkeep-agent:0.1.0@sha256:<digest>
 ```
 
+## Verifying an agent binary
+
+Each GitHub release has `upkeep-agent_linux_amd64`,
+`upkeep-agent_linux_arm64`, `SHA256SUMS` and `SHA256SUMS.sigstore.json`
+(a cosign bundle). `install/agent.sh` downloads them and checks the
+checksum. To check by hand (cosign v3 or later), for tag `v0.1.0`:
+
+```sh
+v=0.1.0
+gh release download "v$v" --repo pippinmole/upkeep.sh --dir agent-"$v" \
+  --pattern "upkeep-agent_linux_*" --pattern SHA256SUMS --pattern SHA256SUMS.sigstore.json
+cd agent-"$v"
+sha256sum -c SHA256SUMS
+cosign verify-blob --bundle SHA256SUMS.sigstore.json \
+  --certificate-identity "https://github.com/pippinmole/upkeep.sh/.github/workflows/release.yml@refs/tags/v$v" \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  SHA256SUMS
+```
+
+The signature covers `SHA256SUMS`, which lists both binaries, so a good
+signature plus a matching checksum proves the binary. Like image
+signatures, it is recorded in the public Rekor log.
+
 ### While the repo is private
 
 - **GitHub artifact attestations** only exist for public repositories
@@ -217,6 +251,9 @@ version.
    ids). Visibility is per package, not per version, so "make private"
    hides every version of that image; delete the version instead.
 4. **Say so** in the GitHub release notes and mark the release as bad.
+   The agent binaries on that release are the same release: say so in
+   the notes too. Users go back with `install/agent.sh --version X.Y.Z`
+   (the previous good version).
 
 A signature can't be revoked: a signed digest stays verifiable forever,
 and deleting it from GHCR doesn't stop anyone who already pulled it. To
@@ -260,14 +297,14 @@ before the first release, in this order.
 - [ ] **Actions permissions**
       ([Actions settings](https://github.com/pippinmole/upkeep.sh/settings/actions)):
       "Workflow permissions" = read repository contents and packages
-      (read-only default; the release job asks for its own writes); leave
+      (read-only default; the release jobs ask for their own writes); leave
       "Allow GitHub Actions to create and approve pull requests" off.
       Optionally, under "Actions permissions", allow only actions from
       GitHub and verified creators, or require actions pinned to a full
       commit SHA (every workflow here already is).
 - [ ] **`release` environment with a required reviewer** (recommended):
       [environments](https://github.com/pippinmole/upkeep.sh/settings/environments).
-      The publish job already runs in `environment: release` (GitHub
+      The `publish` and `binaries` jobs already run in `environment: release` (GitHub
       creates it, unprotected, on the first release). Add yourself as a
       required reviewer and limit deployment tags to `v*`, so nothing is
       pushed or signed until you approve that run.
