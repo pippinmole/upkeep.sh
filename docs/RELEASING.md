@@ -9,7 +9,8 @@ same tagged commit, and a GitHub release carrying the static agent binaries
   binaries; `migrate` embeds `server/migrations/`)
 - `ghcr.io/pippinmole/upkeep-web`
 
-Why this is strict: with the Docker socket mounted, the agent is root on
+Why this is strict: with Docker access (the socket mounted, or the
+`docker` group on a host install), the agent is root on
 the host, and the realistic way it gets compromised is a bad release
 ([Docker collection](decisions/docker-collection.md)). So images are
 only built in CI, only from a `vX.Y.Z` tag on a commit that is on
@@ -84,7 +85,11 @@ runtime, no rebuild needed.
 5. **Check the result** with the commands in
    [Verifying an image](#verifying-an-image) and
    [Verifying an agent binary](#verifying-an-agent-binary), against the
-   new version.
+   new version. Then, on a disposable Debian or Ubuntu VM with cosign v3 or
+   later, run the published agent command (the one in `README.md`) and
+   confirm the script reports a verified signature, and run the platform
+   command in a real terminal to check its prompts. Do both from the
+   README exactly as written.
 6. Check the generated GitHub release (the `binaries` job creates it),
    then add the three image digests from the run summary to its notes.
 
@@ -280,15 +285,19 @@ before the first release, in this order.
       restrict deletions. On a private repo, rulesets and branch
       protection need GitHub Pro (or making the repo public).
 
-      Required status checks (from `.github/workflows/ci.yml`; update this
-      list when the check names change):
-      - `Agent (Go)`
-      - `Server (Go)`
-      - `Web (Next.js)`
-      - `Docker build (agent)`
-      - `Docker build (server)`
-      - `Docker build (web)`
-      - _placeholder: the host-mount check (Stream 3), name TBD_
+      Required status checks (the job names in
+      `.github/workflows/ci.yml`, `host-mount.yml` and `install.yml`, emoji
+      included; update this list when the check names change):
+      - `🧪 Agent (Go)`
+      - `🧪 Server (Go)`
+      - `🧪 Web (Next.js)`
+      - `🐳 Docker build (agent)`
+      - `🐳 Docker build (server)`
+      - `🐳 Docker build (web)`
+      - `🧪 Agent host mount (no host sockets)`
+      - `🧹 Install scripts (shellcheck)`
+      - `🧪 Platform install`
+      - `🧪 Agent install (systemd)`
 - [ ] **Protect release tags** with a tag ruleset
       ([rules](https://github.com/pippinmole/upkeep.sh/settings/rules),
       "New tag ruleset"): target `v*`; restrict creations, updates and

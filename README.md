@@ -59,15 +59,17 @@ and tells you.
 ## Getting started
 
 You run two things: the **platform** (dashboard, API, worker and Postgres),
-once, and a small **agent** container on every host you want to monitor.
-All images are published to GitHub Container Registry, signed, and ship
-with an SBOM and build provenance ([docs/RELEASING.md](docs/RELEASING.md)).
+once, and a small **agent** on every host you want to monitor. The agent
+runs as a systemd service on the host, or as a container if you prefer.
+The images are published to GitHub Container Registry, signed, and ship
+with an SBOM and build provenance, and the agent binaries on each GitHub
+release are signed too ([docs/RELEASING.md](docs/RELEASING.md)).
 
 | Image | What it is |
 |---|---|
 | `ghcr.io/pippinmole/upkeep-web` | Next.js dashboard and auth |
 | `ghcr.io/pippinmole/upkeep-server` | Go API, background worker and database migrations |
-| `ghcr.io/pippinmole/upkeep-agent` | Read-only host fact collector, a single static binary |
+| `ghcr.io/pippinmole/upkeep-agent` | The agent as a container: a read-only host fact collector, a single static binary |
 
 ### 1. Run the platform
 
@@ -137,9 +139,51 @@ can invite teammates later from **Members**.
 
 ### 3. Add a host
 
-In the dashboard, go to **Agents → Register agent**. It issues a one-time
+In the dashboard, go to **Agents → Install an agent**. It issues a one-time
 enrollment token (valid for 1 hour) and gives you a ready-to-paste
 command. It looks like this:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install/agent.sh \
+  | sudo sh -s -- --server https://api.upkeep.example.com --token <one-time-token-from-the-dashboard>
+```
+
+This needs Linux with systemd on amd64 or arm64. Debian and Ubuntu are what
+the collectors understand; the script warns on anything else. It downloads
+the agent binary from the GitHub release, checks it against the release's
+`SHA256SUMS` (and the cosign signature too, if cosign v3 or later is
+installed), then installs it as a hardened systemd service that runs as its
+own `upkeep-agent` user. [What that user can access](#on-the-host) is
+spelled out below: read it before you run the command.
+
+If the `docker` group exists, the agent joins it to inventory containers
+and images. That is root-equivalent access to the host
+([details](#docker-collection)). Add `--no-docker` to the command to skip
+it; the choice is kept on upgrades. If you install Docker later, run the
+command again.
+
+Upgrade by running the same command again: it keeps the host's enrollment
+and moves to the release the script was written for (`--version X.Y.Z`
+picks another). To remove the agent:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install/agent.sh | sudo sh -s -- --uninstall
+```
+
+That keeps the agent's credentials in `/var/lib/upkeep`, so a reinstall
+doesn't need a new token.
+
+The dialog shows the host connecting live. After its first report, the
+agent reports every 15 minutes (`SW_INTERVAL`).
+
+<details>
+<summary><strong>Run the agent as a container</strong></summary>
+
+<br>
+
+Use this on hosts you deploy through Dokploy or Coolify, or where there's
+no systemd. In the dashboard dialog, choose **Run it as a container
+instead**. The command looks like this:
 
 ```sh
 docker run -d --restart unless-stopped \
@@ -157,31 +201,18 @@ docker run -d --restart unless-stopped \
 
 To also inventory the host's Docker containers and images, add
 `-v /var/run/docker.sock:/var/run/docker.sock` (read
-[what that grants](#docker-collection-opt-in) first).
+[what that grants](#docker-collection) first).
 
-The dialog shows the host connecting live. After its first report, the
-agent reports every 15 minutes (`SW_INTERVAL`).
-
-<details>
-<summary><strong>Prefer Compose, Dokploy or Coolify?</strong></summary>
-
-<br>
-
-Use [`agent/docker-compose.example.yml`](agent/docker-compose.example.yml).
+For Compose, Dokploy or Coolify, use
+[`agent/docker-compose.example.yml`](agent/docker-compose.example.yml).
 Paste it into a Dokploy/Coolify compose app (or run it with
 `docker compose up -d`), then set `SW_SERVER_URL` and `SW_ENROLLMENT_TOKEN`.
 The agent needs no inbound ports.
 
-</details>
-
-<details>
-<summary><strong>Docker CLI older than 25?</strong></summary>
-
-<br>
-
-The docker 24 CLI rejects `bind-recursive=disabled` ("unexpected key") and
-spells it `bind-nonrecursive=true` instead. Docker CLI 25 and later reject
-that spelling in turn. The engine has honoured non-recursive binds since 19.03.
+**Docker CLI older than 25?** The docker 24 CLI rejects
+`bind-recursive=disabled` ("unexpected key") and spells it
+`bind-nonrecursive=true` instead. Docker CLI 25 and later reject that
+spelling in turn. The engine has honoured non-recursive binds since 19.03.
 Compose needs a version that supports `bind: recursive: disabled`
 (tested with Compose v5.5.1).
 
@@ -215,7 +246,7 @@ ports, port exposure, restart-needed processes or public IP.
 
 - **agent/** (Go): a single static binary that collects read-only facts and
   pushes them outbound. It opens no ports and has no remote command
-  execution.
+  execution. It runs as a systemd service on the host, or as a container.
 - **server/** (Go): agent enrollment and ingest (`api`); feed sync,
   vulnerability matching, exposure analysis, image scanning, alerting and
   reports (`worker`); and the SQL migrations (`migrate`).
@@ -223,13 +254,61 @@ ports, port exposure, restart-needed processes or public IP.
   directly ([why](docs/decisions/direct-postgres-reads.md)).
 
 Currently supported: Debian and Ubuntu hosts (x86-64 and arm64), with Docker
-or Podman for container inventory. RHEL and Alpine collectors are on the
+for container inventory (Podman with the container agent). RHEL and Alpine collectors are on the
 roadmap. Windows and macOS are not planned for now.
 
 ## Agent security model
 
 The agent is the part of upkeep.sh that runs on machines you care about, so
-it's deliberately boring:
+it's deliberately boring. How much it can reach depends on how you run it.
+
+### On the host
+
+The default install is a systemd service that runs as its own user,
+`upkeep-agent`, not as root. It still has a lot of power:
+
+- **Two capabilities on every host.** `CAP_DAC_READ_SEARCH` ignores read
+  permissions on files and directories. `CAP_SYS_PTRACE` allows inspecting
+  other users' processes. The agent needs them to tell which process owns a
+  listening port and which processes still run old libraries.
+- **The `docker` group, where it exists.** This is root-equivalent: anything
+  that can talk to the Docker socket can start a privileged container and
+  take over the host. Pass `--no-docker` to skip it.
+
+So treat a compromised agent as follows. **With Docker collection on, it is
+root on the host.** With `--no-docker`, it can still read any file,
+including `/etc/shadow` and private keys, **and other processes' memory**,
+where passwords and tokens live. What it finds there may be enough to take
+over the host. Either way it holds the SSH key your remote hosts trust, and
+can use it to read them.
+
+The systemd unit narrows this but doesn't prevent it: it can't write to
+other processes' memory or `ptrace()` them, but it can still read them, and
+reads `/root` through `/proc/1/root` despite `ProtectHome`. What limits the agent day to day is its own code: it only reads, only makes a
+fixed list of Docker calls, listens on no port, and never runs anything the
+server sends.
+
+The other protections are the same as for the container:
+
+- **Outbound only.** No inbound ports, and it never executes commands sent
+  by the server.
+- **Pinned, verified releases.** Binaries and images are built only in CI
+  from a `vX.Y.Z` tag on `main`, then signed. The script checks the binary's
+  checksum always, and the cosign signature when cosign v3 or later is
+  installed. The checksum catches a damaged download, not a tampered
+  release; only the signature does. Neither covers the install script
+  itself: download and read it first if you want to be sure what runs as
+  root. The command pins an exact version, never "latest", so a bad release
+  can't reach your hosts on its own.
+- **A short-lived token.** While the install runs, `--token` is visible to
+  other users in the process list, and sudo may log it. It works once and
+  expires after an hour, and the script removes it from the agent's config
+  and never prints it.
+
+### In a container
+
+The container has far less reach than the host install, as long as the
+Docker socket isn't mounted:
 
 - **Outbound only, read only.** It runs with no inbound ports, a read-only
   root filesystem, `cap_drop: ALL` and `no-new-privileges`, and it never
@@ -255,9 +334,10 @@ it's deliberately boring:
   version, never `:latest`, so a bad release can't reach your hosts on its
   own.
 
-### Docker collection (opt-in)
+### Docker collection
 
-With the Docker socket mounted, the agent inventories containers, images,
+On the host, this is automatic when the `docker` group exists (opt out with
+`--no-docker`). In a container it is opt-in. With Docker access, the agent inventories containers, images,
 networks and Swarm services, and the server scans those images for
 vulnerable packages. **Access to the Docker socket is root-equivalent on
 the host.** A socket has no read-only mode, and `:ro` doesn't limit it.
@@ -268,8 +348,9 @@ service/task/node list. It never calls logs, exec, file export, secrets or
 configs, never changes state, and never sends environment variables. See
 [docs/decisions/docker-collection.md](docs/decisions/docker-collection.md).
 
-Mount the socket your engine uses at `/var/run/docker.sock` in the
-container (or set `SW_DOCKER_SOCKET`):
+The host install doesn't detect rootless Docker or Podman: use the container
+agent for those. In a container, mount the socket your engine uses at
+`/var/run/docker.sock` (or set `SW_DOCKER_SOCKET`):
 
 | Engine | Host socket |
 |---|---|
@@ -289,8 +370,12 @@ while the agent runs under a rootful engine), add its group id
   [`deploy/docker-compose.yml`](deploy/docker-compose.yml).
 - **Agent:** `SW_SERVER_URL`, `SW_ENROLLMENT_TOKEN` (first run only),
   `SW_INTERVAL` (default `15m`), `SW_DOCKER_SOCKET` and `SW_SSH_KEY_FILE`.
-  The `upkeep-agent-data` volume holds the agent's credentials and SSH key.
-  Keep it across upgrades, or the agent will need to enroll again.
+  On the host, edit `/etc/upkeep-agent/agent.env`, then run
+  `systemctl restart upkeep-agent`. A key set through `SW_SSH_KEY_FILE`
+  can't live under `/home`, which the service can't see. The agent's
+  credentials and SSH key are in `/var/lib/upkeep`; in a container, the
+  `upkeep-agent-data` volume holds them. Keep them across upgrades, or the
+  agent will need to enroll again.
 - **Mirroring images:** set `SW_AGENT_IMAGE` on the `web` container, and
   the dashboard's install command uses your registry.
 - **Alerts and reports:** channels (email over SMTP, webhooks, ntfy) are set
@@ -315,6 +400,7 @@ root [`docker-compose.yml`](docker-compose.yml) with `.env.example`.
 
 ```
 agent/     Go host agent (collectors, enrollment, check-mounts)
+install/   Install scripts for the platform and the host agent
 server/    Go api, worker and migrate; server/migrations/ is the schema contract
 apps/web/  Next.js dashboard (App Router, Bun, Better Auth, shadcn/ui)
 packages/  shared JS packages (Bun workspaces + Turborepo; see turbo.json)
@@ -332,7 +418,8 @@ docs/      Architecture, protocol, decision log, task tracker
   findings.
 - [Decisions](docs/decisions/README.md): why things are built the way they
   are.
-- [Releasing](docs/RELEASING.md): how images are built, signed and pinned.
+- [Releasing](docs/RELEASING.md): how images and agent binaries are built,
+  signed and pinned.
 
 ## Roadmap
 

@@ -16,8 +16,10 @@
 ```
 
 - **`agent/`** — single static Go binary, MIT/Apache-licensed, distributed
-  as a Docker image (see `agent/docker-compose.example.yml`) or a plain
-  systemd unit. Runs with `pid: host` + `network_mode: host` (to see the
+  as a systemd service on the host (the default; `install/agent.sh`, see
+  "Agent on the host" below) or as a Docker image (see
+  `agent/docker-compose.example.yml`). As a container it runs with
+  `pid: host` + `network_mode: host` (to see the
   real host's processes/sockets, not the container's own) and read-only
   bind mounts for filesystem facts native namespaces don't expose (dpkg
   database, `/etc/os-release`, apt state, systemd units): the host's `/`
@@ -33,7 +35,8 @@
   collects facts only — no command execution, no inbound ports. CVE
   matching happens server-side so the agent stays small and auditable.
   Planned ([tasks/phase-1-6-docker-exposure.md](tasks/phase-1-6-docker-exposure.md)): Docker containers, images and Swarm
-  services over an opt-in Docker socket mount, through Docker's Go SDK
+  services over the Docker socket (opt-in mount in the container; automatic
+  on a host install when the `docker` group exists), through Docker's Go SDK
   behind an interface that only exposes a fixed list of read calls, on
   hosts with their own agent only, not remote (SSH) ones
   ([decisions/docker-collection.md](decisions/docker-collection.md)).
@@ -748,6 +751,18 @@ versioning policy.
   `ghcr.io/pippinmole/upkeep-server` / `upkeep-web` at `UPKEEP_VERSION`,
   with `web` and `api` published on host ports for a reverse proxy. No
   checkout: migrations run from the server image's `/migrate`.
-- **Monitored hosts**: `agent/docker-compose.example.yml`, deployed once
-  per host you want monitored, pointed at the platform's public API URL
-  with a one-time enrollment token from the dashboard.
+- **Platform install script**: `install/platform.sh` sets up the published-images
+  stack above in `/opt/upkeep` (or `--dir`): it asks for the dashboard and
+  API URLs, generates the secrets, writes `.env` and `docker-compose.yml`
+  and starts it. Re-running upgrades and keeps `.env`.
+- **Monitored hosts**, once per host, pointed at the platform's public API
+  URL with a one-time enrollment token from the dashboard:
+  - **Agent on the host** (default): `install/agent.sh` installs the
+    release binary as a hardened systemd service running as the
+    `upkeep-agent` user, with `CAP_SYS_PTRACE` and `CAP_DAC_READ_SEARCH`,
+    plus the `docker` group when it exists (`--no-docker` opts out).
+    Re-running upgrades; `--uninstall` removes it. What it can access:
+    the README's agent security model.
+  - **Agent container**: `agent/docker-compose.example.yml` or the
+    dashboard's `docker run` command, for hosts deployed through a panel
+    (Dokploy, Coolify) or without systemd.

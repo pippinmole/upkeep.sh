@@ -217,6 +217,11 @@ Collector names and the sections they own:
 | `unattended_upgrades` | `facts.unattended_upgrades` | Debian-like Linux |
 | `host_mount` | nothing (a health check) | the agent in a container (`skipped` on bare metal and remote targets): `error` when any host unix socket is reachable under the host root, listing them and the fix |
 
+On bare metal (`SW_HOST_ROOT=/`, which is what the systemd install sets),
+`host_mount` is `skipped` with the exact reason `agent runs on the host
+(SW_HOST_ROOT=/)`. The dashboard uses that string to recognise a host
+install, so don't reword it.
+
 A collector whose list hit the agent's size cap reports
 `{"status": "ok", "truncated": true}` and sends a deterministic prefix
 (sorted by key). The server treats a truncated section as **additive
@@ -425,8 +430,9 @@ agent sends these (agent/internal/collector/types_docker.go); the server
 stores them per migration 0013 (see "Server storage" at the end of this
 section). Additive within `schema_version: 1`, like the breadth sections.
 
-The agent reads the Docker Engine API over the socket mounted into its
-container (`SW_DOCKER_SOCKET`, default `/var/run/docker.sock`; opt-in),
+The agent reads the Docker Engine API over `SW_DOCKER_SOCKET` (default
+`/var/run/docker.sock`): the socket mounted into its container (opt-in), or
+on a host install the real socket, reachable through the `docker` group,
 through Docker's Go SDK, calling only a fixed list of read endpoints.
 Local targets only: on remote (SSH) targets every Docker collector is
 `skipped` with reason "remote host", which the dashboard shows as
@@ -497,7 +503,9 @@ Local targets only: on remote (SSH) targets every Docker collector is
   serialized) and `FilterDockerLabels`.
 - Status reasons are exact strings the dashboard keys on: `"remote host"`
   (all five, SSH targets; the socket is never touched), `"docker socket
-  not mounted"` (all five; nothing at `SW_DOCKER_SOCKET`), and when
+  not mounted"` (all five; nothing at `SW_DOCKER_SOCKET`; on a host install
+this also means no Docker, or `--no-docker`, which points the variable at
+`/nonexistent`), and when
   something is there but unusable (refused, permission, API older than
   1.41) `docker_engine` is `error` and the other four are skipped `"docker
   engine unavailable"`. `swarm_services` is skipped `"not in a swarm"`,
