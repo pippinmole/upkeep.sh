@@ -2,7 +2,7 @@
 
 import { TriangleAlertIcon } from "@upkeep/ui/lib/chatcn-icons";
 
-import { CopyButton } from "@/components/copy-button";
+import { CopyButton } from "@upkeep/ui/components/chatcn/copy-button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,10 +34,7 @@ export function SecretOnce({ type, secrets }: { type: string; secrets: Record<st
                 value={value}
                 className="pr-12 font-mono text-xs"
               />
-              <CopyButton
-                className="absolute top-1/2 right-1 h-7 w-7 -translate-y-1/2"
-                text={value}
-              />
+              <CopyButton className="absolute top-1/2 right-1 -translate-y-1/2" value={value} />
             </div>
             {field?.help && <p className="text-chatcn-fg-muted text-xs">{field.help}</p>}
           </div>

@@ -12,7 +12,7 @@ import {
 } from "@/app/dashboard/actions";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { CopyButton } from "@/components/copy-button";
+import { CopyButton } from "@upkeep/ui/components/chatcn/copy-button";
 import {
   DOCKER_SOCKET_MOUNT,
   DockerSocketAlternatives,
@@ -138,7 +138,7 @@ export function EnrollAgentPanel({
           <pre className="bg-chatcn-fill overflow-x-auto rounded-md border p-3 pr-12 text-xs">
             {command}
           </pre>
-          <CopyButton className="absolute top-2 right-2 h-7 w-7" text={command} />
+          <CopyButton className="absolute top-2 right-2" value={command} />
         </div>
         <p className="text-chatcn-fg-muted text-xs">
           The <code>upkeep-agent-data</code> volume keeps the agent&apos;s credentials and its SSH
@@ -170,10 +170,7 @@ export function EnrollAgentPanel({
               value={token}
               className="pr-12 font-mono text-xs"
             />
-            <CopyButton
-              className="absolute top-1/2 right-1 h-7 w-7 -translate-y-1/2"
-              text={token}
-            />
+            <CopyButton className="absolute top-1/2 right-1 -translate-y-1/2" value={token} />
           </div>
         </div>
       </details>

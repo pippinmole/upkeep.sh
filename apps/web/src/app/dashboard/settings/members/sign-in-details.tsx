@@ -3,7 +3,7 @@
 import { TriangleAlertIcon, CheckIcon, CopyIcon } from "@upkeep/ui/lib/chatcn-icons";
 import { useState } from "react";
 
-import { CopyButton } from "@/components/copy-button";
+import { CopyButton } from "@upkeep/ui/components/chatcn/copy-button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -66,11 +66,7 @@ export function SignInDetails({
               className="pr-10 font-mono text-xs"
               onFocus={(e) => e.currentTarget.select()}
             />
-            <CopyButton
-              variant="ghost"
-              className="absolute top-1/2 right-1 size-7 -translate-y-1/2"
-              text={f.value}
-            />
+            <CopyButton className="absolute top-1/2 right-1 -translate-y-1/2" value={f.value} />
           </div>
         </div>
       ))}

@@ -6,7 +6,7 @@ import { TriangleAlertIcon, CircleCheckIcon, KeyRoundIcon } from "@upkeep/ui/lib
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
 
-import { CopyButton } from "@/components/copy-button";
+import { CopyButton } from "@upkeep/ui/components/chatcn/copy-button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import type { RemoteTarget } from "@/lib/queries-remote";
@@ -58,7 +58,7 @@ function CodeBlock({ text }: { text: string }) {
       <pre className="bg-chatcn-fill overflow-x-auto rounded-md border p-3 pr-12 text-xs whitespace-pre">
         {text}
       </pre>
-      <CopyButton className="absolute top-2 right-2 h-7 w-7" text={text} />
+      <CopyButton className="absolute top-2 right-2" value={text} />
     </div>
   );
 }

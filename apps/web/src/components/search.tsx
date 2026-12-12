@@ -1,5 +1,6 @@
 "use client";
 
+import { Kbd } from "@upkeep/ui/components/chatcn/kbd";
 import { SearchIcon } from "@upkeep/ui/lib/chatcn-icons";
 import { useSyncExternalStore } from "react";
 
@@ -27,14 +28,9 @@ export function useModKey(): "⌘" | "Ctrl" {
 export function Shortcut({ keyName, className }: { keyName: string; className?: string }) {
   const mod = useModKey();
   return (
-    <kbd
-      className={cn(
-        "bg-chatcn-fill text-chatcn-fg-muted pointer-events-none inline-flex h-5 items-center gap-1 rounded border px-1.5 font-mono text-[10px] font-medium select-none",
-        className,
-      )}
-    >
+    <Kbd className={cn("pointer-events-none gap-1 px-1.5 select-none", className)}>
       {mod === "⌘" ? `⌘${keyName}` : `Ctrl ${keyName}`}
-    </kbd>
+    </Kbd>
   );
 }
 

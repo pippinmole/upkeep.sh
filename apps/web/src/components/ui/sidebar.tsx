@@ -17,7 +17,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipProvider } from "@upkeep/ui/components/chatcn/tooltip";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
@@ -126,7 +126,7 @@ const SidebarProvider = React.forwardRef<
 
     return (
       <SidebarContext.Provider value={contextValue}>
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider delay={0}>
           <div
             data-slot="sidebar-wrapper"
             style={
@@ -242,7 +242,7 @@ function Sidebar({
       >
         <div
           data-sidebar="sidebar"
-          className="bg-chatcn-bg-subtle group-data-[variant=floating]:border-chatcn-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
+          className="bg-chatcn-bg-subtle group-data-[variant=floating]:border-chatcn-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-chatcn-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-chatcn-sm"
         >
           {children}
         </div>
@@ -304,7 +304,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
       data-slot="sidebar-inset"
       className={cn(
         "bg-chatcn-bg relative flex min-h-svh flex-1 flex-col",
-        "peer-data-[variant=inset]:min-h-[calc(100svh-(--spacing(4)))] md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
+        "peer-data-[variant=inset]:min-h-[calc(100svh-(--spacing(4)))] md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-chatcn-xl md:peer-data-[variant=inset]:shadow-chatcn-xs md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
         className,
       )}
       {...props}
@@ -393,7 +393,7 @@ function SidebarGroupLabel({
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
       className={cn(
-        "text-chatcn-fg/70 ring-chatcn-fg-subtle flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium outline-hidden transition-[margin,opa] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+        "text-chatcn-fg-subtle ring-chatcn-fg-subtle chatcn-text-12 flex h-8 shrink-0 items-center rounded-md px-2 font-medium outline-hidden transition-[margin,opa] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
         "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
         className,
       )}
@@ -459,13 +459,13 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-hidden ring-chatcn-fg-subtle transition-[width,height,padding] hover:bg-chatcn-fill-hover hover:text-chatcn-fg focus-visible:ring-2 active:bg-chatcn-fill-hover active:text-chatcn-fg disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-chatcn-fill-hover data-[active=true]:font-medium data-[active=true]:text-chatcn-fg data-[state=open]:hover:bg-chatcn-fill-hover data-[state=open]:hover:text-chatcn-fg group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
+  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm text-chatcn-fg-muted outline-hidden ring-chatcn-fg-subtle transition-[width,height,padding] hover:bg-chatcn-fill-hover hover:text-chatcn-fg focus-visible:ring-2 active:bg-chatcn-fill-hover active:text-chatcn-fg disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-chatcn-fill-hover data-[active=true]:font-medium data-[active=true]:text-chatcn-fg data-[popup-open]:hover:bg-chatcn-fill-hover data-[popup-open]:hover:text-chatcn-fg [&>svg]:text-chatcn-fg-subtle hover:[&>svg]:text-chatcn-fg data-[active=true]:[&>svg]:text-chatcn-fg group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "hover:bg-chatcn-fill-hover hover:text-chatcn-fg",
         outline:
-          "bg-chatcn-bg shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:bg-chatcn-fill-hover hover:text-chatcn-fg hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]",
+          "bg-chatcn-card shadow-chatcn-xs hover:bg-chatcn-fill-hover hover:text-chatcn-fg hover:shadow-chatcn-sm-hover",
       },
       size: {
         default: "h-8 text-sm",
@@ -491,7 +491,7 @@ function SidebarMenuButton({
 }: React.ComponentProps<"button"> & {
   asChild?: boolean;
   isActive?: boolean;
-  tooltip?: string | React.ComponentProps<typeof TooltipContent>;
+  tooltip?: string;
 } & VariantProps<typeof sidebarMenuButtonVariants>) {
   const Comp = asChild ? SlotPrimitive.Slot : "button";
   const { isMobile, state } = useSidebar();
@@ -507,25 +507,14 @@ function SidebarMenuButton({
     />
   );
 
-  if (!tooltip) {
+  // Labels only matter when the sidebar is collapsed to icons.
+  if (!tooltip || state !== "collapsed" || isMobile) {
     return button;
   }
 
-  if (typeof tooltip === "string") {
-    tooltip = {
-      children: tooltip,
-    };
-  }
-
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>{button}</TooltipTrigger>
-      <TooltipContent
-        side="right"
-        align="center"
-        hidden={state !== "collapsed" || isMobile}
-        {...tooltip}
-      />
+    <Tooltip content={tooltip} side="right">
+      {button}
     </Tooltip>
   );
 }

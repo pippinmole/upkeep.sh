@@ -2,7 +2,7 @@
 
 import { RefreshCwIcon } from "@upkeep/ui/lib/chatcn-icons";
 
-import { CopyButton } from "@/components/copy-button";
+import { CopyButton } from "@upkeep/ui/components/chatcn/copy-button";
 import { FieldError } from "@/components/notifications/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -52,7 +52,7 @@ export function TemporaryPasswordField({
           >
             <RefreshCwIcon />
           </Button>
-          <CopyButton variant="ghost" text={value} disabled={!value} />
+          <CopyButton value={value} disabled={!value} />
         </div>
       </div>
       <p id={hintId} className="text-chatcn-fg-muted text-xs">

@@ -2,7 +2,7 @@ import { InfoIcon } from "@upkeep/ui/lib/chatcn-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { CopyButton } from "@/components/copy-button";
+import { CopyButton } from "@upkeep/ui/components/chatcn/copy-button";
 import { API_TOKEN_PREFIX, appBaseUrl } from "@/lib/auth";
 import { requireViewer } from "@/lib/viewer";
 
@@ -18,7 +18,7 @@ function Command({ command }: { command: string }) {
       <pre className="bg-chatcn-fill text-chatcn-fg overflow-x-auto rounded-md border p-3 pr-12 text-xs">
         {command}
       </pre>
-      <CopyButton className="absolute top-2 right-2 h-7 w-7" text={command} />
+      <CopyButton className="absolute top-2 right-2" value={command} />
     </div>
   );
 }
