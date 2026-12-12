@@ -71,6 +71,27 @@ with an SBOM and build provenance ([docs/RELEASING.md](docs/RELEASING.md)).
 
 ### 1. Run the platform
 
+On the box that will host the dashboard (it needs Docker with the Compose plugin):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install/platform.sh | sudo sh
+```
+
+The script asks for the dashboard URL and the API URL agents report to, generates the secrets, writes `.env` and
+`docker-compose.yml` into `/opt/upkeep` and starts the stack. To skip the questions:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install/platform.sh \
+  | sudo sh -s -- --url https://upkeep.example.com --api-url https://api.upkeep.example.com
+```
+
+Re-run the same command to upgrade: it keeps your `.env` and moves to the release the script was written for. Other
+flags: `--dir` (install elsewhere, for a non-root user who can run Docker) and `--version`. Then put a TLS-terminating
+reverse proxy in front of ports 3000 and 8080.
+
+<details>
+<summary>Prefer not to pipe a script into a shell?</summary>
+
 On the box that will host the dashboard, grab
 [`deploy/docker-compose.yml`](deploy/docker-compose.yml) and
 [`deploy/.env.example`](deploy/.env.example):
@@ -106,6 +127,8 @@ two ports at `PUBLIC_WEB_URL` and `PUBLIC_API_URL`. To upgrade, set
 > [!NOTE]
 > The worker syncs vulnerability feeds (OSV, CISA KEV, EPSS) and scans
 > container images. Give the box about 1 GB of RAM for it.
+
+</details>
 
 ### 2. Create your account
 

@@ -1,0 +1,208 @@
+#!/usr/bin/env bash
+# Tests install/platform.sh against a file:// release tree and a stub
+# docker, with no controlling terminal (as under `curl | sh` in CI).
+#
+#   install/test/platform.sh
+set -uo pipefail
+
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(cd "$here/../.." && pwd)
+script=$root/install/platform.sh
+default_version=$(sed -n 's/^DEFAULT_VERSION="\(.*\)"$/\1/p' "$script" 2>/dev/null)
+dash=$(command -v dash)
+setsid=$(command -v setsid)
+top=$(mktemp -d)
+trap 'rm -rf "$top"' EXIT
+
+# The tools the script needs, linked into one directory so a case can drop
+# docker (or put a stub in front of it) by controlling PATH completely.
+mkdir "$top/tools"
+for t in sh cat grep sed tail wc find mkdir mktemp mv cp rm chmod sha256sum openssl curl cut; do
+  p=$(command -v "$t") && ln -s "$p" "$top/tools/$t"
+done
+
+fails=0
+n=0
+work=
+fail() { echo "  FAIL: $*"; fails=$((fails + 1)); }
+check() { # check <description> <command...>
+  local d=$1
+  shift
+  "$@" || fail "$d"
+}
+
+# setup <volume-exists: 0|1> [compose-plugin: 1|0] [with-docker: 1|0]
+setup() {
+  n=$((n + 1))
+  work=$top/case$n
+  mkdir -p "$work/stub" "$work/rel/v$default_version/deploy" "$work/rel/v9.9.9/deploy"
+  printf 'name: upkeep-sh\nservices: {}\n' >"$work/rel/v$default_version/deploy/docker-compose.yml"
+  printf 'name: upkeep-sh\nservices: {}\n# 9.9.9\n' >"$work/rel/v9.9.9/deploy/docker-compose.yml"
+  : >"$work/log"
+  if [ "${3:-1}" = 1 ]; then
+    cat >"$work/stub/docker" <<STUB
+#!/bin/sh
+echo "\$*" >>"$work/log"
+case "\$1 \$2" in
+  "volume inspect") [ "$1" = 1 ] ;;
+  "compose version") [ "${2:-1}" = 1 ] ;;
+  *) exit 0 ;;
+esac
+STUB
+    chmod +x "$work/stub/docker"
+  fi
+}
+
+# run <args...>: sets $out, $err, $rc.
+run() {
+  PATH="$work/stub:$top/tools" UPKEEP_RAW_URL="file://$work/rel" \
+    "$setsid" -w "$dash" "$script" --dir "$work/up" "$@" </dev/null >"$work/out" 2>"$work/err"
+  rc=$?
+
+  err=$(cat "$work/err")
+}
+
+# Greps that must NOT match.
+lacks() { ! grep -q "$@"; }
+# True if every line of $1 is in $2 or matches $3.
+only_diff() { ! grep -vxFf "$2" "$1" | grep -qv "$3"; }
+env_val() { sed -n "s/^$1=//p" "$work/up/.env"; }
+mode() { stat -c %a "$1"; }
+
+case_fresh_install() {
+  setup 0
+  run --url https://up.example.com
+  check "exit 0 (rc=$rc: $err)" [ "$rc" = 0 ]
+  check ".env mode 600" [ "$(mode "$work/up/.env")" = 600 ]
+  check "postgres password is 48 hex" grep -Eq '^POSTGRES_PASSWORD=[0-9a-f]{48}$' "$work/up/.env"
+  a=$(env_val BETTER_AUTH_SECRET)
+  b=$(env_val SW_INTERNAL_RENDER_SECRET)
+  check "auth secret 44 chars" [ "${#a}" = 44 ]
+  check "render secret 44 chars" [ "${#b}" = 44 ]
+  check "secrets differ" [ "$a" != "$b" ]
+  check "UPKEEP_VERSION is the default" [ "$(env_val UPKEEP_VERSION)" = "$default_version" ]
+  check "compose up -d ran" grep -q '^compose up -d' "$work/log"
+  check "compose file installed" [ -f "$work/up/docker-compose.yml" ]
+  for s in "$(env_val POSTGRES_PASSWORD)" "$a" "$b"; do
+    check "no secret in output" lacks -F -e "$s" "$work/out" "$work/err"
+  done
+  check "no temp files left" [ "$(find "$work/up" -type f | wc -l)" = 3 ]
+}
+
+case_api_url_default() {
+  setup 0
+  run --url https://up.example.com
+  check "hostname gets api. prefix" [ "$(env_val PUBLIC_API_URL)" = https://api.up.example.com ]
+  setup 0
+  run --url http://10.0.0.5:3000
+  check "ip:port gets :8080" [ "$(env_val PUBLIC_API_URL)" = http://10.0.0.5:8080 ]
+  setup 0
+  run --url http://localhost:3000/
+  check "localhost gets :8080, trailing slash dropped" [ "$(env_val PUBLIC_API_URL)" = http://localhost:8080 ]
+  check "web url normalized" [ "$(env_val PUBLIC_WEB_URL)" = http://localhost:3000 ]
+  setup 0
+  run --url https://up.example.com --api-url https://x.example.com/
+  check "--api-url wins" [ "$(env_val PUBLIC_API_URL)" = https://x.example.com ]
+}
+
+case_rerun_keeps_env() {
+  setup 0
+  run --url https://up.example.com
+  cp "$work/up/.env" "$work/env.1"
+  run
+  check "same-version re-run leaves .env byte-identical" cmp -s "$work/env.1" "$work/up/.env"
+  run --version 9.9.9 --url https://other.example
+  check "exit 0 (rc=$rc: $err)" [ "$rc" = 0 ]
+  check "only UPKEEP_VERSION changed" only_diff "$work/up/.env" "$work/env.1" ^UPKEEP_VERSION=
+  check "no line lost" only_diff "$work/env.1" "$work/up/.env" ^UPKEEP_VERSION=
+  check "version is 9.9.9" [ "$(env_val UPKEEP_VERSION)" = 9.9.9 ]
+  check "says the url is kept" grep -q PUBLIC_WEB_URL "$work/out" "$work/err"
+  check "new compose installed" grep -q '# 9.9.9' "$work/up/docker-compose.yml"
+}
+
+case_rerun_adds_missing_key() {
+  setup 0
+  run --url https://up.example.com
+  sed -i '/^SW_INTERNAL_RENDER_SECRET=/d' "$work/up/.env"
+  cp "$work/up/.env" "$work/env.1"
+  run
+  check "exit 0 (rc=$rc: $err)" [ "$rc" = 0 ]
+  check "key is back" grep -Eq '^SW_INTERNAL_RENDER_SECRET=.{44}$' "$work/up/.env"
+  check "other lines unchanged" only_diff "$work/up/.env" "$work/env.1" ^SW_INTERNAL_RENDER_SECRET=
+}
+
+case_edited_compose_saved() {
+  setup 0
+  run --url https://up.example.com
+  echo '# local edit' >>"$work/up/docker-compose.yml"
+  run
+  check "exit 0 (rc=$rc: $err)" [ "$rc" = 0 ]
+  check "backup has the edit" grep -q '# local edit' "$work/up/docker-compose.yml.bak"
+  check "output mentions the override file" grep -q docker-compose.override.yml "$work/out" "$work/err"
+  check "compose file restored to release" lacks "# local edit" "$work/up/docker-compose.yml"
+  rm "$work/up/docker-compose.yml.bak"
+  run
+  check "no backup when unedited" [ ! -e "$work/up/docker-compose.yml.bak" ]
+}
+
+case_orphan_volume_stops() {
+  setup 1
+  run --url https://up.example.com
+  check "exit 1" [ "$rc" = 1 ]
+  check "no .env" [ ! -e "$work/up/.env" ]
+  check "no compose up" lacks "^compose up" "$work/log"
+  check "mentions the volume" grep -q upkeep-sh_pgdata "$work/err"
+}
+
+case_needs_url_without_tty() {
+  setup 0
+  run
+  check "exit 1" [ "$rc" = 1 ]
+  check "stderr names --url" grep -q -e '--url' "$work/err"
+  check "no .env" [ ! -e "$work/up/.env" ]
+}
+
+case_rejects_bad_url() {
+  setup 0
+  run --url up.example.com
+  check "scheme-less url rejected" [ "$rc" = 1 ]
+  run --url 'https://a b'
+  check "url with space rejected" [ "$rc" = 1 ]
+  run --url https://up.example.com --api-url nope
+  check "bad --api-url rejected" [ "$rc" = 1 ]
+  check "no .env" [ ! -e "$work/up/.env" ]
+}
+
+case_no_docker() {
+  setup 0 1 0
+  run --url https://up.example.com
+  check "exit 1" [ "$rc" = 1 ]
+  check "names Docker" grep -qi docker "$work/err"
+}
+
+case_no_compose() {
+  setup 0 0
+  run --url https://up.example.com
+  check "exit 1" [ "$rc" = 1 ]
+  check "names the Compose plugin" grep -qi compose "$work/err"
+}
+
+case_unpublished_version() {
+  setup 0
+  run --url https://up.example.com
+  cp -r "$work/up" "$work/before"
+  run --version 8.8.8
+  check "exit 1" [ "$rc" = 1 ]
+  check "stderr names the version" grep -q 8.8.8 "$work/err"
+  check "files unchanged" diff -r "$work/before" "$work/up"
+}
+
+for c in $(declare -F | sed -n 's/^declare -f case_//p'); do
+  echo "== $c"
+  before=$fails
+  "case_$c"
+  [ "$fails" = "$before" ] && echo "ok $c"
+done
+
+[ "$fails" = 0 ] && echo "platform install tests: PASS" || echo "platform install tests: FAIL ($fails)"
+[ "$fails" = 0 ]

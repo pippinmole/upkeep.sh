@@ -1,0 +1,206 @@
+#!/bin/sh
+# Installs or upgrades the upkeep.sh platform (dashboard, API, worker and
+# Postgres) with Docker Compose. Re-running upgrades in place and keeps .env.
+#
+#   curl -fsSL https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install/platform.sh | sudo sh
+#   ... | sudo sh -s -- --url https://up.example.com --api-url https://api.up.example.com
+#
+# Flags: --url URL (dashboard), --api-url URL (what agents report to), --dir DIR
+# (default /opt/upkeep), --version X.Y.Z, --help.
+set -eu
+
+DEFAULT_VERSION="0.1.2"
+RAW_URL=${UPKEEP_RAW_URL:-https://raw.githubusercontent.com/pippinmole/upkeep.sh}
+VOLUME=upkeep-sh_pgdata
+
+dir=/opt/upkeep
+version=$DEFAULT_VERSION
+web_url=
+api_url=
+tmp_dir=
+tmp_env=
+
+die() {
+  echo "error: $*" >&2
+  exit 1
+}
+
+cleanup() {
+  [ -z "$tmp_dir" ] || rm -rf "$tmp_dir"
+  [ -z "$tmp_env" ] || rm -f "$tmp_env"
+}
+
+usage() {
+  cat <<USAGE
+Usage: install/platform.sh [--url URL] [--api-url URL] [--dir DIR] [--version X.Y.Z]
+
+  --url URL        public URL of the dashboard, e.g. https://upkeep.example.com
+  --api-url URL    public URL agents report to (default: derived from --url)
+  --dir DIR        install directory (default: $dir)
+  --version X.Y.Z  release to install (default: $DEFAULT_VERSION)
+USAGE
+}
+
+# normalize_url URL: drops one trailing slash, prints it, fails if it isn't http(s)://host[:port].
+normalize_url() {
+  _u=${1%/}
+  printf '%s\n' "$_u" | grep -Eq '^https?://[^[:space:]/]+$' || return 1
+  printf '%s\n' "$_u"
+}
+
+# default_api_url URL: scheme://api.HOST, or scheme://HOST:8080 for IPs, localhost and hosts with a port.
+default_api_url() {
+  _scheme=${1%%://*}
+  _host=${1#*://}
+  case $_host in
+    \[*\]) _name=$_host ;;
+    *:*) _name=${_host%:*} ;;
+    *) _name=$_host ;;
+  esac
+  if [ "$_name" != "$_host" ] || [ "$_name" = localhost ] || printf '%s\n' "$_name" | grep -Eq '^([0-9]+\.){3}[0-9]+$|^\['; then
+    echo "$_scheme://$_name:8080"
+  else
+    echo "$_scheme://api.$_name"
+  fi
+}
+
+have_tty() { (: </dev/tty) 2>/dev/null; }
+
+# ask PROMPT DEFAULT: reads a valid URL from the terminal into $reply, re-asking on a bad one.
+# stdin is the script itself under `curl | sh`, so this talks to /dev/tty.
+ask() {
+  while :; do
+    printf '%s' "$1${2:+ [$2]}: " >/dev/tty
+    read -r reply </dev/tty || die "no answer on the terminal"
+    reply=${reply:-$2}
+    if reply=$(normalize_url "$reply"); then
+      return 0
+    fi
+    echo "That is not a URL like https://host[:port]. Try again." >/dev/tty
+  done
+}
+
+env_get() { sed -n "s/^$1=//p" "$dir/.env" 2>/dev/null | tail -n 1; }
+has_key() { [ -f "$dir/.env" ] && grep -q "^$1=" "$dir/.env"; }
+
+# set_default KEY VALUE: appends to the new .env unless the key is already there.
+set_default() {
+  [ -n "$2" ] || die "could not generate a value for $1"
+  grep -q "^$1=" "$tmp_env" || printf '%s=%s\n' "$1" "$2" >>"$tmp_env"
+}
+
+parse_flags() {
+  while [ $# -gt 0 ]; do
+    case $1 in
+      --help | -h) usage; exit 0 ;;
+      --url | --api-url | --dir | --version)
+        [ $# -ge 2 ] || die "$1 needs a value"
+        case $1 in
+          --url) web_url=$(normalize_url "$2") || die "--url must look like https://host[:port], got: $2" ;;
+          --api-url) api_url=$(normalize_url "$2") || die "--api-url must look like https://host[:port], got: $2" ;;
+          --dir) dir=$2 ;;
+          --version) version=${2#v} ;;
+        esac
+        shift 2
+        ;;
+      *) die "unknown option: $1 (see --help)" ;;
+    esac
+  done
+  printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+.][0-9A-Za-z.-]+)?$' || die "bad --version: $version"
+}
+
+check_tools() {
+  command -v docker >/dev/null 2>&1 || die "Docker is not installed. See https://docs.docker.com/engine/install/"
+  docker info >/dev/null 2>&1 || die "Docker is installed but not running, or you lack permission to use it. Start it, or run this with sudo."
+  docker compose version >/dev/null 2>&1 || die "the Docker Compose plugin is missing. See https://docs.docker.com/compose/install/linux/"
+  command -v openssl >/dev/null 2>&1 || die "openssl is required to generate secrets"
+  command -v curl >/dev/null 2>&1 || die "curl is required"
+}
+
+# resolve_urls: sets web_url and api_url, keeping any value already in .env.
+resolve_urls() {
+  for _k in PUBLIC_WEB_URL PUBLIC_API_URL; do
+    if has_key "$_k"; then
+      case $_k in PUBLIC_WEB_URL) _flag=$web_url ;; *) _flag=$api_url ;; esac
+      [ -z "$_flag" ] || echo "note: $_k is already set in $dir/.env; keeping it. Edit that file to change it." >&2
+    fi
+  done
+  if has_key PUBLIC_WEB_URL; then
+    web_url=$(env_get PUBLIC_WEB_URL)
+  elif [ -z "$web_url" ]; then
+    have_tty || die "--url is required (the public URL of the dashboard); there is no terminal to ask on"
+    ask "Public URL of the dashboard (e.g. https://upkeep.example.com)" ""
+    web_url=$reply
+  fi
+  if has_key PUBLIC_API_URL; then
+    api_url=$(env_get PUBLIC_API_URL)
+  elif [ -z "$api_url" ]; then
+    api_url=$(default_api_url "$web_url")
+    if have_tty; then
+      ask "Public URL agents report to" "$api_url"
+      api_url=$reply
+    fi
+  fi
+}
+
+write_env() {
+  umask 077
+  tmp_env=$(mktemp "$dir/.env.XXXXXX")
+  if [ -f "$dir/.env" ]; then
+    # UPKEEP_VERSION is the one key a re-run replaces.
+    sed "s/^UPKEEP_VERSION=.*/UPKEEP_VERSION=$version/" "$dir/.env" >"$tmp_env"
+    [ -z "$(tail -c 1 "$tmp_env")" ] || echo >>"$tmp_env"
+  fi
+  set_default UPKEEP_VERSION "$version"
+  set_default POSTGRES_PASSWORD "$(openssl rand -hex 24)"
+  set_default BETTER_AUTH_SECRET "$(openssl rand -base64 32)"
+  set_default SW_INTERNAL_RENDER_SECRET "$(openssl rand -base64 32)"
+  set_default PUBLIC_WEB_URL "$web_url"
+  set_default PUBLIC_API_URL "$api_url"
+  mv "$tmp_env" "$dir/.env"
+  tmp_env=
+}
+
+install_compose() { # install_compose DOWNLOADED_FILE
+  _new=$(sha256sum "$1" | cut -d' ' -f1)
+  if [ -f "$dir/docker-compose.yml" ]; then
+    _cur=$(sha256sum "$dir/docker-compose.yml" | cut -d' ' -f1)
+    _prev=$(cat "$dir/.docker-compose.sha256" 2>/dev/null || true)
+    if [ "$_cur" != "$_prev" ] && [ "$_cur" != "$_new" ]; then
+      cp "$dir/docker-compose.yml" "$dir/docker-compose.yml.bak"
+      echo "note: docker-compose.yml was edited; your copy is saved as $dir/docker-compose.yml.bak." >&2
+      echo "      Put changes in docker-compose.override.yml instead, which upgrades leave alone." >&2
+    fi
+  fi
+  chmod 644 "$1"
+  mv "$1" "$dir/docker-compose.yml"
+  echo "$_new" >"$dir/.docker-compose.sha256"
+}
+
+main() {
+  trap cleanup EXIT
+  trap 'exit 1' HUP INT TERM
+  parse_flags "$@"
+  mkdir -p "$dir" 2>/dev/null || die "cannot create $dir. Run with '| sudo sh', or pass --dir to a directory you own."
+  check_tools
+
+  if [ ! -f "$dir/.env" ] && docker volume inspect "$VOLUME" >/dev/null 2>&1; then
+    die "a previous install's database (Docker volume $VOLUME) exists, but $dir/.env does not. A new .env would not match its password. Restore the old .env into $dir, or pass --dir to the directory that holds it."
+  fi
+
+  tmp_dir=$(mktemp -d)
+  curl -fsSL "$RAW_URL/v$version/deploy/docker-compose.yml" -o "$tmp_dir/docker-compose.yml" ||
+    die "could not download upkeep.sh $version. If it was just released, try again in a few minutes, or pass --version."
+
+  resolve_urls
+  write_env
+  install_compose "$tmp_dir/docker-compose.yml"
+
+  (cd "$dir" && docker compose up -d)
+  echo
+  echo "upkeep.sh $version is running. Dashboard: $(env_get PUBLIC_WEB_URL)"
+  echo "Point your reverse proxy at it: $(env_get PUBLIC_WEB_URL) -> port 3000, $(env_get PUBLIC_API_URL) -> port 8080."
+  echo "Next: open the dashboard, sign up, then go to Agents > Install an agent."
+}
+
+main "$@"

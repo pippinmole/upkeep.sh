@@ -1,0 +1,58 @@
+# Lints the install scripts and tests them: platform.sh against a stub
+# docker, then a real install of the published release (and a re-run, which
+# must leave .env alone). Actions are pinned by commit SHA (tag in the comment).
+name: Install scripts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: install-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: 🧹 Install scripts (shellcheck)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: 🚚 Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 🧹 shellcheck and dash -n
+        run: shellcheck install/*.sh install/test/*.sh && dash -n install/platform.sh
+
+  platform:
+    name: 🧪 Platform install
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: 🚚 Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 🧪 Run the script's tests
+        run: install/test/platform.sh
+      - name: 🚀 Install the published release
+        run: sudo sh install/platform.sh --url http://localhost:3000
+      - name: ⏳ Wait for the dashboard and API
+        run: |
+          for _ in $(seq 60); do curl -fsS -o /dev/null http://localhost:3000 && break; sleep 2; done
+          curl -fsS -o /dev/null http://localhost:3000
+          for _ in $(seq 60); do curl -s -o /dev/null http://localhost:8080 && break; sleep 2; done
+          curl -s -o /dev/null http://localhost:8080
+      - name: 🔁 Re-running leaves .env alone
+        run: |
+          before=$(sudo sha256sum /opt/upkeep/.env)
+          sudo sh install/platform.sh --url http://localhost:3000
+          [ "$before" = "$(sudo sha256sum /opt/upkeep/.env)" ]
+      - name: 📜 Compose logs
+        if: failure()
+        run: cd /opt/upkeep && sudo docker compose logs
