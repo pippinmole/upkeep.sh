@@ -2,10 +2,10 @@
 # Installs or upgrades the upkeep.sh agent on this host as a hardened systemd
 # service. Re-running upgrades in place and keeps the host's enrollment.
 #
-#   curl -fsSL https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install/agent.sh | sudo sh -s -- --server URL --token TOKEN
+#   curl -fsSL https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install/agent.sh | sudo UPKEEP_SERVER=URL UPKEEP_TOKEN=TOKEN sh
 #
-# Flags: --server URL, --token TOKEN (first install only), --no-docker,
-# --version X.Y.Z, --uninstall, --help. What the agent can access, and why: the
+# Settings, as variables or flags (a flag wins): UPKEEP_SERVER / --server URL, UPKEEP_TOKEN / --token TOKEN (first
+# install only), UPKEEP_NO_DOCKER=1 / --no-docker, UPKEEP_VERSION / --version X.Y.Z. Also --uninstall, --help. What the agent can access, and why: the
 # README's "Agent security model".
 set -eu
 
@@ -73,11 +73,14 @@ usage() {
 Usage: install/agent.sh --server URL --token TOKEN [--no-docker] [--version X.Y.Z]
        install/agent.sh --uninstall
 
-  --server URL     public URL of the upkeep.sh API (kept on later runs)
-  --token TOKEN    one-time enrollment token from the dashboard (first install only)
-  --no-docker      don't collect Docker data, and don't join the docker group (kept on later runs)
-  --version X.Y.Z  release to install (default: $DEFAULT_VERSION)
-  --uninstall      remove the agent; keeps its credentials in $STATE
+  --server URL     UPKEEP_SERVER       public URL of the upkeep.sh API (kept on later runs)
+  --token TOKEN    UPKEEP_TOKEN        one-time enrollment token from the dashboard (first install only)
+  --no-docker      UPKEEP_NO_DOCKER=1  don't collect Docker data, and don't join the docker group (kept on later runs)
+  --version X.Y.Z  UPKEEP_VERSION      release to install (default: $DEFAULT_VERSION)
+  --uninstall                          remove the agent; keeps its credentials in $STATE
+
+Each setting can be a variable instead: curl ... | sudo UPKEEP_SERVER=https://... UPKEEP_TOKEN=... sh.
+A flag wins over its variable.
 USAGE
 }
 
@@ -91,6 +94,15 @@ check_server() {
 }
 
 parse_flags() {
+  server=${UPKEEP_SERVER:-}
+  server=${server%/}
+  token=${UPKEEP_TOKEN:-}
+  version=${UPKEEP_VERSION:-$version}
+  version=${version#v}
+  case ${UPKEEP_NO_DOCKER:-} in
+    '' | 0 | false | no) ;;
+    *) no_docker=1 ;;
+  esac
   while [ $# -gt 0 ]; do
     case $1 in
       --help | -h) usage; exit 0 ;;
@@ -138,7 +150,7 @@ resolve_settings() {
   if [ -z "$server" ] && [ -f "$ENV_FILE" ]; then
     server=$(sed -n 's/^SW_SERVER_URL=//p' "$ENV_FILE" | tail -n 1)
   fi
-  [ -n "$server" ] || die "--server is required (the public URL of your upkeep.sh API)"
+  [ -n "$server" ] || die "--server or UPKEEP_SERVER is required (the public URL of your upkeep.sh API)"
   check_server "$server" || die "--server must look like https://host[:port], got: $server"
   if [ -s "$CREDENTIALS" ]; then
     if [ -n "$token" ]; then
@@ -148,7 +160,7 @@ resolve_settings() {
       echo "      rm $CREDENTIALS, then run this command again." >&2
     fi
   elif [ -z "$token" ]; then
-    die "--token is required to enroll this host. Create one in the dashboard under Agents > Install an agent."
+    die "--token or UPKEEP_TOKEN is required to enroll this host. Create one in the dashboard under Agents > Install an agent."
   fi
   ! opted_out || no_docker=1
 }

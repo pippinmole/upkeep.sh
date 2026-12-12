@@ -3,10 +3,10 @@
 # Postgres) with Docker Compose. Re-running upgrades in place and keeps .env.
 #
 #   curl -fsSL https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install/platform.sh | sudo sh
-#   ... | sudo sh -s -- --url https://up.example.com --api-url https://api.up.example.com
+#   ... | sudo UPKEEP_URL=https://up.example.com UPKEEP_API_URL=https://api.up.example.com sh
 #
-# Flags: --url URL (dashboard), --api-url URL (what agents report to), --dir DIR
-# (default /opt/upkeep), --version X.Y.Z, --help.
+# Settings, as variables or flags (a flag wins): UPKEEP_URL / --url (dashboard), UPKEEP_API_URL / --api-url (what
+# agents report to), UPKEEP_DIR / --dir (default /opt/upkeep), UPKEEP_VERSION / --version X.Y.Z. --help lists them.
 set -eu
 
 DEFAULT_VERSION="0.1.2"
@@ -34,10 +34,12 @@ usage() {
   cat <<USAGE
 Usage: install/platform.sh [--url URL] [--api-url URL] [--dir DIR] [--version X.Y.Z]
 
-  --url URL        public URL of the dashboard, e.g. https://upkeep.example.com
-  --api-url URL    public URL agents report to (default: derived from --url)
-  --dir DIR        install directory (default: $dir)
-  --version X.Y.Z  release to install (default: $DEFAULT_VERSION)
+  --url URL        UPKEEP_URL      public URL of the dashboard, e.g. https://upkeep.example.com
+  --api-url URL    UPKEEP_API_URL  public URL agents report to (default: derived from --url)
+  --dir DIR        UPKEEP_DIR      install directory (default: /opt/upkeep)
+  --version X.Y.Z  UPKEEP_VERSION  release to install (default: $DEFAULT_VERSION)
+
+Each setting can be a variable instead: curl ... | sudo UPKEEP_URL=https://... sh. A flag wins over its variable.
 USAGE
 }
 
@@ -91,6 +93,17 @@ set_default() {
 }
 
 parse_flags() {
+  dir=${UPKEEP_DIR:-$dir}
+  version=${UPKEEP_VERSION:-$version}
+  version=${version#v}
+  if [ -n "${UPKEEP_URL:-}" ]; then
+    web_url=$(normalize_url "$UPKEEP_URL") || die "UPKEEP_URL must look like https://host[:port], got: $UPKEEP_URL"
+  fi
+  if [ -n "${UPKEEP_API_URL:-}" ]; then
+    api_url=$(normalize_url "$UPKEEP_API_URL") || die "UPKEEP_API_URL must look like https://host[:port], got: $UPKEEP_API_URL"
+  fi
+  # docker compose prefers the shell's variables to .env: UPKEEP_VERSION must come from .env only.
+  unset UPKEEP_DIR UPKEEP_VERSION UPKEEP_URL UPKEEP_API_URL
   while [ $# -gt 0 ]; do
     case $1 in
       --help | -h) usage; exit 0 ;;
@@ -129,7 +142,7 @@ resolve_urls() {
   if has_key PUBLIC_WEB_URL; then
     web_url=$(env_get PUBLIC_WEB_URL)
   elif [ -z "$web_url" ]; then
-    have_tty || die "--url is required (the public URL of the dashboard); there is no terminal to ask on"
+    have_tty || die "--url or UPKEEP_URL is required (the public URL of the dashboard); there is no terminal to ask on"
     ask "Public URL of the dashboard (e.g. https://upkeep.example.com)" ""
     web_url=$reply
   fi

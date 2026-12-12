@@ -349,9 +349,9 @@ case_uninstall() {
   exits 0
 }
 
-# No token: the credentials the uninstall kept are enough.
+# No token: the credentials the uninstall kept are enough. Settings as variables, as in `| sudo UPKEEP_SERVER=... sh`.
 case_reinstall_after_uninstall() {
-  run --server "$api" --no-docker --version 1.0.1
+  UPKEEP_SERVER="$api" UPKEEP_NO_DOCKER=1 UPKEEP_VERSION=1.0.1 run
   exits 0
   check "service active" active
   check "one enrollment" [ "$(enrollments)" = 1 ]

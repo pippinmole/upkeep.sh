@@ -47,6 +47,7 @@ echo "\$*" >>"$work/log"
 case "\$*" in
   "volume inspect "*) [ "$1" = 1 ] ;;
   "compose version") [ "${2:-1}" = 1 ] ;;
+  "compose up "*) export -p >"$work/compose-env" ;;
   "compose "*" pull "*) [ ! -e "$work/pull-fails" ] ;;
   *) exit 0 ;;
 esac
@@ -244,6 +245,28 @@ case_version_flag() {
     check "$v: exit 1" [ "$rc" = 1 ]
     check "$v: names --version" grep -q 'error: .*--version' "$work/err"
   done
+  check "no .env" [ ! -e "$work/up/.env" ]
+}
+
+# Settings as variables, as in `curl ... | sudo UPKEEP_URL=... sh`; a flag wins over its variable.
+case_env_vars() {
+  setup 0
+  UPKEEP_URL=https://up.example.com/ UPKEEP_API_URL=https://x.example.com UPKEEP_VERSION=v9.9.9 run
+  check "exit 0 (rc=$rc: $err)" [ "$rc" = 0 ]
+  check "UPKEEP_URL used" [ "$(env_val PUBLIC_WEB_URL)" = https://up.example.com ]
+  check "UPKEEP_API_URL used" [ "$(env_val PUBLIC_API_URL)" = https://x.example.com ]
+  check "UPKEEP_VERSION used" [ "$(env_val UPKEEP_VERSION)" = 9.9.9 ]
+  check "compose doesn't get the variables" lacks -E "UPKEEP_(URL|API_URL|VERSION|DIR)=" "$work/compose-env"
+  setup 0
+  UPKEEP_URL=https://env.example.com UPKEEP_VERSION=9.9.9 run --url https://flag.example.com --version "$default_version"
+  check "--url wins" [ "$(env_val PUBLIC_WEB_URL)" = https://flag.example.com ]
+  check "--version wins" [ "$(env_val UPKEEP_VERSION)" = "$default_version" ]
+  setup 0
+  UPKEEP_URL=up.example.com run
+  check "bad UPKEEP_URL: exit 1" [ "$rc" = 1 ]
+  check "bad UPKEEP_URL: named" grep -q 'error: UPKEEP_URL' "$work/err"
+  UPKEEP_VERSION=latest run --url https://up.example.com
+  check "bad UPKEEP_VERSION: exit 1" [ "$rc" = 1 ]
   check "no .env" [ ! -e "$work/up/.env" ]
 }
 

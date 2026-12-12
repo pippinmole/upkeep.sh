@@ -8,11 +8,11 @@ export const INSTALL_BASE_URL =
 // What the agent can reach on a host, with and without Docker.
 export const AGENT_ACCESS_URL = "https://github.com/pippinmole/upkeep.sh#on-the-host";
 
-const PIPE_AGENT = `curl -fsSL ${INSTALL_BASE_URL}/agent.sh | sudo sh -s --`;
+const PIPE_AGENT = `curl -fsSL ${INSTALL_BASE_URL}/agent.sh | sudo`;
 
 export const PLATFORM_INSTALL_COMMAND = `curl -fsSL ${INSTALL_BASE_URL}/platform.sh | sudo sh`;
 
-export const AGENT_INSTALL_EXAMPLE = `${PIPE_AGENT} --server URL --token …`;
+export const AGENT_INSTALL_EXAMPLE = `${PIPE_AGENT} UPKEEP_SERVER=URL UPKEEP_TOKEN=… sh`;
 
 // shellQuote leaves plain values as they are and single-quotes anything else,
 // so a pasted command can't run more than the installer.
@@ -29,8 +29,9 @@ export function agentInstallCommand(
 ): string {
   return [
     PIPE_AGENT,
-    `  --server ${shellQuote(serverUrl)}`,
-    `  --token ${shellQuote(token)}`,
-    `  --version ${shellQuote(version)}`,
+    `  UPKEEP_SERVER=${shellQuote(serverUrl)}`,
+    `  UPKEEP_TOKEN=${shellQuote(token)}`,
+    `  UPKEEP_VERSION=${shellQuote(version)}`,
+    "  sh",
   ].join(" \\\n");
 }

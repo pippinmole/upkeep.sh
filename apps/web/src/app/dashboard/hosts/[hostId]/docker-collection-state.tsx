@@ -143,7 +143,7 @@ function describe(
           body: (
             <p>
               No Docker socket on this host, or the agent was installed with{" "}
-              <code>--no-docker</code>. After installing Docker, run the agent&apos;s install
+              <code>UPKEEP_NO_DOCKER=1</code>. After installing Docker, run the agent&apos;s install
               command again.
             </p>
           ),

@@ -20,11 +20,13 @@ describe("install commands", () => {
   });
   test("agent command", () => {
     expect(agentInstallCommand("https://api.example.com", "-tok_1", "1.2.3")).toBe(
-      `curl -fsSL ${RAW}/agent.sh | sudo sh -s -- \\\n  --server https://api.example.com \\\n  --token -tok_1 \\\n  --version 1.2.3`,
+      `curl -fsSL ${RAW}/agent.sh | sudo \\\n  UPKEEP_SERVER=https://api.example.com \\\n  UPKEEP_TOKEN=-tok_1 \\\n  UPKEEP_VERSION=1.2.3 \\\n  sh`,
     );
   });
   test("agent command pins the dashboard's release by default", () => {
-    expect(agentInstallCommand("https://a.example", "t")).toMatch(/--version \d+\.\d+\.\d+\S*$/);
+    expect(agentInstallCommand("https://a.example", "t")).toMatch(
+      /UPKEEP_VERSION=\d+\.\d+\.\d+\S* \\\n {2}sh$/,
+    );
   });
   test("shellQuote", () => {
     expect(shellQuote("https://api.example.com:8443/x")).toBe("https://api.example.com:8443/x");
@@ -34,7 +36,7 @@ describe("install commands", () => {
   });
   test("agent example ends in the token placeholder", () => {
     expect(AGENT_INSTALL_EXAMPLE).toBe(
-      `curl -fsSL ${RAW}/agent.sh | sudo sh -s -- --server URL --token …`,
+      `curl -fsSL ${RAW}/agent.sh | sudo UPKEEP_SERVER=URL UPKEEP_TOKEN=… sh`,
     );
   });
   test("the README has the section AGENT_ACCESS_URL links to", () => {

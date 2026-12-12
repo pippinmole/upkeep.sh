@@ -86,11 +86,12 @@ The script asks for the dashboard URL and the API URL agents report to, generate
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install/platform.sh \
-  | sudo sh -s -- --url https://upkeep.example.com --api-url https://api.upkeep.example.com
+  | sudo UPKEEP_URL=https://upkeep.example.com UPKEEP_API_URL=https://api.upkeep.example.com sh
 ```
 
-Re-run the same command to upgrade: it keeps your `.env` and moves to the release the script was written for. Other
-flags: `--dir` (install elsewhere, for a non-root user who can run Docker) and `--version`.
+Re-run the same command to upgrade: it keeps your `.env` and moves to the release the script was written for. Also
+`UPKEEP_DIR` (install elsewhere, for a non-root user who can run Docker) and `UPKEEP_VERSION`. Every setting is a flag
+too (`--url`, `--api-url`, `--dir`, `--version`; `--help` lists them).
 
 Then put a TLS-terminating reverse proxy in front of ports 3000 and 8080. Ports published by Docker bypass ufw, so if the
 proxy runs on the same box (not in a container), keep them off the network: add `UPKEEP_WEB_PORT=127.0.0.1:3000` and
@@ -146,7 +147,7 @@ command. It looks like this:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install/agent.sh \
-  | sudo sh -s -- --server https://api.upkeep.example.com --token <one-time-token-from-the-dashboard>
+  | sudo UPKEEP_SERVER=https://api.upkeep.example.com UPKEEP_TOKEN=<one-time-token-from-the-dashboard> sh
 ```
 
 This needs Linux with systemd on amd64 or arm64. Debian and Ubuntu are what
@@ -159,13 +160,14 @@ spelled out below: read it before you run the command.
 
 If the `docker` group exists, the agent joins it to inventory containers
 and images. That is root-equivalent access to the host
-([details](#docker-collection)). Add `--no-docker` to the command to skip
+([details](#docker-collection)). Add `UPKEEP_NO_DOCKER=1` to the command to skip
 it; the choice is kept on upgrades. If you install Docker later, run the
 command again.
 
 Upgrade by running the same command again: it keeps the host's enrollment
-and moves to the release the script was written for (`--version X.Y.Z`
-picks another). To remove the agent:
+and moves to the release the script was written for (`UPKEEP_VERSION=X.Y.Z`
+picks another). Each setting is also a flag: `--server`, `--token`,
+`--no-docker`, `--version`. To remove the agent:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install/agent.sh | sudo sh -s -- --uninstall
@@ -274,10 +276,10 @@ The default install is a systemd service that runs as its own user,
   listening port and which processes still run old libraries.
 - **The `docker` group, where it exists.** This is root-equivalent: anything
   that can talk to the Docker socket can start a privileged container and
-  take over the host. Pass `--no-docker` to skip it.
+  take over the host. Set `UPKEEP_NO_DOCKER=1` to skip it.
 
 So treat a compromised agent as follows. **With Docker collection on, it is
-root on the host.** With `--no-docker`, it can still read any file,
+root on the host.** Without Docker access, it can still read any file,
 including `/etc/shadow` and private keys, **and other processes' memory**,
 where passwords and tokens live. What it finds there may be enough to take
 over the host. Either way it holds the SSH key your remote hosts trust, and
@@ -301,8 +303,8 @@ The other protections are the same as for the container:
   itself: download and read it first if you want to be sure what runs as
   root. Nothing updates by itself. The dashboard's command pins the
   dashboard's release; the one above names no version, so it installs the
-  one pinned on `main` unless you pass `--version X.Y.Z`.
-- **A short-lived token.** While the install runs, `--token` is visible to
+  one pinned on `main` unless you set `UPKEEP_VERSION=X.Y.Z`.
+- **A short-lived token.** While the install runs, the token is visible to
   other users in the process list, and sudo may log it. It works once and
   expires after an hour, and the script removes it from the agent's config
   and never prints it.
@@ -338,7 +340,7 @@ This holds as long as the Docker socket isn't mounted:
 ### Docker collection
 
 On the host, this is automatic when the `docker` group exists (opt out with
-`--no-docker`). In a container it is opt-in. With Docker access, the agent inventories containers, images,
+`UPKEEP_NO_DOCKER=1`). In a container it is opt-in. With Docker access, the agent inventories containers, images,
 networks and Swarm services, and the server scans those images for
 vulnerable packages. **Access to the Docker socket is root-equivalent on
 the host.** A socket has no read-only mode, and `:ro` doesn't limit it.

@@ -145,8 +145,8 @@ export function EnrollAgentPanel({
         <p className="text-chatcn-fg-muted text-xs">
           Runs as a systemd service on Debian and Ubuntu. If Docker is installed, the agent joins
           the <code>docker</code> group to list containers and images, which is root-equivalent
-          access. Add <code>--no-docker</code> to opt out. Even without Docker it can read any file
-          and other processes&apos; memory (
+          access. Add <code>UPKEEP_NO_DOCKER=1</code> to opt out. Even without Docker it can read
+          any file and other processes&apos; memory (
           <a
             href={AGENT_ACCESS_URL}
             target="_blank"
