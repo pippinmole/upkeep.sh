@@ -32,6 +32,7 @@ check() { # check <description> <command...>
 }
 
 # setup <volume-exists: 0|1> [compose-plugin: 1|0] [with-docker: 1|0]
+# While $work/pull-fails exists, `docker compose pull` fails, as before a release's images are published.
 setup() {
   n=$((n + 1))
   work=$top/case$n
@@ -43,9 +44,10 @@ setup() {
     cat >"$work/stub/docker" <<STUB
 #!/bin/sh
 echo "\$*" >>"$work/log"
-case "\$1 \$2" in
-  "volume inspect") [ "$1" = 1 ] ;;
+case "\$*" in
+  "volume inspect "*) [ "$1" = 1 ] ;;
   "compose version") [ "${2:-1}" = 1 ] ;;
+  "compose "*" pull "*) [ ! -e "$work/pull-fails" ] ;;
   *) exit 0 ;;
 esac
 STUB
@@ -53,10 +55,11 @@ STUB
   fi
 }
 
-# run <args...>: sets $out, $err, $rc.
+# run <args...>: sets $err and $rc. $as is put in front, to run it as another user.
+as=()
 run() {
   PATH="$work/stub:$top/tools" UPKEEP_RAW_URL="file://$work/rel" \
-    "$setsid" -w "$dash" "$script" --dir "$work/up" "$@" </dev/null >"$work/out" 2>"$work/err"
+    "${as[@]}" "$setsid" -w "$dash" "$script" --dir "$work/up" "$@" </dev/null >"$work/out" 2>"$work/err"
   rc=$?
 
   err=$(cat "$work/err")
@@ -168,6 +171,8 @@ case_rejects_bad_url() {
   check "scheme-less url rejected" [ "$rc" = 1 ]
   run --url 'https://a b'
   check "url with space rejected" [ "$rc" = 1 ]
+  run --url $'https://up.example.com\nhttps://b.example.com'
+  check "two-line url rejected" [ "$rc" = 1 ]
   run --url https://up.example.com --api-url nope
   check "bad --api-url rejected" [ "$rc" = 1 ]
   check "no .env" [ ! -e "$work/up/.env" ]
@@ -195,6 +200,64 @@ case_unpublished_version() {
   check "exit 1" [ "$rc" = 1 ]
   check "stderr names the version" grep -q 8.8.8 "$work/err"
   check "files unchanged" diff -r "$work/before" "$work/up"
+}
+
+# The tag is there, its images aren't (yet).
+case_unpublished_images() {
+  setup 0
+  : >"$work/pull-fails"
+  run --url https://up.example.com
+  check "first install: exit 1" [ "$rc" = 1 ]
+  check "first install: stderr names the version" grep -q "error: .*$default_version" "$work/err"
+  check "first install: no files" [ "$(find "$work/up" -type f | wc -l)" = 0 ]
+  rm "$work/pull-fails"
+  run --url https://up.example.com
+  echo '# local edit' >>"$work/up/docker-compose.yml"
+  cp -r "$work/up" "$work/before"
+  : >"$work/pull-fails"
+  : >"$work/log"
+  run --version 9.9.9
+  check "upgrade: exit 1" [ "$rc" = 1 ]
+  check "upgrade: stderr names the version" grep -q 'error: .*9\.9\.9' "$work/err"
+  check "upgrade: files unchanged" diff -r "$work/before" "$work/up"
+  check "upgrade: no compose up" lacks "^compose up" "$work/log"
+}
+
+case_pull_uses_override() {
+  setup 0
+  run --url https://up.example.com
+  check "no override file" lacks -e 'override.* pull ' "$work/log"
+  echo 'services: {}' >"$work/up/docker-compose.override.yml"
+  run
+  check "exit 0 (rc=$rc: $err)" [ "$rc" = 0 ]
+  check "the override file is used" grep -q -e "-f $work/up/docker-compose.override.yml pull " "$work/log"
+}
+
+case_version_flag() {
+  setup 0
+  run --url https://up.example.com --version "v$default_version"
+  check "leading v accepted (rc=$rc: $err)" [ "$rc" = 0 ]
+  check "saved without the v" [ "$(env_val UPKEEP_VERSION)" = "$default_version" ]
+  setup 0
+  for v in latest 1.2 1.2.x '1.2.3/../x'; do
+    run --url https://up.example.com --version "$v"
+    check "$v: exit 1" [ "$rc" = 1 ]
+    check "$v: names --version" grep -q 'error: .*--version' "$work/err"
+  done
+  check "no .env" [ ! -e "$work/up/.env" ]
+}
+
+case_unwritable_dir() {
+  setup 0
+  mkdir -m 555 "$work/up"
+  if [ "$(id -u)" = 0 ]; then # root can write anywhere
+    chmod 755 "$top"
+    as=("$(command -v setpriv)" --reuid=65534 --regid=65534 --clear-groups)
+  fi
+  run --url https://up.example.com
+  as=()
+  check "exit 1" [ "$rc" = 1 ]
+  check "says what to do" grep -q 'error: .*sudo sh.*--dir' "$work/err"
 }
 
 for c in $(declare -F | sed -n 's/^declare -f case_//p'); do

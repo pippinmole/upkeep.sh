@@ -73,7 +73,9 @@ release are signed too ([docs/RELEASING.md](docs/RELEASING.md)).
 
 ### 1. Run the platform
 
-On the box that will host the dashboard (it needs Docker with the Compose plugin):
+Run this on the box that will host the dashboard. It needs Docker with the Compose plugin (Ubuntu's own package:
+`docker-compose-v2`), `curl`, `openssl`, and sudo or root. The worker syncs vulnerability feeds (OSV, CISA KEV, EPSS)
+and scans container images: while it scans one, it can use up to 2 GB of RAM and 8 GB of disk.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install/platform.sh | sudo sh
@@ -88,8 +90,11 @@ curl -fsSL https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install/p
 ```
 
 Re-run the same command to upgrade: it keeps your `.env` and moves to the release the script was written for. Other
-flags: `--dir` (install elsewhere, for a non-root user who can run Docker) and `--version`. Then put a TLS-terminating
-reverse proxy in front of ports 3000 and 8080.
+flags: `--dir` (install elsewhere, for a non-root user who can run Docker) and `--version`.
+
+Then put a TLS-terminating reverse proxy in front of ports 3000 and 8080. Ports published by Docker bypass ufw, so if the
+proxy runs on the same box (not in a container), keep them off the network: add `UPKEEP_WEB_PORT=127.0.0.1:3000` and
+`UPKEEP_API_PORT=127.0.0.1:8080` to `/opt/upkeep/.env` and run the command again.
 
 <details>
 <summary>Prefer not to pipe a script into a shell?</summary>
@@ -125,10 +130,6 @@ This starts Postgres, runs a one-shot `migrate` service, then `api`
 proxy (Caddy, Traefik, or your Dokploy/Coolify domains) in front of those
 two ports at `PUBLIC_WEB_URL` and `PUBLIC_API_URL`. To upgrade, set
 `UPKEEP_VERSION` in `.env` and run `docker compose up -d` again.
-
-> [!NOTE]
-> The worker syncs vulnerability feeds (OSV, CISA KEV, EPSS) and scans
-> container images. Give the box about 1 GB of RAM for it.
 
 </details>
 
@@ -298,8 +299,9 @@ The other protections are the same as for the container:
   installed. The checksum catches a damaged download, not a tampered
   release; only the signature does. Neither covers the install script
   itself: download and read it first if you want to be sure what runs as
-  root. The command pins an exact version, never "latest", so a bad release
-  can't reach your hosts on its own.
+  root. Nothing updates by itself. The command names no version, though:
+  each time you run it, it installs the one pinned on `main`, unless you
+  pass `--version X.Y.Z`.
 - **A short-lived token.** While the install runs, `--token` is visible to
   other users in the process list, and sudo may log it. It works once and
   expires after an hour, and the script removes it from the agent's config
@@ -307,8 +309,7 @@ The other protections are the same as for the container:
 
 ### In a container
 
-The container has far less reach than the host install, as long as the
-Docker socket isn't mounted:
+This holds as long as the Docker socket isn't mounted:
 
 - **Outbound only, read only.** It runs with no inbound ports, a read-only
   root filesystem, `cap_drop: ALL` and `no-new-privileges`, and it never

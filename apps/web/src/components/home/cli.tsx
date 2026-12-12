@@ -1,7 +1,11 @@
 import { CopyButton } from "@upkeep/ui/components/chatcn/copy-button";
 import { Kbd } from "@upkeep/ui/components/chatcn/kbd";
 
-import { AGENT_INSTALL_EXAMPLE, PLATFORM_INSTALL_COMMAND } from "@/lib/install-commands";
+import {
+  AGENT_ACCESS_URL,
+  AGENT_INSTALL_EXAMPLE,
+  PLATFORM_INSTALL_COMMAND,
+} from "@/lib/install-commands";
 
 const steps = [
   {
@@ -11,7 +15,16 @@ const steps = [
   },
   {
     title: "Add a host",
-    body: "Agents → Register agent gives you a one-time token and a ready-to-paste install command. The agent runs on the host as a systemd service, is read-only and opens no ports.",
+    body: (
+      <>
+        Agents → Install an agent gives you a one-time token and a ready-to-paste install command.
+        The agent runs on the host as a systemd service, only reads and opens no ports.{" "}
+        <a href={AGENT_ACCESS_URL} className="underline underline-offset-4">
+          See what it can access
+        </a>
+        .
+      </>
+    ),
     command: AGENT_INSTALL_EXAMPLE,
   },
   {
@@ -64,7 +77,7 @@ export function Cli() {
                 >
                   $
                 </span>
-                <code className="min-w-0 flex-1 py-1.5 font-mono chatcn-text-13 break-all text-chatcn-fg">
+                <code className="min-w-0 flex-1 py-1.5 font-mono chatcn-text-13 wrap-anywhere text-chatcn-fg">
                   {step.command}
                 </code>
                 <CopyButton value={step.command} label={`Copy: ${step.command}`} />

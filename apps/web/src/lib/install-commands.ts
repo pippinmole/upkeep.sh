@@ -3,6 +3,9 @@
 export const INSTALL_BASE_URL =
   "https://raw.githubusercontent.com/pippinmole/upkeep.sh/main/install";
 
+// What the agent can reach on a host, with and without Docker.
+export const AGENT_ACCESS_URL = "https://github.com/pippinmole/upkeep.sh#on-the-host";
+
 const PIPE_AGENT = `curl -fsSL ${INSTALL_BASE_URL}/agent.sh | sudo sh -s --`;
 
 export const PLATFORM_INSTALL_COMMAND = `curl -fsSL ${INSTALL_BASE_URL}/platform.sh | sudo sh`;

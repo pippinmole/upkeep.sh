@@ -73,7 +73,7 @@ first_file=""
 for entry in "${pins[@]}"; do
   f="${entry%%|*}"
   vs="$(pin "$f" "${entry#*|}")" || { status=1; continue; }
-  for v in $vs; do
+  while IFS= read -r v; do # not "for": that would skip an empty version
     echo "$f: $v"
     if ! [[ "$v" =~ $semver ]]; then
       echo "error: $f pins '$v', not an exact X.Y.Z version (never :latest)" >&2
@@ -91,7 +91,7 @@ for entry in "${pins[@]}"; do
       echo "       Bump the pins first: scripts/check-version-pins.sh --set $want (docs/RELEASING.md)" >&2
       status=1
     fi
-  done
+  done <<<"$vs"
 done
 
 # Every ${NAME:?} the compose file requires must be written into the new .env.

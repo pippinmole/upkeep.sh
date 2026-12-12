@@ -92,8 +92,7 @@ jobs:
             exit 1
           fi
 
-          # A stable release must match the pinned version (the dashboard's
-          # install command and the compose example). A pre-release only
+          # A stable release must match every version pin. A pre-release only
           # checks that the pins agree: main never pins a pre-release.
           if [[ "$version" == *-* ]]; then
             prerelease=true
@@ -101,7 +100,7 @@ jobs:
           else
             prerelease=false
             if ! scripts/check-version-pins.sh "$version"; then
-              echo "::error::Tag $REF_NAME doesn't match the pinned agent image version. Run scripts/check-version-pins.sh --set $version, merge that to main, and tag the merge commit."
+              echo "::error::Tag $REF_NAME doesn't match the versions pinned in the repo (see above). Run scripts/check-version-pins.sh --set $version, merge that to main, and tag the merge commit."
               exit 1
             fi
           fi

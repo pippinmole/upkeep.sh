@@ -17,8 +17,8 @@ dir=/opt/upkeep
 version=$DEFAULT_VERSION
 web_url=
 api_url=
-tmp_dir=
 tmp_env=
+tmp_compose=
 
 die() {
   echo "error: $*" >&2
@@ -26,8 +26,8 @@ die() {
 }
 
 cleanup() {
-  [ -z "$tmp_dir" ] || rm -rf "$tmp_dir"
   [ -z "$tmp_env" ] || rm -f "$tmp_env"
+  [ -z "$tmp_compose" ] || rm -f "$tmp_compose"
 }
 
 usage() {
@@ -44,6 +44,7 @@ USAGE
 # normalize_url URL: drops one trailing slash, prints it, fails if it isn't http(s)://host[:port].
 normalize_url() {
   _u=${1%/}
+  case $_u in *[[:space:]]*) return 1 ;; esac # grep below checks line by line
   printf '%s\n' "$_u" | grep -Eq '^https?://[^[:space:]/]+$' || return 1
   printf '%s\n' "$_u"
 }
@@ -122,7 +123,7 @@ resolve_urls() {
   for _k in PUBLIC_WEB_URL PUBLIC_API_URL; do
     if has_key "$_k"; then
       case $_k in PUBLIC_WEB_URL) _flag=$web_url ;; *) _flag=$api_url ;; esac
-      [ -z "$_flag" ] || echo "note: $_k is already set in $dir/.env; keeping it. Edit that file to change it." >&2
+      [ -z "$_flag" ] || echo "note: $_k is already set in $dir/.env; keeping it. To change it, edit that file and run this script again." >&2
     fi
   done
   if has_key PUBLIC_WEB_URL; then
@@ -143,6 +144,7 @@ resolve_urls() {
   fi
 }
 
+# write_env: the new .env, as $tmp_env.
 write_env() {
   umask 077
   tmp_env=$(mktemp "$dir/.env.XXXXXX")
@@ -157,12 +159,20 @@ write_env() {
   set_default SW_INTERNAL_RENDER_SECRET "$(openssl rand -base64 32)"
   set_default PUBLIC_WEB_URL "$web_url"
   set_default PUBLIC_API_URL "$api_url"
-  mv "$tmp_env" "$dir/.env"
-  tmp_env=
 }
 
-install_compose() { # install_compose DOWNLOADED_FILE
-  _new=$(sha256sum "$1" | cut -d' ' -f1)
+# pull_images: with the new files, before they replace the old ones, so that a release whose images can't be
+# downloaded changes nothing. -f turns off Compose's own lookup of the override file, and the services added there may
+# have images that only exist once built.
+pull_images() {
+  set -- --env-file "$tmp_env" -f "$tmp_compose"
+  [ ! -f "$dir/docker-compose.override.yml" ] || set -- "$@" -f "$dir/docker-compose.override.yml"
+  docker compose "$@" pull --ignore-buildable ||
+    die "could not download the images of upkeep.sh $version (see above); nothing was changed. If it was just released, try again in a few minutes, or pass --version."
+}
+
+install_files() {
+  _new=$(sha256sum "$tmp_compose" | cut -d' ' -f1)
   if [ -f "$dir/docker-compose.yml" ]; then
     _cur=$(sha256sum "$dir/docker-compose.yml" | cut -d' ' -f1)
     _prev=$(cat "$dir/.docker-compose.sha256" 2>/dev/null || true)
@@ -172,8 +182,9 @@ install_compose() { # install_compose DOWNLOADED_FILE
       echo "      Put changes in docker-compose.override.yml instead, which upgrades leave alone." >&2
     fi
   fi
-  chmod 644 "$1"
-  mv "$1" "$dir/docker-compose.yml"
+  chmod 644 "$tmp_compose"
+  mv "$tmp_env" "$dir/.env"
+  mv "$tmp_compose" "$dir/docker-compose.yml"
   echo "$_new" >"$dir/.docker-compose.sha256"
 }
 
@@ -182,19 +193,21 @@ main() {
   trap 'exit 1' HUP INT TERM
   parse_flags "$@"
   mkdir -p "$dir" 2>/dev/null || die "cannot create $dir. Run with '| sudo sh', or pass --dir to a directory you own."
+  [ -w "$dir" ] || die "cannot write to $dir. Run with '| sudo sh', or pass --dir to a directory you own."
   check_tools
 
   if [ ! -f "$dir/.env" ] && docker volume inspect "$VOLUME" >/dev/null 2>&1; then
     die "a previous install's database (Docker volume $VOLUME) exists, but $dir/.env does not. A new .env would not match its password. Restore the old .env into $dir, or pass --dir to the directory that holds it."
   fi
 
-  tmp_dir=$(mktemp -d)
-  curl -fsSL "$RAW_URL/v$version/deploy/docker-compose.yml" -o "$tmp_dir/docker-compose.yml" ||
+  tmp_compose=$(mktemp "$dir/.docker-compose.XXXXXX")
+  curl -fsSL "$RAW_URL/v$version/deploy/docker-compose.yml" -o "$tmp_compose" ||
     die "could not download upkeep.sh $version. If it was just released, try again in a few minutes, or pass --version."
 
   resolve_urls
   write_env
-  install_compose "$tmp_dir/docker-compose.yml"
+  pull_images
+  install_files
 
   (cd "$dir" && docker compose up -d)
   echo

@@ -504,8 +504,8 @@ Local targets only: on remote (SSH) targets every Docker collector is
 - Status reasons are exact strings the dashboard keys on: `"remote host"`
   (all five, SSH targets; the socket is never touched), `"docker socket
   not mounted"` (all five; nothing at `SW_DOCKER_SOCKET`; on a host install
-this also means no Docker, or `--no-docker`, which points the variable at
-`/nonexistent`), and when
+  this also means no Docker, or `--no-docker`, which points the variable at
+  `/nonexistent`), and when
   something is there but unusable (refused, permission, API older than
   1.41) `docker_engine` is `error` and the other four are skipped `"docker
   engine unavailable"`. `swarm_services` is skipped `"not in a swarm"`,

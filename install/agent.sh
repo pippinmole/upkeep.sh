@@ -144,7 +144,8 @@ resolve_settings() {
     if [ -n "$token" ]; then
       token=
       echo "note: this host is already enrolled, so --token was not used." >&2
-      echo "      To enroll it again: rm $CREDENTIALS, then run this command again." >&2
+      echo "      To enroll it again, e.g. after you revoked the agent or moved to a new platform:" >&2
+      echo "      rm $CREDENTIALS, then run this command again." >&2
     fi
   elif [ -z "$token" ]; then
     die "--token is required to enroll this host. Create one in the dashboard under Agents > Install an agent."
@@ -229,6 +230,7 @@ SupplementaryGroups=docker"
     echo "Docker collection: on. The agent gets the docker group, which is root-equivalent access to this host."
     echo "  It only makes read calls. To turn this off, run this again with --no-docker."
   fi
+  echo "Even without Docker, the agent can read any file and other processes' memory: https://github.com/pippinmole/upkeep.sh#on-the-host"
   tmp_unit=$(mktemp "$UNIT.XXXXXX")
   cat >"$tmp_unit" <<UNIT
 [Unit]
@@ -328,7 +330,7 @@ uninstall_agent() {
   fi
   _opted_out=
   ! opted_out || _opted_out=1
-  rm -rf "$BIN" "$ETC"
+  rm -rf "$BIN" "$BIN.old" "$BIN.new" "$ETC"
   echo "The upkeep.sh agent is removed."
   [ -z "$_opted_out" ] || echo "Its saved --no-docker choice is gone too: pass --no-docker again if you reinstall."
   if [ -d "$STATE" ]; then

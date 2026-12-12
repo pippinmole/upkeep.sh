@@ -15,8 +15,12 @@ the host, and the realistic way it gets compromised is a bad release
 ([Docker collection](decisions/docker-collection.md)). So images are
 only built in CI, only from a `vX.Y.Z` tag on a commit that is on
 `main`, and every published image is signed and carries an SBOM and
-build provenance, and the binaries' checksums are signed. Users pin an exact version, never `:latest`, so a bad
-release doesn't reach hosts on its own.
+build provenance, and the binaries' checksums are signed. Nothing updates
+by itself, so a bad release doesn't reach hosts on its own. But the install
+commands name no version: every run, first install or re-run, takes the
+version pinned on `main` unless it passes `--version`. So a bad release
+reaches everyone who runs a command while `main` pins it
+([Rolling back](#rolling-back)).
 
 The pipeline is [`.github/workflows/release.yml`](../.github/workflows/release.yml).
 
@@ -56,9 +60,9 @@ runtime, no rebuild needed.
    ```sh
    git switch -c release-0.2.0 origin/main
    scripts/check-version-pins.sh --set 0.2.0
-   scripts/check-version-pins.sh 0.2.0      # ok: agent image pins agree with 0.2.0
+   scripts/check-version-pins.sh 0.2.0      # ok: version pins agree with 0.2.0
    (cd apps/web && bun test src/lib/agent-image.test.ts)
-   git commit -am "Release 0.2.0: pin the agent image"
+   git commit -am "chore(release): pin 0.2.0"
    ```
 
 2. **Open a PR and merge it** once CI is green. Don't tag the branch:
@@ -81,7 +85,9 @@ runtime, no rebuild needed.
    job fails if the tag isn't `vX.Y.Z[-pre]`, isn't reachable from
    `origin/main`, or doesn't match the pins. If the `release`
    environment requires a reviewer, approve the `publish` jobs and the
-   `binaries` job there (`binaries` waits for the images).
+   `binaries` job there (`binaries` waits for the images). If `binaries`
+   fails after it created the GitHub release, delete that release (not the
+   tag) before you re-run the job: `gh release delete v0.2.0`.
 5. **Check the result** with the commands in
    [Verifying an image](#verifying-an-image) and
    [Verifying an agent binary](#verifying-an-agent-binary), against the
@@ -109,7 +115,7 @@ git tag -a v0.2.0-rc.1 -m "v0.2.0-rc.1" && git push origin v0.2.0-rc.1
 ```
 
 A pre-release only publishes `0.2.0-rc.1` and `sha-<short>`, so nobody
-gets it unless they ask for it. The guard only checks that the two pins
+gets it unless they ask for it. The guard only checks that the pins
 agree with each other, not that they equal the pre-release: `main` never
 pins a pre-release.
 
@@ -227,13 +233,34 @@ signatures, it is recorded in the public Rekor log.
 
 ## Rolling back
 
-Users pin an exact version, so a bad release only reaches hosts whose
-owners chose it. There is nothing to re-point for them; the fix is a new
-version.
+Nothing updates by itself, but the install commands take whatever version
+`main` pins, so until you change the pins every new install and every re-run
+gets the bad release.
 
-1. **Publish a fixed `X.Y.(Z+1)`** (revert on `main`, bump the pins,
-   release as usual). Never re-use or move an `X.Y.Z` tag.
-2. **Move `latest` and `X.Y` back** to the previous good release's
+1. **Set the pins on `main` back to the last good version** and merge:
+   `scripts/check-version-pins.sh --set 0.1.0`. From then on, running the
+   agent command again also puts a host back on that version. Versions
+   before 0.2.0 have no agent binaries: if 0.2.0 itself is bad, the agent
+   command fails until 0.2.1 is out, and agents already installed keep
+   running.
+
+   The platform can only go back if the bad release added no migration. An
+   older `migrate` fails on a newer database ("no migration found for
+   version N"), and then `web`, `api` and `worker` don't start either, so
+   the whole platform is down. If the release did add one, tell people who
+   already took it not to run the platform command again until the fix is
+   out. Anyone who did can run it once more with `--version` set to the
+   newer version.
+
+   `Platform install` in CI installs the newest published tag, so it stays
+   red if that release can't be installed at all. Merge with the admin
+   bypass in that case, and don't delete its images (step 4) before the fix
+   is published.
+
+2. **Publish a fixed `X.Y.(Z+1)`** (revert on `main`, bump the pins,
+   release as usual). Never re-use or move an `X.Y.Z` tag. Don't revert a
+   migration file: keep it, and undo it with a new migration.
+3. **Move `latest` and `X.Y` back** to the previous good release's
    digest, until the fix is out (needs `docker login ghcr.io` with a
    token that has `write:packages`):
 
@@ -248,17 +275,17 @@ version.
 
    Re-tagging keeps the digest, so the old signature and attestations
    still apply.
-3. **Delete the bad version** in GHCR: the package's settings, "Manage
+4. **Delete the bad version** in GHCR: the package's settings, "Manage
    versions", e.g.
    [upkeep-agent versions](https://github.com/users/pippinmole/packages/container/upkeep-agent/versions),
    or `gh api -X DELETE /user/packages/container/upkeep-agent/versions/<id>`
    (`gh api /user/packages/container/upkeep-agent/versions` lists the
    ids). Visibility is per package, not per version, so "make private"
    hides every version of that image; delete the version instead.
-4. **Say so** in the GitHub release notes and mark the release as bad.
+5. **Say so** in the GitHub release notes and mark the release as bad.
    The agent binaries on that release are the same release: say so in
-   the notes too. Users go back with `install/agent.sh --version X.Y.Z`
-   (the previous good version).
+   the notes too. Hosts that already took it stay on it until their owner
+   runs the agent command again.
 
 A signature can't be revoked: a signed digest stays verifiable forever,
 and deleting it from GHCR doesn't stop anyone who already pulled it. To

@@ -1,6 +1,6 @@
 # Lints the install scripts and tests them: platform.sh against a stub
-# docker, then a real install of the published release (and a re-run, which
-# must leave .env alone), and agent.sh as a real systemd service against a
+# docker, then a real install of the newest published release (and a re-run,
+# which must leave .env alone), and agent.sh as a real systemd service against a
 # stub API. Actions are pinned by commit SHA (tag in the comment).
 name: Install scripts
 
@@ -41,8 +41,17 @@ jobs:
           persist-credentials: false
       - name: 🧪 Run the script's tests
         run: install/test/platform.sh
-      - name: 🚀 Install the published release
-        run: sudo sh install/platform.sh --url http://localhost:3000
+      # Not the script's default version: on a release PR that isn't published yet.
+      - name: 🏷️ Find the newest published release
+        id: published
+        run: |
+          v=$(git ls-remote --tags --refs origin 'v*' | sed 's|.*/v||' | grep -v -- - | sort -V | tail -1)
+          [ -n "$v" ] || { echo "::error::Found no stable vX.Y.Z tag on origin"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: 🚀 Install it
+        env:
+          VERSION: ${{ steps.published.outputs.version }}
+        run: sudo sh install/platform.sh --url http://localhost:3000 --version "$VERSION"
       - name: ⏳ Wait for the dashboard and API
         run: |
           for _ in $(seq 60); do curl -fsS -o /dev/null http://localhost:3000 && break; sleep 2; done
@@ -50,9 +59,11 @@ jobs:
           for _ in $(seq 60); do curl -s -o /dev/null http://localhost:8080 && break; sleep 2; done
           curl -s -o /dev/null http://localhost:8080
       - name: 🔁 Re-running leaves .env alone
+        env:
+          VERSION: ${{ steps.published.outputs.version }}
         run: |
           before=$(sudo sha256sum /opt/upkeep/.env)
-          sudo sh install/platform.sh --url http://localhost:3000
+          sudo sh install/platform.sh --url http://localhost:3000 --version "$VERSION"
           [ "$before" = "$(sudo sha256sum /opt/upkeep/.env)" ]
       - name: 📜 Compose logs
         if: failure()

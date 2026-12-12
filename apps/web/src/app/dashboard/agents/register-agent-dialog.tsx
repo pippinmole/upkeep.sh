@@ -19,7 +19,7 @@ import {
   DockerSocketGrant,
 } from "@/components/docker-socket-notes";
 import { HOST_MOUNTS } from "@/lib/host-mounts";
-import { agentInstallCommand } from "@/lib/install-commands";
+import { AGENT_ACCESS_URL, agentInstallCommand } from "@/lib/install-commands";
 import {
   Dialog,
   DialogContent,
@@ -137,7 +137,7 @@ export function EnrollAgentPanel({
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium">Run this on the machine you want to monitor</p>
         <div className="relative">
-          <pre className="bg-chatcn-fill rounded-md border p-3 pr-12 text-xs break-all whitespace-pre-wrap">
+          <pre className="bg-chatcn-fill rounded-md border p-3 pr-12 text-xs wrap-anywhere whitespace-pre-wrap">
             {hostCommand}
           </pre>
           <CopyButton className="absolute top-2 right-2" value={hostCommand} />
@@ -145,7 +145,17 @@ export function EnrollAgentPanel({
         <p className="text-chatcn-fg-muted text-xs">
           Runs as a systemd service on Debian and Ubuntu. If Docker is installed, the agent joins
           the <code>docker</code> group to list containers and images, which is root-equivalent
-          access. Add <code>--no-docker</code> to opt out. Run the command again to upgrade.
+          access. Add <code>--no-docker</code> to opt out. Even without Docker it can read any file
+          and other processes&apos; memory (
+          <a
+            href={AGENT_ACCESS_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-4"
+          >
+            details
+          </a>
+          ). Run the command again to upgrade.
         </p>
       </div>
 

@@ -210,6 +210,7 @@ case_fresh_install() {
   check "credentials.json exists" [ -s "$state/credentials.json" ]
   check "the token was sent as given" [ "$(jq -r .enrollment_token "$api_out/enroll.jsonl")" = -tok_1 ]
   check "says Docker access is root-equivalent" said root-equivalent
+  check "says what it can read without Docker" said "any file and other processes' memory"
   check "unit verifies" systemd-analyze verify "$unit"
   check "names the server" said "Server: $api$"
   check "no files left over" [ "$(find "$etc" "$bin".?* 2>/dev/null | wc -l)" = 2 ]
@@ -278,6 +279,7 @@ case_token_on_enrolled_host() {
   exits 0
   check "says the token was not used" said 'token was not used'
   check "says how to enroll again" said "rm $state/credentials.json"
+  check "says when to" said 'revoked'
   check "one enrollment" [ "$(enrollments)" = 1 ]
   check "token not stored" lacks other "$etc/agent.env"
 }
@@ -333,11 +335,12 @@ case_no_docker_persists() {
 }
 
 case_uninstall() {
+  touch "$bin.old" "$bin.new" # as a run killed half-way leaves them
   run --uninstall
   exits 0
   check "service gone" [ "$(systemctl show -P LoadState upkeep-agent)" = not-found ]
   check "no process left" [ -z "$(pgrep -u upkeep-agent)" ]
-  check "unit, binary and settings gone" [ "$(find "$unit" "$bin" "$etc" 2>/dev/null | wc -l)" = 0 ]
+  check "unit, binary and settings gone" [ "$(find "$unit" "$bin" "$bin.old" "$bin.new" "$etc" 2>/dev/null | wc -l)" = 0 ]
   check "credentials kept" [ -s "$state/credentials.json" ]
   check "user kept" id upkeep-agent >/dev/null
   check "says the --no-docker choice is gone" said 'saved --no-docker choice is gone'

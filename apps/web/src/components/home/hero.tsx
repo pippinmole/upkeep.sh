@@ -73,7 +73,7 @@ export function Hero() {
             >
               $
             </span>
-            <code className="min-w-0 flex-1 py-1.5 font-mono chatcn-text-13 break-all text-chatcn-fg">
+            <code className="min-w-0 flex-1 py-1.5 font-mono chatcn-text-13 wrap-anywhere text-chatcn-fg">
               {PLATFORM_INSTALL_COMMAND}
             </code>
             <CopyButton value={PLATFORM_INSTALL_COMMAND} label="Copy the install command" />
