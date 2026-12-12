@@ -1,6 +1,7 @@
 # Lints the install scripts and tests them: platform.sh against a stub
 # docker, then a real install of the published release (and a re-run, which
-# must leave .env alone). Actions are pinned by commit SHA (tag in the comment).
+# must leave .env alone), and agent.sh as a real systemd service against a
+# stub API. Actions are pinned by commit SHA (tag in the comment).
 name: Install scripts
 
 on:
@@ -27,7 +28,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🧹 shellcheck and dash -n
-        run: shellcheck install/*.sh install/test/*.sh && dash -n install/platform.sh
+        run: shellcheck install/*.sh install/test/*.sh && dash -n install/platform.sh && dash -n install/agent.sh
 
   platform:
     name: 🧪 Platform install
@@ -56,3 +57,24 @@ jobs:
       - name: 📜 Compose logs
         if: failure()
         run: cd /opt/upkeep && sudo docker compose logs
+
+  agent:
+    name: 🧪 Agent install (systemd)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: 🚚 Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 🏗️ Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: agent/go.mod
+          cache: false
+      # env PATH: sudo's own PATH doesn't have setup-go's Go.
+      - name: 🧪 Install, upgrade and uninstall the agent
+        run: sudo env "PATH=$PATH" UPKEEP_TEST_DISPOSABLE=1 install/test/agent.sh
+      - name: 📜 Agent journal
+        if: failure()
+        run: sudo journalctl -u upkeep-agent --no-pager

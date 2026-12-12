@@ -37,7 +37,7 @@ The pipeline is [`.github/workflows/release.yml`](../.github/workflows/release.y
   (the dashboard's install command), `agent/docker-compose.example.yml`
   and `README.md`; the server and web tag in `deploy/docker-compose.yml`
   (four `${UPKEEP_VERSION:-X.Y.Z}` defaults) and `deploy/.env.example`;
-  and `DEFAULT_VERSION` in `install/platform.sh`.
+  and `DEFAULT_VERSION` in `install/platform.sh` and `install/agent.sh`.
   `scripts/check-version-pins.sh` checks and bumps all of them, and the
   release refuses a stable tag that doesn't match. It also checks that
   `install/platform.sh` writes every `${NAME:?}` variable that

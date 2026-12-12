@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks (or sets) the release version pinned across the repo: the agent image
 # in the dashboard, README and agent compose example, and the server/web
-# version in deploy/ and install/platform.sh. All must agree. See
+# version in deploy/ and the install/ scripts. All must agree. See
 # docs/RELEASING.md.
 #
 #   scripts/check-version-pins.sh              the pins agree, and the
@@ -27,6 +27,7 @@ pins=(
   "deploy/docker-compose.yml|$compose_prefix"
   'deploy/.env.example|# UPKEEP_VERSION='
   'install/platform.sh|DEFAULT_VERSION="'
+  'install/agent.sh|DEFAULT_VERSION="'
 )
 
 # esc TEXT: TEXT as a literal sed/grep BRE.
